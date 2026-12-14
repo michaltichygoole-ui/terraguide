@@ -1,0 +1,80 @@
+[
+  {
+    "id": "Q55630355",
+    "region": "santa-maria",
+    "name": "Praia de Santa Maria",
+    "en": "Santa Maria Beach",
+    "lon": -22.9147,
+    "lat": 16.5914,
+    "type": "beach",
+    "csText": "Z centra Santa Marie se podél jižního pobřeží ostrova Sal táhne asi dva kilometry dlouhá pláž směrem k mysu Ponta do Sinó.",
+    "enText": "The beach curves for about two kilometres along the southern shore of Sal, from central Santa Maria towards Ponta do Sinó.",
+    "url": "https://www.wikidata.org/wiki/Q55630355",
+    "date": "2026-12-14"
+  },
+  {
+    "id": "Q48803897",
+    "region": "santa-maria",
+    "name": "Ponta de Vera Cruz",
+    "en": "Ponta de Vera Cruz",
+    "lon": -22.9042,
+    "lat": 16.5963,
+    "type": "view",
+    "csText": "U přístavu v centru Santa Marie vybíhá do Atlantiku malý mys. Na jeho pobřeží stojí maják.",
+    "enText": "A small headland reaches into the Atlantic close to Santa Maria’s harbour. A lighthouse stands by the water here.",
+    "url": "https://www.wikidata.org/wiki/Q48803897",
+    "date": "2026-12-14"
+  },
+  {
+    "id": "n7047327965",
+    "region": "santa-maria",
+    "name": "Museu do Sal",
+    "en": "Museum of Sal",
+    "lon": -22.90532,
+    "lat": 16.598084,
+    "type": "museum",
+    "csText": "Muzeum přibližuje život na ostrově Sal. Stálá expozice se věnuje mimo jiné získávání vody, výrobě soli a letecké dopravě.",
+    "enText": "The museum explores life on Sal. Its permanent exhibition covers the island’s water supply, salt industry and aviation history.",
+    "url": "https://www.openstreetmap.org/node/7047327965",
+    "date": "2026-12-14"
+  },
+  {
+    "id": "Q30591417",
+    "region": "santa-maria",
+    "name": "Salinas de Santa Maria",
+    "en": "Santa Maria Salt Ponds",
+    "lon": -22.902778,
+    "lat": 16.61,
+    "type": "nature",
+    "csText": "Město Santa Maria vzniklo roku 1830 kvůli výrobě soli. Severně od centra leží mělké nádrže, v nichž se odpařovala slaná voda.",
+    "enText": "Santa Maria owes its beginnings in 1830 to the salt industry. Shallow evaporation ponds lie just north of the town.",
+    "url": "https://www.wikidata.org/wiki/Q30591417",
+    "date": "2026-12-14"
+  },
+  {
+    "id": "w197843510",
+    "region": "santa-maria",
+    "name": "Historic Salt Scales",
+    "en": "Historic Salt Scales",
+    "lon": -22.907733,
+    "lat": 16.597865,
+    "type": "monument",
+    "csText": "Na západ od muzea stojí historická váha na sůl. Připomíná dobu, kdy z přístavu mířila sůl až do Brazílie.",
+    "enText": "Historic weighing scales west of the museum recall the trade that once carried salt from Santa Maria to Brazil.",
+    "url": "https://www.openstreetmap.org/way/197843510",
+    "date": "2026-12-14"
+  },
+  {
+    "id": "w197894638",
+    "region": "santa-maria",
+    "name": "Nossa Senhora das Dores",
+    "en": "Our Lady of Sorrows Church",
+    "lon": -22.906387,
+    "lat": 16.59842,
+    "type": "church",
+    "csText": "Katolický farní kostel v centru Santa Marie je zasvěcen Panně Marii Bolestné. Stojí kousek od muzea ostrova Sal.",
+    "enText": "The Catholic parish church in central Santa Maria is dedicated to Our Lady of Sorrows. It stands near the island museum.",
+    "url": "https://www.openstreetmap.org/way/197894638",
+    "date": "2026-12-14"
+  }
+]

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100" height="80" viewBox="0 0 100 80" fill="#dfb17c" stroke="#3e3836" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round">
+  <title>Karlův most</title>
+  <defs>
+    <g id="statue">
+      <path d="M-3 0H3L2-3H-2Z"/>
+      <path d="M-1.8-3 -1-8 -3-9 -1.5-11H1.5L2-6 3-3Z" fill="#3b4544"/>
+      <circle cy="-12" r="1.4" fill="#353c3b" stroke-width=".6"/>
+    </g>
+    <g id="turret">
+      <path d="M-2 12V6H2V12Z" fill="#f8ce94"/>
+      <path d="M-2.5 6 0-5 2.5 6ZM0-5V-7" fill="#293d4e"/>
+      <path d="M0 8V10"/>
+      <circle cy="-5" r=".9" fill="#ffc057" stroke-width=".5"/>
+    </g>
+    <g id="pier">
+      <path d="M-4 9 -2 0H1L4 9Z" fill="#bd8654"/>
+      <path d="M-4 9 -2 0H0V9Z" fill="#ffe0ad" stroke-width=".7"/>
+    </g>
+  </defs>
+  <path d="M62 59V25H86L92 28V62Z" fill="#b5774d"/>
+  <path d="M62 59V25H85V59Z" fill="#e2b580"/>
+  <path d="M61 24 67 7H83L88 23 91 27 85 25Z" fill="#344b5c"/>
+  <path d="M82 8 78 24H85Z" fill="#23374b" stroke="none"/>
+  <path d="M66 20 69 10H78" fill="none" stroke="#6b8c93" stroke-width="1.5"/>
+  <path d="M60 25H86L93 28M61 38H86L92 41M61 41H86L92 44" fill="none"/>
+  <path d="M67 59V51Q67 46 74 42 81 46 81 51V59Z" fill="#273340"/>
+  <path d="M68 57V51Q68 47 74 44 80 47 80 51V57" fill="none" stroke="#a97951"/>
+  <path d="M66 35V31L67.5 29 69 31V35M72 35V31L73.5 29 75 31V35M78 35V31L79.5 29 81 31V35M87 37V32L89 33V38" fill="#31404c"/>
+  <use xlink:href="#turret" x="62" y="15"/>
+  <use xlink:href="#turret" x="85" y="15"/>
+  <path d="M67 8V3M83 8V3M65 5H69M81 5H85" stroke-width="1.2"/>
+  <path d="M1 55 97 50V73H93C93 58 75 58 75 74H68C68 57 42 58 42 75H35C35 55 8 58 8 76H1Z" fill="#815332"/>
+  <path d="M1 54 97 49V71H95C92 54 73 56 72 73H67C67 54 40 56 40 74H35C35 52 5 56 5 75H1Z" fill="#e2b67f"/>
+  <path d="M2 74C5 54 32 54 37 71M38 71C42 56 63 54 69 69M70 69C74 54 92 55 97 67" stroke="#a16943" fill="none" stroke-width="1.6"/>
+  <path d="M1 54 97 49V53L1 58Z" fill="#ffe2a9"/>
+  <path d="M1 55 96 50" stroke="#fff4d1" stroke-width=".9"/>
+  <use xlink:href="#pier" x="38" y="67"/>
+  <use xlink:href="#pier" x="70" y="65"/>
+  <path d="M7 60H11M27 60H30M34 63H37M39 60H42M65 59H68M69 62H71M85 56H90M5 64H6" stroke="#b77b4c" stroke-width="1" fill="none"/>
+  <use xlink:href="#statue" x="5" y="54"/>
+  <use xlink:href="#statue" x="21" y="53"/>
+  <use xlink:href="#statue" x="38" y="52"/>
+  <use xlink:href="#statue" x="54" y="51"/>
+  <use xlink:href="#statue" x="94" y="49"/>
+  <path d="M41 47V35M39 37H43" stroke-width="1.3"/>
+  <path d="M2 77H15M28 77H47M63 75H78M89 74H98M53 78H61" fill="none" stroke="#3f7f8d" stroke-width="1.7"/>
+</svg>

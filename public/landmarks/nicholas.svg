@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100" height="80" viewBox="0 0 100 80" fill="#ffe0a6" stroke="#413c39" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">
+  <title>Kostel svatého Mikuláše</title>
+  <defs>
+    <g id="window">
+      <path d="M-2.5 10V3A2.5 2.5 0 0 1 2.5 3V10Z" fill="#344858"/>
+      <path d="M0 1.5V10M-2 4H2" stroke="#b69270" stroke-width=".75"/>
+      <path d="M-3.5 11H3.5" stroke="#a56f48" stroke-width="1.2"/>
+    </g>
+    <g id="column">
+      <path d="M-1 0H1V14H-1Z" fill="#fff3cd" stroke="#b58957" stroke-width=".65"/>
+      <path d="M-1.6 1H1.6M-1.6 13H1.6" stroke="#986341" stroke-width=".8"/>
+    </g>
+    <g id="cross">
+      <path d="M0 0V6M-1.7 2H1.7" stroke-width="1.1"/>
+      <circle cy="5.5" r="1" fill="#efb120" stroke-width=".5"/>
+    </g>
+  </defs>
+  <path d="M54 77V34H74L81 38V77Z" fill="#c2895a"/>
+  <path d="M54 78V33H74V78Z"/>
+  <path d="M53 34Q54 31 56 30C54 21 62 22 63 18H69Q70 21 75 24L76 30 81 37 74 34Z" fill="#29715c"/>
+  <path d="M53 34Q54 31 56 30C54 21 62 22 63 18H67Q71 22 69 30L72 34Z" fill="#48a48a" stroke="none"/>
+  <path d="M62 18V13H69V18ZM61 13Q64 11 65.5 6 67 11 70 13Z" fill="#348c7b"/>
+  <use xlink:href="#cross" x="65.5" y="1"/>
+  <path d="M65.5 13V18M57 30H75M63 18Q58 27 61 30M67 18Q70 25 69 30M53 34H75L81 37" fill="none"/>
+  <path d="M52 34H75L82 37V40L74 37H52ZM53 47H75L81 50V52L74 49H53ZM53 61H75L81 64V66L74 63H53Z" fill="#fff2c6"/>
+  <circle cx="65" cy="42" r="5" fill="#263e4d" stroke="#a96c3a" stroke-width="1.5"/>
+  <path d="M65 39V42L68 43" stroke="#ffeda4" stroke-width="1.15" fill="none"/>
+  <use xlink:href="#window" x="65" y="50"/>
+  <use xlink:href="#window" x="65" y="65"/>
+  <path d="M78 42V47M78 54V60M78 68V74" stroke="#594438" stroke-width="2.1"/>
+  <path d="M21 77V41H61V77Z" fill="#d2a268"/>
+  <path d="M24 77V40H53V77Z"/>
+  <path d="M20 40Q20 23 37 18H45Q62 23 62 40Z" fill="#378e78"/>
+  <path d="M21 39Q22 25 37 19Q28 25 29 39Z" fill="#8ac4a1" stroke="none"/>
+  <path d="M47 20Q61 25 61 40H49Q52 29 47 20Z" fill="#236351" stroke="none"/>
+  <path d="M38 18Q30 24 30 40M41 18V40M44 18Q52 24 52 40" fill="none" stroke="#2b5a50" stroke-width="1.1"/>
+  <path d="M36 19V13H46V19ZM35 13Q35 10 41 8 47 10 47 13Z" fill="#378e78"/>
+  <use xlink:href="#cross" x="41" y="3"/>
+  <path d="M39 14V17M43 14V17" stroke-width="1.8"/>
+  <path d="M18 40H64L61 43H21ZM19 56H63L61 59H21Z" fill="#ffefc0"/>
+  <use xlink:href="#window" x="28" y="44"/>
+  <use xlink:href="#window" x="40" y="44"/>
+  <use xlink:href="#window" x="53" y="44"/>
+  <use xlink:href="#column" x="22" y="43"/>
+  <use xlink:href="#column" x="34" y="43"/>
+  <use xlink:href="#column" x="47" y="43"/>
+  <use xlink:href="#column" x="59" y="43"/>
+  <path d="M15 78V66H66V78Z" fill="#ffdfab"/>
+  <path d="M13 66 23 58H56L67 66Z" fill="#ca592f"/>
+  <path d="M32 78V64H49V78Z" fill="#f3c384"/>
+  <path d="M27 67Q29 62 34 62Q40 52 46 62Q51 62 54 67Z" fill="#fff2c6"/>
+  <circle cx="40.5" cy="62.6" r="1.6" fill="#3f625d"/>
+  <path d="M37 78V72A3.5 3.5 0 0 1 44 72V78ZM20 75V70H23V75ZM26 75V70H29V75ZM52 75V70H55V75ZM58 75V70H61V75Z" fill="#54453f"/>
+  <path d="M14 78H82" stroke-width="1.6"/>
+</svg>

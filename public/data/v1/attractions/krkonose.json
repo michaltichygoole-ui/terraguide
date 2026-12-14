@@ -1,0 +1,93 @@
+[
+  {
+    "id": "Q617511",
+    "region": "krkonose",
+    "name": "Sněžka",
+    "en": "Sněžka",
+    "lon": 15.740278,
+    "lat": 50.736111,
+    "type": "nature",
+    "csText": "Hřebenem Sněžky prochází česko-polská hranice. Nejvyšší vrchol Krkonoš i celého Česka se na polských mapách jmenuje Śnieżka.",
+    "enText": "The Czech–Polish border crosses the summit of the highest mountain in Czechia. On Polish maps its name is Śnieżka.",
+    "url": "https://www.wikidata.org/wiki/Q617511",
+    "date": "2026-12-14"
+  },
+  {
+    "id": "Q132423",
+    "region": "krkonose",
+    "name": "Luční bouda",
+    "en": "Luční Bouda Lodge",
+    "lon": 15.696921,
+    "lat": 50.734409,
+    "type": "monument",
+    "csText": "Horská bouda stojí na Bílé louce ve výšce 1 410 metrů. Kolem protéká Bílé Labe pramenící v nedalekém rašeliništi.",
+    "enText": "The lodge stands on Bílá louka at an elevation of 1,410 metres. The stream beside it rises in the nearby peat bog.",
+    "url": "https://www.wikidata.org/wiki/Q132423",
+    "date": "2026-12-14"
+  },
+  {
+    "id": "Q2013287",
+    "region": "krkonose",
+    "name": "Obří důl",
+    "en": "Obří Důl Valley",
+    "lon": 15.723611,
+    "lat": 50.715917,
+    "type": "nature",
+    "csText": "Údolí mezi Pecí pod Sněžkou a úpatím Sněžky vyhloubil ledovec. Později tu horníci dobývali kovové rudy.",
+    "enText": "A glacier carved this valley between Pec pod Sněžkou and the foot of Sněžka. Miners later worked its metal ores.",
+    "url": "https://www.wikidata.org/wiki/Q2013287",
+    "date": "2026-12-14"
+  },
+  {
+    "id": "Q11087134",
+    "region": "krkonose",
+    "name": "Úpské rašeliniště",
+    "en": "Úpa Peat Bog",
+    "lon": 15.708333,
+    "lat": 50.734722,
+    "type": "nature",
+    "csText": "Mezi Luční boudou a hraničním hřebenem leží největší vrchoviště Krkonoš. Část rašeliniště zasahuje za hranici do Polska.",
+    "enText": "The largest raised bog in the Giant Mountains lies between Luční bouda and the border ridge. Part of it extends into Poland.",
+    "url": "https://www.wikidata.org/wiki/Q11087134",
+    "date": "2026-12-14"
+  },
+  {
+    "id": "Q1767298",
+    "region": "krkonose",
+    "name": "Luční hora",
+    "en": "Luční Hora",
+    "lon": 15.6825,
+    "lat": 50.7278,
+    "type": "nature",
+    "csText": "Druhá nejvyšší hora Česka má široký, plochý vrchol. Zvedá se jihozápadně od Luční boudy na území Špindlerova Mlýna.",
+    "enText": "Czechia’s second highest mountain has a broad, flat summit. It rises southwest of Luční bouda in the municipality of Špindlerův Mlýn.",
+    "url": "https://www.wikidata.org/wiki/Q1767298",
+    "date": "2026-12-14"
+  },
+  {
+    "id": "Q2358834",
+    "region": "krkonose",
+    "name": "Studniční hora",
+    "en": "Studniční Hora",
+    "lon": 15.7061,
+    "lat": 50.7269,
+    "type": "nature",
+    "csText": "Studniční hora se zvedá jižně od Úpského rašeliniště. Vrchol vysoký 1 555 metrů patří k nejvyšším v Česku.",
+    "enText": "South of the Úpa peat bog, this mountain reaches 1,555 metres. It ranks among the highest peaks in Czechia.",
+    "url": "https://www.wikidata.org/wiki/Q2358834",
+    "date": "2026-12-14"
+  },
+  {
+    "id": "Q9325939",
+    "region": "krkonose",
+    "name": "Růžová hora",
+    "en": "Růžová Hora",
+    "lon": 15.7403,
+    "lat": 50.7206,
+    "type": "nature",
+    "csText": "Na hřebeni mezi Sněžkou a Pecí pod Sněžkou leží Růžová hora. Od vrcholu Sněžky ji dělí asi dva kilometry.",
+    "enText": "Růžová hora rises on the ridge running south from Sněžka towards Pec pod Sněžkou, about two kilometres from the summit of Sněžka.",
+    "url": "https://www.wikidata.org/wiki/Q9325939",
+    "date": "2026-12-14"
+  }
+]

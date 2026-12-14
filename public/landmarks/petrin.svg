@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100" height="80" viewBox="0 0 100 80" fill="#f2bc7d" stroke="#393e42" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+  <title>Petřínská rozhledna</title>
+  <defs>
+    <g id="side">
+      <path d="M47 24 40 56 33 73H29L37 54 45 24Z" fill="#b46f48"/>
+      <path d="M46 26 39 55 31 72" fill="none" stroke="#f8c283" stroke-width=".8"/>
+      <path d="M43 31 55 37 40 44 59 52 34 63 66 72M35 64H65M40 43H60M41 37H59M43 31H57" fill="none" stroke="#77482f" stroke-width="1.1"/>
+      <path d="M37 72 46 55 49 24" fill="none" stroke-width="1.3"/>
+    </g>
+    <g id="deck">
+      <path d="M-14 3V-2H14V3Z" fill="#fdf2d1"/>
+      <path d="M-13 3H13L10 6H-10Z" fill="#ad613d"/>
+      <path d="M-10-2V3M-6-2V3M-2-2V3M2-2V3M6-2V3M10-2V3" stroke="#734f32" stroke-width="1.2"/>
+      <path d="M-15-2H15M-14 3H14" stroke-width="1.4"/>
+    </g>
+  </defs>
+  <path d="M48 17 50 2 52 17Z" fill="#c87d4d"/>
+  <path d="M48 8H52M47 12H53M49 4H51" fill="none"/>
+  <path d="M47 71V26H53V71Z" fill="#748a8a"/>
+  <path d="M49 27V70" stroke="#fff1d2" stroke-width="1.3"/>
+  <use xlink:href="#side"/>
+  <use xlink:href="#side" transform="translate(100) scale(-1 1)"/>
+  <use xlink:href="#deck" x="50" y="52"/>
+  <path d="M40 21 44 16H56L60 21Z" fill="#437965"/>
+  <path d="M41 21H59V26H41Z" fill="#e9ddbd"/>
+  <path d="M44 22V25M48 22V25M52 22V25M56 22V25" fill="none" stroke="#2d5264" stroke-width="2"/>
+  <path d="M40 26H60L56 29H44Z" fill="#ba6e4b"/>
+  <path d="M28 78V72H72V78Z" fill="#fee3b2"/>
+  <path d="M26 72 33 68H67L74 72Z" fill="#44856a"/>
+  <path d="M46 78V75Q50 70 54 75V78M34 75H36M40 75H42M58 75H60M64 75H66" fill="#395967" stroke-width="2"/>
+  <path d="M18 78Q16 72 20 70 19 65 23 65 24 61 26 63 29 66 27 69 32 71 30 77L34 78ZM68 78Q66 72 71 71 69 64 74 66 77 57 81 66 80 71 83 72 86 76 82 78Z" fill="#537b4f"/>
+  <path d="M21 70Q20 67 24 67M74 69Q75 65 78 66" fill="none" stroke="#a9be58" stroke-width="1.8"/>
+  <path d="M16 78H84" stroke-width="1.6"/>
+</svg>

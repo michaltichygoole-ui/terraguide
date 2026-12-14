@@ -1,0 +1,359 @@
+{
+  "schema_version": "1.0",
+  "regions": [
+    {
+      "id": "prague",
+      "name": "Praha",
+      "country": "CZ",
+      "center": [
+        14.414,
+        50.0873
+      ],
+      "z": 14,
+      "radius_km": 3.55,
+      "tiles": [
+        8845,
+        5548,
+        8850,
+        5552
+      ],
+      "bounding_box": [
+        14.34814453,
+        50.05008478,
+        14.47998047,
+        50.1205781
+      ],
+      "source_updated_at": "2026-11-16",
+      "coverage_status": "partial",
+      "layers": [
+        "tiles",
+        "attractions",
+        "hiking",
+        "transport"
+      ]
+    },
+    {
+      "id": "cesky-krumlov",
+      "name": "Český Krumlov",
+      "country": "CZ",
+      "center": [
+        14.315,
+        48.811
+      ],
+      "z": 14,
+      "radius_km": 2.5,
+      "tiles": [
+        8841,
+        5638,
+        8845,
+        5641
+      ],
+      "bounding_box": [
+        14.26025391,
+        48.77791276,
+        14.37011719,
+        48.83579746
+      ],
+      "source_updated_at": "2026-11-16",
+      "coverage_status": "partial",
+      "layers": [
+        "tiles",
+        "attractions",
+        "hiking"
+      ]
+    },
+    {
+      "id": "karlstejn",
+      "name": "Karlštejn",
+      "country": "CZ",
+      "center": [
+        14.188,
+        49.939
+      ],
+      "z": 14,
+      "radius_km": 2.5,
+      "tiles": [
+        8836,
+        5559,
+        8839,
+        5562
+      ],
+      "bounding_box": [
+        14.15039062,
+        49.908787,
+        14.23828125,
+        49.96535591
+      ],
+      "source_updated_at": "2026-11-16",
+      "coverage_status": "partial",
+      "layers": [
+        "tiles",
+        "attractions",
+        "hiking",
+        "transport"
+      ]
+    },
+    {
+      "id": "krkonose",
+      "name": "Krkonoše",
+      "country": "CZ",
+      "center": [
+        15.71,
+        50.725
+      ],
+      "z": 12,
+      "radius_km": 11.5,
+      "tiles": [
+        2224,
+        1374,
+        2228,
+        1378
+      ],
+      "bounding_box": [
+        15.46875,
+        50.56928287,
+        15.90820312,
+        50.84757295
+      ],
+      "source_updated_at": "2026-11-16",
+      "coverage_status": "partial",
+      "layers": [
+        "tiles",
+        "attractions",
+        "hiking"
+      ]
+    },
+    {
+      "id": "rome",
+      "name": "Roma",
+      "country": "IT",
+      "center": [
+        12.485,
+        41.895
+      ],
+      "z": 14,
+      "radius_km": 2.8,
+      "tiles": [
+        8758,
+        6086,
+        8761,
+        6089
+      ],
+      "bounding_box": [
+        12.43652344,
+        41.86956083,
+        12.52441406,
+        41.9349765
+      ],
+      "source_updated_at": "2026-11-16",
+      "coverage_status": "partial",
+      "layers": [
+        "tiles",
+        "attractions"
+      ]
+    },
+    {
+      "id": "paris",
+      "name": "Paris",
+      "country": "FR",
+      "center": [
+        2.337,
+        48.86
+      ],
+      "z": 14,
+      "radius_km": 3.6,
+      "tiles": [
+        8296,
+        5634,
+        8300,
+        5638
+      ],
+      "bounding_box": [
+        2.28515625,
+        48.82133255,
+        2.39501953,
+        48.89361536
+      ],
+      "source_updated_at": "2026-11-16",
+      "coverage_status": "partial",
+      "layers": [
+        "tiles",
+        "attractions"
+      ]
+    },
+    {
+      "id": "barcelona",
+      "name": "Barcelona",
+      "country": "ES",
+      "center": [
+        2.171,
+        41.39
+      ],
+      "z": 14,
+      "radius_km": 3.2,
+      "tiles": [
+        8289,
+        6117,
+        8292,
+        6120
+      ],
+      "bounding_box": [
+        2.13134766,
+        41.36031866,
+        2.21923828,
+        41.4262532
+      ],
+      "source_updated_at": "2026-11-16",
+      "coverage_status": "partial",
+      "layers": [
+        "tiles",
+        "attractions"
+      ]
+    },
+    {
+      "id": "vienna",
+      "name": "Wien",
+      "country": "AT",
+      "center": [
+        16.37,
+        48.208
+      ],
+      "z": 14,
+      "radius_km": 2.5,
+      "tiles": [
+        8935,
+        5679,
+        8938,
+        5682
+      ],
+      "bounding_box": [
+        16.32568359,
+        48.18073851,
+        16.41357422,
+        48.23930899
+      ],
+      "source_updated_at": "2026-11-16",
+      "coverage_status": "partial",
+      "layers": [
+        "tiles",
+        "attractions"
+      ]
+    },
+    {
+      "id": "london",
+      "name": "London",
+      "country": "GB",
+      "center": [
+        -0.126,
+        51.507
+      ],
+      "z": 14,
+      "radius_km": 3.1,
+      "tiles": [
+        8184,
+        5446,
+        8188,
+        5450
+      ],
+      "bounding_box": [
+        -0.17578125,
+        51.46769696,
+        -0.06591797,
+        51.5360856
+      ],
+      "source_updated_at": "2026-11-16",
+      "coverage_status": "partial",
+      "layers": [
+        "tiles",
+        "attractions"
+      ]
+    },
+    {
+      "id": "santa-maria",
+      "name": "Santa Maria",
+      "country": "CV",
+      "center": [
+        -22.905,
+        16.599
+      ],
+      "z": 14,
+      "radius_km": 2.5,
+      "tiles": [
+        7148,
+        7424,
+        7150,
+        7426
+      ],
+      "bounding_box": [
+        -22.93945312,
+        16.57302272,
+        -22.87353516,
+        16.63619188
+      ],
+      "source_updated_at": "2026-11-16",
+      "coverage_status": "partial",
+      "layers": [
+        "tiles",
+        "attractions"
+      ]
+    },
+    {
+      "id": "tokyo",
+      "name": "東京",
+      "country": "JP",
+      "center": [
+        139.765,
+        35.681
+      ],
+      "z": 14,
+      "radius_km": 3.5,
+      "tiles": [
+        14551,
+        6449,
+        14554,
+        6453
+      ],
+      "bounding_box": [
+        139.72412109,
+        35.63944107,
+        139.81201172,
+        35.72867704
+      ],
+      "source_updated_at": "2026-11-16",
+      "coverage_status": "partial",
+      "layers": [
+        "tiles",
+        "attractions"
+      ]
+    },
+    {
+      "id": "new-york",
+      "name": "New York",
+      "country": "US",
+      "center": [
+        -73.985,
+        40.753
+      ],
+      "z": 14,
+      "radius_km": 2.8,
+      "tiles": [
+        4823,
+        6156,
+        4826,
+        6159
+      ],
+      "bounding_box": [
+        -74.02587891,
+        40.71395583,
+        -73.93798828,
+        40.78054143
+      ],
+      "source_updated_at": "2026-11-16",
+      "coverage_status": "partial",
+      "layers": [
+        "tiles",
+        "attractions"
+      ]
+    }
+  ]
+}

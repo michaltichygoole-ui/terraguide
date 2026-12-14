@@ -1,0 +1,2195 @@
+{
+  "schema_version": "1.0",
+  "checksum_algorithm": "SHA-256",
+  "datasets": [
+    {
+      "schema_version": "1.0",
+      "dataset_version": "20261122_124456_pt",
+      "layer": "tiles",
+      "region_id": "prague",
+      "bounding_box": [
+        14.34814453,
+        50.05008478,
+        14.47998047,
+        50.1205781
+      ],
+      "source": "https://btrfs.openfreemap.com/areas/planet/20261122_124456_pt/tiles.pmtiles",
+      "license": "ODbL-1.0 (OSM data), CC-BY-4.0 (OpenMapTiles schema)",
+      "attribution": "OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors",
+      "generated_at": "2026-12-14T09:25:22Z",
+      "source_updated_at": "2026-11-16",
+      "published_at": null,
+      "feature_count": 150667,
+      "file_size": 8473847,
+      "checksum": "ecfccfbe6c285e6f1e717a107cdb7fcdde2bbbba76c56e29a2b62be26467b3f3",
+      "coverage_status": "partial",
+      "minzoom": 14,
+      "maxzoom": 14,
+      "files": [
+        {
+          "path": "tiles/14/8845/5548.pbf",
+          "file_size": 55837,
+          "checksum": "9beee59f1e135fe3860d69aba57c6db7b79be9022b0251e2e2d2fa73be3003b5"
+        },
+        {
+          "path": "tiles/14/8845/5549.pbf",
+          "file_size": 203405,
+          "checksum": "9be4a861568040cd88c00509b67866431d65fc571090ebd72ce022bbfeaa8191"
+        },
+        {
+          "path": "tiles/14/8845/5550.pbf",
+          "file_size": 206556,
+          "checksum": "bf128d60eb96d72b66f2fdf86d0edf8b2814c806ddafdc63a01d692a39547657"
+        },
+        {
+          "path": "tiles/14/8845/5551.pbf",
+          "file_size": 131232,
+          "checksum": "37fab42decc7e88af68fe98dcfb6a8526d85a2da65aa0700beb71189edfaef37"
+        },
+        {
+          "path": "tiles/14/8845/5552.pbf",
+          "file_size": 158000,
+          "checksum": "58b7e6837c836a3d7a84802bffb3b2e627635ced73c1433bcef0a2fff2224ad9"
+        },
+        {
+          "path": "tiles/14/8846/5548.pbf",
+          "file_size": 179095,
+          "checksum": "db3b0d8b89713b26d73099adc6a8ebc53bfd7cdc14f80f6a608c2400217d154a"
+        },
+        {
+          "path": "tiles/14/8846/5549.pbf",
+          "file_size": 316228,
+          "checksum": "12b899e68715b2514b47d1a99bc9a8a5a853e6c395b7de17f31ed861a880631f"
+        },
+        {
+          "path": "tiles/14/8846/5550.pbf",
+          "file_size": 252602,
+          "checksum": "0135870f59f6d9f23d9cb364d7fd326ef41961db0511fa2e6417b7e0214e973c"
+        },
+        {
+          "path": "tiles/14/8846/5551.pbf",
+          "file_size": 210391,
+          "checksum": "e7f1b2c070632b5779d0df84376fe0fd7e1d237e603e091927099d5369cca617"
+        },
+        {
+          "path": "tiles/14/8846/5552.pbf",
+          "file_size": 135893,
+          "checksum": "99167261678ad692678dbcf3117e2e077db9e3f552f839dc5b848dc07dc72920"
+        },
+        {
+          "path": "tiles/14/8847/5548.pbf",
+          "file_size": 204740,
+          "checksum": "362b41a11324de154ddcbef7e0c9d13967ccc800653ea4bbb4a1441d914aa41e"
+        },
+        {
+          "path": "tiles/14/8847/5549.pbf",
+          "file_size": 416514,
+          "checksum": "b3e4d579483106051dabb8dd8c206ad5d997ae375632693aa3cb0d665dc10df2"
+        },
+        {
+          "path": "tiles/14/8847/5550.pbf",
+          "file_size": 506835,
+          "checksum": "22e3d53ad6fc91c1a13a8471c54700dbdd869fc05a3bc4754217eca0880f82d8"
+        },
+        {
+          "path": "tiles/14/8847/5551.pbf",
+          "file_size": 371668,
+          "checksum": "2e987cf501c40509e4776322e32603c803756adbd55dafd94f10d8d5e622b524"
+        },
+        {
+          "path": "tiles/14/8847/5552.pbf",
+          "file_size": 176257,
+          "checksum": "be1429f557f65fc153ebe31bd6c36a64011d7dca21ff291b6525e0c5a9a4305f"
+        },
+        {
+          "path": "tiles/14/8848/5548.pbf",
+          "file_size": 124273,
+          "checksum": "9086c53e6ba8e79ddb7d25a0545535942f6e9a937bc5a2476dc1396c58a5c61c"
+        },
+        {
+          "path": "tiles/14/8848/5549.pbf",
+          "file_size": 372936,
+          "checksum": "ec3c4a2f5c1b628ffaf3ee28dbe751f5e998806334fee1dd17772559ed9b203e"
+        },
+        {
+          "path": "tiles/14/8848/5550.pbf",
+          "file_size": 755661,
+          "checksum": "15fca72c3d70032a7d1e496783c335cb41e94e22c7deddf11990ade6f612c03b"
+        },
+        {
+          "path": "tiles/14/8848/5551.pbf",
+          "file_size": 533289,
+          "checksum": "bd87db3a309e19ff3b5675bbdffb36001056a6fbe16d77d086fb2407d11b781d"
+        },
+        {
+          "path": "tiles/14/8848/5552.pbf",
+          "file_size": 282424,
+          "checksum": "2d9745d5a4bc8d3f549527bd8e411606e02ba4d6dc09dcb6b9edeaddb9da6a8c"
+        },
+        {
+          "path": "tiles/14/8849/5548.pbf",
+          "file_size": 208253,
+          "checksum": "fdd73eb22a42ee9cc4f646ddabcc38027330acfc0a8ab4463eb7f2ea038d4901"
+        },
+        {
+          "path": "tiles/14/8849/5549.pbf",
+          "file_size": 310543,
+          "checksum": "77750b91f3eb1971c355d500cd465c212c3805cfc660d17e09244d077e2747ca"
+        },
+        {
+          "path": "tiles/14/8849/5550.pbf",
+          "file_size": 482215,
+          "checksum": "98a19337470dea08696d20a16a098d7a393643e57d557a13acf79b98ad28bb53"
+        },
+        {
+          "path": "tiles/14/8849/5551.pbf",
+          "file_size": 449031,
+          "checksum": "d5b131c30f201fb06d5537f9fe52a527a447995d0fa6998accf65587609c6f33"
+        },
+        {
+          "path": "tiles/14/8849/5552.pbf",
+          "file_size": 283916,
+          "checksum": "5e27e253ab65db5851e592140e72199dbb11580a2834c73c1cf756ab76e47a4b"
+        },
+        {
+          "path": "tiles/14/8850/5548.pbf",
+          "file_size": 239556,
+          "checksum": "696c68b31055d38694bdad95eaa16cf6a26a7fbb67f0e22893020487582055df"
+        },
+        {
+          "path": "tiles/14/8850/5549.pbf",
+          "file_size": 199107,
+          "checksum": "80faf78329059c7baf851d25d7c5c35832dcc9a9f650c34bb91d3ed287e989be"
+        },
+        {
+          "path": "tiles/14/8850/5550.pbf",
+          "file_size": 260509,
+          "checksum": "ff7817734abe6b70da2d33459a39625aa8d826eb11d22b7a78f75ab44e53aca4"
+        },
+        {
+          "path": "tiles/14/8850/5551.pbf",
+          "file_size": 295409,
+          "checksum": "0cbbfc46c380d5b8be2d870e70e563cba066e84002122df982c609e4cacb86e0"
+        },
+        {
+          "path": "tiles/14/8850/5552.pbf",
+          "file_size": 151472,
+          "checksum": "041250a1d29f6c73ae904c14f5ab892612bc76299f00a6f43791bab3296bd1cc"
+        }
+      ],
+      "layer_counts": {
+        "aeroway": 4,
+        "boundary": 32,
+        "building": 1962,
+        "housenumber": 42338,
+        "landcover": 9257,
+        "landuse": 2417,
+        "mountain_peak": 366,
+        "park": 242,
+        "place": 386,
+        "poi": 74804,
+        "transportation": 13346,
+        "transportation_name": 4534,
+        "water": 312,
+        "water_name": 294,
+        "waterway": 373
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "dataset_version": "51bda08e161cf1bc",
+      "layer": "attractions",
+      "region_id": "prague",
+      "bounding_box": [
+        14.34814453,
+        50.05008478,
+        14.47998047,
+        50.1205781
+      ],
+      "source": "www.wikidata.org",
+      "license": "Apache-2.0 (text), CC0-1.0 (Wikidata)",
+      "attribution": "TerraGuide · Wikidata",
+      "generated_at": "2026-12-14T09:29:56Z",
+      "source_updated_at": null,
+      "published_at": null,
+      "feature_count": 21,
+      "file_size": 11606,
+      "checksum": "51bda08e161cf1bc519dfbdcd5deb6d7769d6c918c413002557b0639e6472e1a",
+      "coverage_status": "partial",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "path": "attractions/prague.json",
+      "retrieved_at": "2026-12-14"
+    },
+    {
+      "schema_version": "1.0",
+      "dataset_version": "17faf2e1b2f8b86b",
+      "layer": "hiking",
+      "region_id": "prague",
+      "bounding_box": [
+        14.34814453,
+        50.05008478,
+        14.47998047,
+        50.1205781
+      ],
+      "source": "https://download.geofabrik.de/europe/czech-republic/",
+      "license": "ODbL 1.0",
+      "attribution": "© OpenStreetMap contributors · Geofabrik · ODbL 1.0",
+      "generated_at": "2026-12-14T09:26:53Z",
+      "source_updated_at": "2026-12-13T21:20:59Z",
+      "published_at": null,
+      "feature_count": 894,
+      "file_size": 424588,
+      "checksum": "17faf2e1b2f8b86b5fe7b4d55e32b84005470f55069cbd9c92417e4cc8bdb2d8",
+      "coverage_status": "partial",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "path": "hiking/prague.geojson"
+    },
+    {
+      "schema_version": "1.0",
+      "dataset_version": "92dc024a7a95f4c4",
+      "layer": "transport",
+      "region_id": "prague",
+      "bounding_box": [
+        14.34814453,
+        50.05008478,
+        14.47998047,
+        50.1205781
+      ],
+      "source": "https://data.pid.cz/PID_GTFS.zip",
+      "license": "CC BY 4.0",
+      "attribution": "ROPID · PID GTFS (modified) · CC BY 4.0",
+      "generated_at": "2026-12-14T09:25:34Z",
+      "source_updated_at": "2026-12-14T03:09:04Z",
+      "published_at": null,
+      "feature_count": 809,
+      "file_size": 835347,
+      "checksum": "92dc024a7a95f4c4de776ecad85006574893d032156528e0cd26c4e7730a973b",
+      "coverage_status": "partial",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "path": "transport/prague.geojson",
+      "valid_from": "2026-12-14",
+      "valid_until": "2026-12-27"
+    },
+    {
+      "schema_version": "1.0",
+      "dataset_version": "20261122_124456_pt",
+      "layer": "tiles",
+      "region_id": "cesky-krumlov",
+      "bounding_box": [
+        14.26025391,
+        48.77791276,
+        14.37011719,
+        48.83579746
+      ],
+      "source": "https://btrfs.openfreemap.com/areas/planet/20261122_124456_pt/tiles.pmtiles",
+      "license": "ODbL-1.0 (OSM data), CC-BY-4.0 (OpenMapTiles schema)",
+      "attribution": "OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors",
+      "generated_at": "2026-12-14T09:25:22Z",
+      "source_updated_at": "2026-11-16",
+      "published_at": null,
+      "feature_count": 18123,
+      "file_size": 1121551,
+      "checksum": "53e5e8c0d1f82efce1a3f325977f68949753de21126c460148d701af9df929a1",
+      "coverage_status": "partial",
+      "minzoom": 14,
+      "maxzoom": 14,
+      "files": [
+        {
+          "path": "tiles/14/8841/5638.pbf",
+          "file_size": 14685,
+          "checksum": "cb0c8f4cdc14f3b4402ec3ee677cbe88a11a9b2dc1613a0c3429a943caa7226c"
+        },
+        {
+          "path": "tiles/14/8841/5639.pbf",
+          "file_size": 35725,
+          "checksum": "b5fabeec93a375df20368fbb5c9173c61c44706de3a383fd40bd2b7382f35f35"
+        },
+        {
+          "path": "tiles/14/8841/5640.pbf",
+          "file_size": 16739,
+          "checksum": "4d8f6052d88c0157a7e3b28aafa197bc3ef1e3777460b6ebdfdb69135f850f04"
+        },
+        {
+          "path": "tiles/14/8841/5641.pbf",
+          "file_size": 10073,
+          "checksum": "7fd85914c2bda4d2c145d68174f2e23eaa56e96e09dc64f5e8d6cdc342763a12"
+        },
+        {
+          "path": "tiles/14/8842/5638.pbf",
+          "file_size": 36525,
+          "checksum": "42397b3448291983a1b3024e25673e92bbc0f5677c0848607c47a8270b819be9"
+        },
+        {
+          "path": "tiles/14/8842/5639.pbf",
+          "file_size": 52147,
+          "checksum": "9ee4bebf319c29a36c24d13269ec2afd321dd266b9c9773056d5af737d40e449"
+        },
+        {
+          "path": "tiles/14/8842/5640.pbf",
+          "file_size": 26985,
+          "checksum": "8384361aff30f0fa31da7705798955ea39fad759ce18ccbbb0116f4c84bf1a38"
+        },
+        {
+          "path": "tiles/14/8842/5641.pbf",
+          "file_size": 52427,
+          "checksum": "8ed5fea530b7e7c4ff5375271446746134d2aa19e4cf1f2ec36ea31fd8ada2cb"
+        },
+        {
+          "path": "tiles/14/8843/5638.pbf",
+          "file_size": 90158,
+          "checksum": "54b9e3572d5184c53eb5008d23a9a88c1489f966a045895d8aa642ab08000bb7"
+        },
+        {
+          "path": "tiles/14/8843/5639.pbf",
+          "file_size": 304765,
+          "checksum": "6d3711a25d593899c60609eb682f0742b69756e77b8391ff665f3c6c2aa6e6af"
+        },
+        {
+          "path": "tiles/14/8843/5640.pbf",
+          "file_size": 152768,
+          "checksum": "083eb5a9e29712d4a58cc10f60908d54262fdf10cac9e92edcf8f8d51e27bd75"
+        },
+        {
+          "path": "tiles/14/8843/5641.pbf",
+          "file_size": 17652,
+          "checksum": "2227d6d1bcd20de5c2d59e6649217287af6f382fa2f4ea5c4fb0e647066c57b8"
+        },
+        {
+          "path": "tiles/14/8844/5638.pbf",
+          "file_size": 99001,
+          "checksum": "57571c898c7520a3a83f62979b4161359d1a7778a93f55df5cef6dd553585654"
+        },
+        {
+          "path": "tiles/14/8844/5639.pbf",
+          "file_size": 80639,
+          "checksum": "d7c6c93c9f74117f20918c0cca9a582505d47452b9e293db0eb64e265f58981e"
+        },
+        {
+          "path": "tiles/14/8844/5640.pbf",
+          "file_size": 30741,
+          "checksum": "b63e3e225ba44e2c07c31d5fbb9878b7dfb6cf9d53b79ebb9c65d474be4bc50f"
+        },
+        {
+          "path": "tiles/14/8844/5641.pbf",
+          "file_size": 14644,
+          "checksum": "77e07387d54761e7ad45c4f2713c72cc1298cf2870299fa5ce1daa449bcbbcd2"
+        },
+        {
+          "path": "tiles/14/8845/5638.pbf",
+          "file_size": 27359,
+          "checksum": "834b1607ec767567c7563a44d272c381678ca99f1eeccfe77dd26ec8a0d88e5e"
+        },
+        {
+          "path": "tiles/14/8845/5639.pbf",
+          "file_size": 20336,
+          "checksum": "ba44cee6ae3b444d93ea923ee64ac2a1cc8ea4144e75690b3fa3c9f19667ee57"
+        },
+        {
+          "path": "tiles/14/8845/5640.pbf",
+          "file_size": 11274,
+          "checksum": "b78abc3ef57e3dffce6d65ae0fddcd0c259e648943a04d59aba714b9506c0b49"
+        },
+        {
+          "path": "tiles/14/8845/5641.pbf",
+          "file_size": 26908,
+          "checksum": "1563cb2300f66e1f2004e0482c47c985d95fa70f48c9d473ae268f06c4d76818"
+        }
+      ],
+      "layer_counts": {
+        "aeroway": 1,
+        "boundary": 19,
+        "building": 350,
+        "housenumber": 2229,
+        "landcover": 3651,
+        "landuse": 355,
+        "mountain_peak": 254,
+        "park": 79,
+        "place": 265,
+        "poi": 8481,
+        "transportation": 1399,
+        "transportation_name": 364,
+        "water": 133,
+        "water_name": 116,
+        "waterway": 427
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "dataset_version": "f5fb4840c4358fa2",
+      "layer": "attractions",
+      "region_id": "cesky-krumlov",
+      "bounding_box": [
+        14.26025391,
+        48.77791276,
+        14.37011719,
+        48.83579746
+      ],
+      "source": "www.wikidata.org",
+      "license": "Apache-2.0 (text), CC0-1.0 (Wikidata)",
+      "attribution": "TerraGuide · Wikidata",
+      "generated_at": "2026-12-14T09:29:56Z",
+      "source_updated_at": null,
+      "published_at": null,
+      "feature_count": 7,
+      "file_size": 4027,
+      "checksum": "f5fb4840c4358fa2f96794947a8586a8b3c0761827566caa9e8f57f5f7d2df1b",
+      "coverage_status": "partial",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "path": "attractions/cesky-krumlov.json",
+      "retrieved_at": "2026-12-14"
+    },
+    {
+      "schema_version": "1.0",
+      "dataset_version": "15c26e9070de3079",
+      "layer": "hiking",
+      "region_id": "cesky-krumlov",
+      "bounding_box": [
+        14.26025391,
+        48.77791276,
+        14.37011719,
+        48.83579746
+      ],
+      "source": "https://download.geofabrik.de/europe/czech-republic/",
+      "license": "ODbL 1.0",
+      "attribution": "© OpenStreetMap contributors · Geofabrik · ODbL 1.0",
+      "generated_at": "2026-12-14T09:30:31Z",
+      "source_updated_at": "2026-12-13T21:20:59Z",
+      "published_at": null,
+      "feature_count": 946,
+      "file_size": 482450,
+      "checksum": "15c26e9070de3079c23dc518fc2f69c3488d4b2b393b1d209d8dbcf243dfdfde",
+      "coverage_status": "partial",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "path": "hiking/cesky-krumlov.geojson"
+    },
+    {
+      "schema_version": "1.0",
+      "dataset_version": "20261122_124456_pt",
+      "layer": "tiles",
+      "region_id": "karlstejn",
+      "bounding_box": [
+        14.15039062,
+        49.908787,
+        14.23828125,
+        49.96535591
+      ],
+      "source": "https://btrfs.openfreemap.com/areas/planet/20261122_124456_pt/tiles.pmtiles",
+      "license": "ODbL-1.0 (OSM data), CC-BY-4.0 (OpenMapTiles schema)",
+      "attribution": "OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors",
+      "generated_at": "2026-12-14T09:25:22Z",
+      "source_updated_at": "2026-11-16",
+      "published_at": null,
+      "feature_count": 8334,
+      "file_size": 567959,
+      "checksum": "a30c30f389f1135b52df156ee2784e783fbf16edb2dade846b443e631ba54b2c",
+      "coverage_status": "partial",
+      "minzoom": 14,
+      "maxzoom": 14,
+      "files": [
+        {
+          "path": "tiles/14/8836/5559.pbf",
+          "file_size": 16708,
+          "checksum": "daacc1018cb72217873122d441896f7ae6fbd886fada477766553df12ff0cde8"
+        },
+        {
+          "path": "tiles/14/8836/5560.pbf",
+          "file_size": 14048,
+          "checksum": "9abb927172b7b1895250816c92135e6280c3226359f4919486d751aeaa334405"
+        },
+        {
+          "path": "tiles/14/8836/5561.pbf",
+          "file_size": 30023,
+          "checksum": "25f53e22eea0a25e4a26af51668121c18aed0ecaf9949b4fc8d4381aa3ae44f3"
+        },
+        {
+          "path": "tiles/14/8836/5562.pbf",
+          "file_size": 16576,
+          "checksum": "71ff47d3c81a9c8a520449a2d09219be4968350ff85dd0fe6aecd46e5158f373"
+        },
+        {
+          "path": "tiles/14/8837/5559.pbf",
+          "file_size": 27845,
+          "checksum": "ae8024f3729fd39d38256378062094d641877a6b2b0d4e41372539dc107c34f5"
+        },
+        {
+          "path": "tiles/14/8837/5560.pbf",
+          "file_size": 30430,
+          "checksum": "c7227f2e67ae62fdadf46c2ad0b62e3c32fccf47c6936f7e607c755e273e0c0b"
+        },
+        {
+          "path": "tiles/14/8837/5561.pbf",
+          "file_size": 55514,
+          "checksum": "4d2d265c3f60f90b21b820ec98dfb1b8b1b2ef7adc154b0fc9edbebeb3c6cba3"
+        },
+        {
+          "path": "tiles/14/8837/5562.pbf",
+          "file_size": 40767,
+          "checksum": "d3956fd3f4528001cad1e8dd5ef642d2eef8b9b732086f7be51d7cfb074f63e6"
+        },
+        {
+          "path": "tiles/14/8838/5559.pbf",
+          "file_size": 37336,
+          "checksum": "590c0fc1c8566ecea445bd2e5d51b20375dc755ead95a9e44d84144056b365e8"
+        },
+        {
+          "path": "tiles/14/8838/5560.pbf",
+          "file_size": 14841,
+          "checksum": "36285acf7ef35342255b61c6941765c5d2a058fac1a700fe3868629695bd5701"
+        },
+        {
+          "path": "tiles/14/8838/5561.pbf",
+          "file_size": 36419,
+          "checksum": "b00d69fe39b76885bc66bceca55dff6e649d2422c66dc16ed1a4ad44f54fff66"
+        },
+        {
+          "path": "tiles/14/8838/5562.pbf",
+          "file_size": 75765,
+          "checksum": "30011c72673235b37340673bb4cc1dd6731fa59f9e60d0db8c57c82576d334c4"
+        },
+        {
+          "path": "tiles/14/8839/5559.pbf",
+          "file_size": 19072,
+          "checksum": "c827b8f313f8cd516abd6b9e74f604d6ef74d3f3baca7a8fdc549b4fb1161437"
+        },
+        {
+          "path": "tiles/14/8839/5560.pbf",
+          "file_size": 15024,
+          "checksum": "293ac5e53ef0d7ba976a7ad0cdff192388ce53a977097440e5f48fafad2c937d"
+        },
+        {
+          "path": "tiles/14/8839/5561.pbf",
+          "file_size": 29261,
+          "checksum": "b0b727bea200f57ddf9afed9022b031d4e8f32079db6b3c83b4940da303ce71c"
+        },
+        {
+          "path": "tiles/14/8839/5562.pbf",
+          "file_size": 108330,
+          "checksum": "c9bc5722a2629a2f81b8e4a8dadf32692f366e42ac2dafffa72f51a2fd34bdfe"
+        }
+      ],
+      "layer_counts": {
+        "boundary": 20,
+        "building": 72,
+        "housenumber": 3908,
+        "landcover": 984,
+        "landuse": 103,
+        "mountain_peak": 210,
+        "park": 60,
+        "place": 131,
+        "poi": 1586,
+        "transportation": 529,
+        "transportation_name": 446,
+        "water": 59,
+        "water_name": 28,
+        "waterway": 198
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "dataset_version": "efd224cf9c94a355",
+      "layer": "attractions",
+      "region_id": "karlstejn",
+      "bounding_box": [
+        14.15039062,
+        49.908787,
+        14.23828125,
+        49.96535591
+      ],
+      "source": "www.wikidata.org",
+      "license": "Apache-2.0 (text), CC0-1.0 (Wikidata)",
+      "attribution": "TerraGuide · Wikidata",
+      "generated_at": "2026-12-14T09:29:56Z",
+      "source_updated_at": null,
+      "published_at": null,
+      "feature_count": 6,
+      "file_size": 3334,
+      "checksum": "efd224cf9c94a355d42b96dd2d3cc4baa0bfd44517ad3a1415d27471073883ef",
+      "coverage_status": "partial",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "path": "attractions/karlstejn.json",
+      "retrieved_at": "2026-12-14"
+    },
+    {
+      "schema_version": "1.0",
+      "dataset_version": "1208dfceb5df48ca",
+      "layer": "hiking",
+      "region_id": "karlstejn",
+      "bounding_box": [
+        14.15039062,
+        49.908787,
+        14.23828125,
+        49.96535591
+      ],
+      "source": "https://download.geofabrik.de/europe/czech-republic/",
+      "license": "ODbL 1.0",
+      "attribution": "© OpenStreetMap contributors · Geofabrik · ODbL 1.0",
+      "generated_at": "2026-12-14T09:26:53Z",
+      "source_updated_at": "2026-12-13T21:20:59Z",
+      "published_at": null,
+      "feature_count": 481,
+      "file_size": 255546,
+      "checksum": "1208dfceb5df48caf6c9af71bb8b49675d3d1c9c3cfb8200d0e91f51af069147",
+      "coverage_status": "partial",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "path": "hiking/karlstejn.geojson"
+    },
+    {
+      "schema_version": "1.0",
+      "dataset_version": "ad50e2b22feb35b9",
+      "layer": "transport",
+      "region_id": "karlstejn",
+      "bounding_box": [
+        14.15039062,
+        49.908787,
+        14.23828125,
+        49.96535591
+      ],
+      "source": "https://data.pid.cz/PID_GTFS.zip",
+      "license": "CC BY 4.0",
+      "attribution": "ROPID · PID GTFS (modified) · CC BY 4.0",
+      "generated_at": "2026-12-14T09:25:45Z",
+      "source_updated_at": "2026-12-14T03:09:04Z",
+      "published_at": null,
+      "feature_count": 27,
+      "file_size": 29320,
+      "checksum": "ad50e2b22feb35b9990e74bb42a5f759a1e725e73c24ca77c7bcf9c79321aa07",
+      "coverage_status": "partial",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "path": "transport/karlstejn.geojson",
+      "valid_from": "2026-12-14",
+      "valid_until": "2026-12-27"
+    },
+    {
+      "schema_version": "1.0",
+      "dataset_version": "20261122_124456_pt",
+      "layer": "tiles",
+      "region_id": "krkonose",
+      "bounding_box": [
+        15.46875,
+        50.56928287,
+        15.90820312,
+        50.84757295
+      ],
+      "source": "https://btrfs.openfreemap.com/areas/planet/20261122_124456_pt/tiles.pmtiles",
+      "license": "ODbL-1.0 (OSM data), CC-BY-4.0 (OpenMapTiles schema)",
+      "attribution": "OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors",
+      "generated_at": "2026-12-14T09:25:22Z",
+      "source_updated_at": "2026-11-16",
+      "published_at": null,
+      "feature_count": 6586,
+      "file_size": 976033,
+      "checksum": "0691a471ec86d9922c413bd2731f8dc06f81afa984dea7dc116ee2787d7a5fcc",
+      "coverage_status": "partial",
+      "minzoom": 12,
+      "maxzoom": 12,
+      "files": [
+        {
+          "path": "tiles/12/2224/1374.pbf",
+          "file_size": 40354,
+          "checksum": "e16c8309e4828e4b6de7f3fc9a9cbd08c596e766a755280bcbe9e7068111f86b"
+        },
+        {
+          "path": "tiles/12/2224/1375.pbf",
+          "file_size": 33772,
+          "checksum": "ba8f4d4d8425f82f264f362d01967ea2f1e9a8ac7c59a656626167d0315c7d2c"
+        },
+        {
+          "path": "tiles/12/2224/1376.pbf",
+          "file_size": 37103,
+          "checksum": "9e03b61b459d6e0e92cc63333829468d8cc2f7ab9524d0121576e1bf0efbf7d8"
+        },
+        {
+          "path": "tiles/12/2224/1377.pbf",
+          "file_size": 63969,
+          "checksum": "09a2010b45f916d5f4d0937ea07f7ce4614ce3d3e2a4902a35d25968951c2800"
+        },
+        {
+          "path": "tiles/12/2224/1378.pbf",
+          "file_size": 48968,
+          "checksum": "532139bdae9bbc2888b4ae4cb3861b0188be72f62e5b4f018d672b19f263f0f9"
+        },
+        {
+          "path": "tiles/12/2225/1374.pbf",
+          "file_size": 28699,
+          "checksum": "3b5e75d48ced2646378f95ebf31f305f9ffa4fbfb38534359aa370d04a0eae1a"
+        },
+        {
+          "path": "tiles/12/2225/1375.pbf",
+          "file_size": 29127,
+          "checksum": "786ef62e1e5028bf2bace4229c0129f75b6f9fdacce3ae4de97405559b573052"
+        },
+        {
+          "path": "tiles/12/2225/1376.pbf",
+          "file_size": 28535,
+          "checksum": "2e71c64be2bf264f34205232f7d659300d8b92b1c00e5541226a5d039e112247"
+        },
+        {
+          "path": "tiles/12/2225/1377.pbf",
+          "file_size": 48223,
+          "checksum": "94a28beaa62459ff6c655cc7ff5b315f921817e220363f18b7bcecd71800483a"
+        },
+        {
+          "path": "tiles/12/2225/1378.pbf",
+          "file_size": 49444,
+          "checksum": "a7e4ebe748a5a23409a94f4eb4b5ac02dab966186d5a181ba282970d317d89ac"
+        },
+        {
+          "path": "tiles/12/2226/1374.pbf",
+          "file_size": 40904,
+          "checksum": "40e2e56c147d07a88cbf0e950da5c34289124d0a19faf7ba664571853bed3bf8"
+        },
+        {
+          "path": "tiles/12/2226/1375.pbf",
+          "file_size": 44870,
+          "checksum": "62dad71a4b6fca5a3b11dabdd32b8f77c272106f87a001341530dd685ceddb1c"
+        },
+        {
+          "path": "tiles/12/2226/1376.pbf",
+          "file_size": 26281,
+          "checksum": "a7994e383fb3af2490575be2b6b18894e27f63721269fae6285bf6ac3fc46c65"
+        },
+        {
+          "path": "tiles/12/2226/1377.pbf",
+          "file_size": 37117,
+          "checksum": "d7c33b93df226e7219212c0f01596adc9738569dd60704650488e6ca3aea4cac"
+        },
+        {
+          "path": "tiles/12/2226/1378.pbf",
+          "file_size": 45116,
+          "checksum": "85ae280c0dbda68dd2b339422b482e6648a6c4227f8936636936f1d689066e59"
+        },
+        {
+          "path": "tiles/12/2227/1374.pbf",
+          "file_size": 48941,
+          "checksum": "fad9f46aa5ac84577e398bd8a6dcf3aa3184e605f35d2065e69b9aecf995ad94"
+        },
+        {
+          "path": "tiles/12/2227/1375.pbf",
+          "file_size": 48143,
+          "checksum": "e69596547898c8ca1b91dab0ea3d6d62e2f4848f605dd08f563796f4e13e1f01"
+        },
+        {
+          "path": "tiles/12/2227/1376.pbf",
+          "file_size": 28946,
+          "checksum": "920aa1ee44e65b63ba28580c155678e0ded5a0668dbaf669097234e3b50d81c7"
+        },
+        {
+          "path": "tiles/12/2227/1377.pbf",
+          "file_size": 30333,
+          "checksum": "e8f75ec8a1315832dd07f5008b97dce1dfa3784ef67456d5174bd9938948ac9f"
+        },
+        {
+          "path": "tiles/12/2227/1378.pbf",
+          "file_size": 43566,
+          "checksum": "927d8c9c226c7863d70ed5c1966aac7df7f56808e42d4159892f7a1507ad1bd1"
+        },
+        {
+          "path": "tiles/12/2228/1374.pbf",
+          "file_size": 34746,
+          "checksum": "03463ffc79fa0e97bdd31877e146934b71d73f539564302eb890b1799ba897b3"
+        },
+        {
+          "path": "tiles/12/2228/1375.pbf",
+          "file_size": 33672,
+          "checksum": "d47d5e0920c369f504dedc300a8b337a165ff016d5e3af43008a175148534fc8"
+        },
+        {
+          "path": "tiles/12/2228/1376.pbf",
+          "file_size": 23538,
+          "checksum": "3cf3e7aeeb6ca919f85611e15d24aec7692b6bedcdb19dc4cc6b41f81293be0e"
+        },
+        {
+          "path": "tiles/12/2228/1377.pbf",
+          "file_size": 35776,
+          "checksum": "3d1e5cb626a789680052ef8f7bf1034c391ac005cf3a6e7d4602977f3663e439"
+        },
+        {
+          "path": "tiles/12/2228/1378.pbf",
+          "file_size": 45890,
+          "checksum": "d93e264ff1f176b522eb70fdb172b22f15f05880f9670ff2a08df7ed4e390e88"
+        }
+      ],
+      "layer_counts": {
+        "aerodrome_label": 5,
+        "aeroway": 24,
+        "boundary": 79,
+        "landcover": 2016,
+        "landuse": 227,
+        "mountain_peak": 841,
+        "park": 84,
+        "place": 1318,
+        "poi": 54,
+        "transportation": 1265,
+        "transportation_name": 174,
+        "water": 394,
+        "water_name": 3,
+        "waterway": 102
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "dataset_version": "6f506374e9bafff3",
+      "layer": "attractions",
+      "region_id": "krkonose",
+      "bounding_box": [
+        15.46875,
+        50.56928287,
+        15.90820312,
+        50.84757295
+      ],
+      "source": "www.wikidata.org",
+      "license": "Apache-2.0 (text), CC0-1.0 (Wikidata)",
+      "attribution": "TerraGuide · Wikidata",
+      "generated_at": "2026-12-14T09:28:28Z",
+      "source_updated_at": null,
+      "published_at": null,
+      "feature_count": 7,
+      "file_size": 3819,
+      "checksum": "6f506374e9bafff3e28834f791b7944d86cef770ff9b0f9227d2797b38dcb149",
+      "coverage_status": "partial",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "path": "attractions/krkonose.json",
+      "retrieved_at": "2026-12-14"
+    },
+    {
+      "schema_version": "1.0",
+      "dataset_version": "f450df6813b7a854",
+      "layer": "hiking",
+      "region_id": "krkonose",
+      "bounding_box": [
+        15.46875,
+        50.56928287,
+        15.90820312,
+        50.84757295
+      ],
+      "source": "https://download.geofabrik.de/europe/czech-republic/",
+      "license": "ODbL 1.0",
+      "attribution": "© OpenStreetMap contributors · Geofabrik · ODbL 1.0",
+      "generated_at": "2026-12-14T09:27:13Z",
+      "source_updated_at": "2026-12-13T21:20:59Z",
+      "published_at": null,
+      "feature_count": 4001,
+      "file_size": 2460359,
+      "checksum": "f450df6813b7a854128ea6f3322735176e09735466f570e8c00f299430b6c1d8",
+      "coverage_status": "partial",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "path": "hiking/krkonose.geojson"
+    },
+    {
+      "schema_version": "1.0",
+      "dataset_version": "20261122_124456_pt",
+      "layer": "tiles",
+      "region_id": "rome",
+      "bounding_box": [
+        12.43652344,
+        41.86956083,
+        12.52441406,
+        41.9349765
+      ],
+      "source": "https://btrfs.openfreemap.com/areas/planet/20261122_124456_pt/tiles.pmtiles",
+      "license": "ODbL-1.0 (OSM data), CC-BY-4.0 (OpenMapTiles schema)",
+      "attribution": "OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors",
+      "generated_at": "2026-12-14T09:25:22Z",
+      "source_updated_at": "2026-11-16",
+      "published_at": null,
+      "feature_count": 82921,
+      "file_size": 6716822,
+      "checksum": "2b7a5114e944b5e905456adb43d1783c3819b99e5ee52a45491b594e3e59e501",
+      "coverage_status": "partial",
+      "minzoom": 14,
+      "maxzoom": 14,
+      "files": [
+        {
+          "path": "tiles/14/8758/6086.pbf",
+          "file_size": 165265,
+          "checksum": "6d08465aec1ad08421b0b0ec8c26ac63c63633e721eba4f0feae4de751ca04e7"
+        },
+        {
+          "path": "tiles/14/8758/6087.pbf",
+          "file_size": 385878,
+          "checksum": "41cfcb89578743158d6c66ccfec224f01b261d6957abd931ae73f3c1a931f0fe"
+        },
+        {
+          "path": "tiles/14/8758/6088.pbf",
+          "file_size": 294938,
+          "checksum": "460cebbbfb801c4459c9757f8d1dae839282455589f14b7d929eaf35977d5f32"
+        },
+        {
+          "path": "tiles/14/8758/6089.pbf",
+          "file_size": 155662,
+          "checksum": "a565f9da38af9028762987d011a7fd07213e6002145e67b0d9723aca32cb1058"
+        },
+        {
+          "path": "tiles/14/8759/6086.pbf",
+          "file_size": 245072,
+          "checksum": "753dd771ac873f2042a53eed94b7ad85e8fb05c1ea88be97a3da6331fad94f5e"
+        },
+        {
+          "path": "tiles/14/8759/6087.pbf",
+          "file_size": 650746,
+          "checksum": "2091c1fdb3decc28857b549e61bad89707bf6702753bb22a9f027b7487ab056c"
+        },
+        {
+          "path": "tiles/14/8759/6088.pbf",
+          "file_size": 820043,
+          "checksum": "60cf4a3b03eb818bcf7a4a863e5545aba4d22317d216e30ef5567ccfcbee2491"
+        },
+        {
+          "path": "tiles/14/8759/6089.pbf",
+          "file_size": 370051,
+          "checksum": "682d291ca965a02405896c8c059384d96d91dc45bc9211c4214706cc0c2fdbfd"
+        },
+        {
+          "path": "tiles/14/8760/6086.pbf",
+          "file_size": 209738,
+          "checksum": "62eadd53509baf1455defd5b309d67372f830a5eff9a63f920b8c7f55796543e"
+        },
+        {
+          "path": "tiles/14/8760/6087.pbf",
+          "file_size": 625416,
+          "checksum": "39c3ca3e56a6c21e29633b8c0dee7c3c81f08e0c7c93d57e1eee77646a4361c1"
+        },
+        {
+          "path": "tiles/14/8760/6088.pbf",
+          "file_size": 888451,
+          "checksum": "4fb32d8445746d079ef24caf0484659363edc4c67ada7f13263076518b5485b8"
+        },
+        {
+          "path": "tiles/14/8760/6089.pbf",
+          "file_size": 389138,
+          "checksum": "3b5f9afcb7a030b1bf9f7f3ec8f6c0cd60cd586c79fc9c6647ff9e654e2b92ef"
+        },
+        {
+          "path": "tiles/14/8761/6086.pbf",
+          "file_size": 237650,
+          "checksum": "3447de58f1df77a273bd36f0114fccc61faa992e7352fcd3886692af45f846dd"
+        },
+        {
+          "path": "tiles/14/8761/6087.pbf",
+          "file_size": 412040,
+          "checksum": "fbdf8c9b8013a74559bae0c30cfa1e143e3eb86d6399fe5d6f7185ced24d7b2e"
+        },
+        {
+          "path": "tiles/14/8761/6088.pbf",
+          "file_size": 475544,
+          "checksum": "3aef502115c56df0d13f9b254a160c9f455a2d000b91bd453d9eaf9774c1d52b"
+        },
+        {
+          "path": "tiles/14/8761/6089.pbf",
+          "file_size": 391190,
+          "checksum": "881d86bcbebf1aecf932b0b298c71f5a64d04b3032e756276551034024a8fdc0"
+        }
+      ],
+      "layer_counts": {
+        "aeroway": 7,
+        "boundary": 18,
+        "building": 943,
+        "housenumber": 6135,
+        "landcover": 3570,
+        "landuse": 1229,
+        "mountain_peak": 18,
+        "park": 1313,
+        "place": 142,
+        "poi": 50582,
+        "transportation": 11582,
+        "transportation_name": 6233,
+        "water": 473,
+        "water_name": 644,
+        "waterway": 32
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "dataset_version": "51e3ccc94034441d",
+      "layer": "attractions",
+      "region_id": "rome",
+      "bounding_box": [
+        12.43652344,
+        41.86956083,
+        12.52441406,
+        41.9349765
+      ],
+      "source": "www.wikidata.org",
+      "license": "Apache-2.0 (text), CC0-1.0 (Wikidata)",
+      "attribution": "TerraGuide · Wikidata",
+      "generated_at": "2026-12-14T09:28:29Z",
+      "source_updated_at": null,
+      "published_at": null,
+      "feature_count": 8,
+      "file_size": 4384,
+      "checksum": "51e3ccc94034441dbcb34d12a2483445c095eecdd0691e98d18bc6ec1d5d7459",
+      "coverage_status": "partial",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "path": "attractions/rome.json",
+      "retrieved_at": "2026-12-14"
+    },
+    {
+      "schema_version": "1.0",
+      "dataset_version": "20261122_124456_pt",
+      "layer": "tiles",
+      "region_id": "paris",
+      "bounding_box": [
+        2.28515625,
+        48.82133255,
+        2.39501953,
+        48.89361536
+      ],
+      "source": "https://btrfs.openfreemap.com/areas/planet/20261122_124456_pt/tiles.pmtiles",
+      "license": "ODbL-1.0 (OSM data), CC-BY-4.0 (OpenMapTiles schema)",
+      "attribution": "OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors",
+      "generated_at": "2026-12-14T09:25:22Z",
+      "source_updated_at": "2026-11-16",
+      "published_at": null,
+      "feature_count": 261273,
+      "file_size": 17188269,
+      "checksum": "cf24f8c14e3a73e388c265900a62e564a7c66fb53230c11fcfd060c69a747b96",
+      "coverage_status": "partial",
+      "minzoom": 14,
+      "maxzoom": 14,
+      "files": [
+        {
+          "path": "tiles/14/8296/5634.pbf",
+          "file_size": 493963,
+          "checksum": "0eb60ccd037c0f31a3ee06ad84cc3e4cb6594b4fc2f529ee7496c411ca9f103a"
+        },
+        {
+          "path": "tiles/14/8296/5635.pbf",
+          "file_size": 576419,
+          "checksum": "9d8c2f9910d1e9d63cbb34c35517f0ed311e6b4e3871769ea9781a3c9c0571b3"
+        },
+        {
+          "path": "tiles/14/8296/5636.pbf",
+          "file_size": 517541,
+          "checksum": "eef395203184901c59817605a190bcf861192e32eabb5e9fd5c0c13d87863bf1"
+        },
+        {
+          "path": "tiles/14/8296/5637.pbf",
+          "file_size": 550068,
+          "checksum": "ab551649f29d1c7b349dc3c57cb8639928a9f64fb22c2f46e8c8c5c7b23290f1"
+        },
+        {
+          "path": "tiles/14/8296/5638.pbf",
+          "file_size": 408217,
+          "checksum": "184756bf10207f42b2aab6ebf009d7f6ecc6e9ec001f2fdd709a3ab0b23cf12d"
+        },
+        {
+          "path": "tiles/14/8297/5634.pbf",
+          "file_size": 650583,
+          "checksum": "d74f93e5bdd57d03c95255fad5315b49d4134e800fad6ace3c61b2248a5c6ebe"
+        },
+        {
+          "path": "tiles/14/8297/5635.pbf",
+          "file_size": 725682,
+          "checksum": "74d0f5f683489ecc679935e605e34742513098c8084c1a049cb108f7fa527cda"
+        },
+        {
+          "path": "tiles/14/8297/5636.pbf",
+          "file_size": 647139,
+          "checksum": "19fb975e924266b3778467c52600ad20d4c32c38b2a795a692a0cf0099d784f8"
+        },
+        {
+          "path": "tiles/14/8297/5637.pbf",
+          "file_size": 689662,
+          "checksum": "768d632a7c354dd22f49cdfa756c3afa2e616fc3608466fa1562515e57bbe6b5"
+        },
+        {
+          "path": "tiles/14/8297/5638.pbf",
+          "file_size": 571008,
+          "checksum": "37b1783fedf23bc48f5215edef08259558689514737c798dcc5734f288970d96"
+        },
+        {
+          "path": "tiles/14/8298/5634.pbf",
+          "file_size": 800180,
+          "checksum": "8c5707fd7e5f9b9817703f2997ad9757cca9dbf9514dd3492c274ef9517773fe"
+        },
+        {
+          "path": "tiles/14/8298/5635.pbf",
+          "file_size": 1081506,
+          "checksum": "57c05ee715bea272ba30eeb2dd95c31fd6d6374255553a3f7745b37d88e5842a"
+        },
+        {
+          "path": "tiles/14/8298/5636.pbf",
+          "file_size": 1185295,
+          "checksum": "070e39b98ca2d3dd483c535cdbea0a466df3f7be7cadaec893e06488a6ac4136"
+        },
+        {
+          "path": "tiles/14/8298/5637.pbf",
+          "file_size": 885820,
+          "checksum": "6d5e4e046fe96dc74b59f89f56ff2e87d1e0a60f772044e91c7a664ce6873d31"
+        },
+        {
+          "path": "tiles/14/8298/5638.pbf",
+          "file_size": 544309,
+          "checksum": "5bdd4b86a08151f374d5f3aaf60e2ebc0118fc6f5a227ca2503a1be7a96e4b27"
+        },
+        {
+          "path": "tiles/14/8299/5634.pbf",
+          "file_size": 635363,
+          "checksum": "eaf43310624f22fbdcc7e9572aeae912c81c7b72d8d247715e4e190c902fa6fc"
+        },
+        {
+          "path": "tiles/14/8299/5635.pbf",
+          "file_size": 1050986,
+          "checksum": "67ba4f21dc0453251f4239f686e0e7f84ac06260e79c74ea083d7fb18f7ab498"
+        },
+        {
+          "path": "tiles/14/8299/5636.pbf",
+          "file_size": 1103694,
+          "checksum": "d60893de564509e4d4d8ad57350b5b26073fabbcb66b5d81c77a59747dc96e7c"
+        },
+        {
+          "path": "tiles/14/8299/5637.pbf",
+          "file_size": 710566,
+          "checksum": "3b1a4aa66bfc120da77a18ff48a6d51c74b246ccbc13249abee9852e8711f03f"
+        },
+        {
+          "path": "tiles/14/8299/5638.pbf",
+          "file_size": 560050,
+          "checksum": "3c4a280bff3559a7857b796218dc9cde88da85aecde5cd44f8bf60d0ecdf9c0b"
+        },
+        {
+          "path": "tiles/14/8300/5634.pbf",
+          "file_size": 444111,
+          "checksum": "53371d3840a6daf64095c94cae62e441eefce8d7898fe9428cdb2fbf2d45ac16"
+        },
+        {
+          "path": "tiles/14/8300/5635.pbf",
+          "file_size": 709312,
+          "checksum": "86940666ab47e22c8c81f91ff992233712386c2a66ff5620ce6cf7b7e40b19f2"
+        },
+        {
+          "path": "tiles/14/8300/5636.pbf",
+          "file_size": 726518,
+          "checksum": "bc8602d4a50e5ae22757e6ef510cbdc66e24ef8cb6227869a0d73754c05b2681"
+        },
+        {
+          "path": "tiles/14/8300/5637.pbf",
+          "file_size": 573382,
+          "checksum": "d3937b1d41597fe91a840adc75a28300be169e893067e76488da8fe201be12c7"
+        },
+        {
+          "path": "tiles/14/8300/5638.pbf",
+          "file_size": 346895,
+          "checksum": "17532939d541cf4bf3a1fc1097e354c687e9587a5f8edcf55e2b1fa89926119f"
+        }
+      ],
+      "layer_counts": {
+        "aeroway": 4,
+        "boundary": 55,
+        "building": 2394,
+        "housenumber": 11631,
+        "landcover": 6885,
+        "landuse": 1956,
+        "mountain_peak": 7,
+        "park": 49,
+        "place": 671,
+        "poi": 202437,
+        "transportation": 24657,
+        "transportation_name": 9726,
+        "water": 300,
+        "water_name": 379,
+        "waterway": 122
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "dataset_version": "7eec39ef8b938328",
+      "layer": "attractions",
+      "region_id": "paris",
+      "bounding_box": [
+        2.28515625,
+        48.82133255,
+        2.39501953,
+        48.89361536
+      ],
+      "source": "www.wikidata.org",
+      "license": "Apache-2.0 (text), CC0-1.0 (Wikidata)",
+      "attribution": "TerraGuide · Wikidata",
+      "generated_at": "2026-12-14T09:28:29Z",
+      "source_updated_at": null,
+      "published_at": null,
+      "feature_count": 8,
+      "file_size": 4405,
+      "checksum": "7eec39ef8b93832822ca8a6695bb0774b2bf7fcf09d30734da8fb730929e7368",
+      "coverage_status": "partial",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "path": "attractions/paris.json",
+      "retrieved_at": "2026-12-14"
+    },
+    {
+      "schema_version": "1.0",
+      "dataset_version": "20261122_124456_pt",
+      "layer": "tiles",
+      "region_id": "barcelona",
+      "bounding_box": [
+        2.13134766,
+        41.36031866,
+        2.21923828,
+        41.4262532
+      ],
+      "source": "https://btrfs.openfreemap.com/areas/planet/20261122_124456_pt/tiles.pmtiles",
+      "license": "ODbL-1.0 (OSM data), CC-BY-4.0 (OpenMapTiles schema)",
+      "attribution": "OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors",
+      "generated_at": "2026-12-14T09:25:22Z",
+      "source_updated_at": "2026-11-16",
+      "published_at": null,
+      "feature_count": 142801,
+      "file_size": 10553135,
+      "checksum": "32af4cf80d9018f11981c2c5d8bc41b9fd07c3affe20fc23d3a6c195688271d6",
+      "coverage_status": "partial",
+      "minzoom": 14,
+      "maxzoom": 14,
+      "files": [
+        {
+          "path": "tiles/14/8289/6117.pbf",
+          "file_size": 508778,
+          "checksum": "4ff2992644cdecca5c311affac92d082cc039dcc976ebdf7f32fcdb70aeece7b"
+        },
+        {
+          "path": "tiles/14/8289/6118.pbf",
+          "file_size": 970181,
+          "checksum": "3947fdbaa9ab2d9e4e54519ce5ca2e15490cb299ee1d803f82bb55096635ce7e"
+        },
+        {
+          "path": "tiles/14/8289/6119.pbf",
+          "file_size": 836463,
+          "checksum": "e598ac863091fa47438b57329ecd8c1037dcc4d3fa2a7744d9c5c52182176bff"
+        },
+        {
+          "path": "tiles/14/8289/6120.pbf",
+          "file_size": 639898,
+          "checksum": "362102e22ae3a6fae6b4fb6e0b4f0929d0206dbfe78fce596380affe3dcb6a7c"
+        },
+        {
+          "path": "tiles/14/8290/6117.pbf",
+          "file_size": 676058,
+          "checksum": "d373b94e0da3f98ab759120d737939e39aa0afbaa8b3668889ff980fd394651e"
+        },
+        {
+          "path": "tiles/14/8290/6118.pbf",
+          "file_size": 1306155,
+          "checksum": "4d98aac42b5320ec22feaf730391b0feed2136b0cd969f5e17a865f045eca901"
+        },
+        {
+          "path": "tiles/14/8290/6119.pbf",
+          "file_size": 1300598,
+          "checksum": "a316c3d76d4f79c6f625681cca6b42a3e9b47b199cf3907809163c8c8836fb72"
+        },
+        {
+          "path": "tiles/14/8290/6120.pbf",
+          "file_size": 595041,
+          "checksum": "38b5b0df8fc43e4fcfdaea22ce524acdb6d933035d4d4eb58343b5df7c76bb61"
+        },
+        {
+          "path": "tiles/14/8291/6117.pbf",
+          "file_size": 787722,
+          "checksum": "32a579b05fe7b654184e5b09e909e1a079a3e302b19679236c7d923105c6726c"
+        },
+        {
+          "path": "tiles/14/8291/6118.pbf",
+          "file_size": 862090,
+          "checksum": "b7482ed11a712d576c6d0bb46ab72ded1547bbe6aaf87b4f2e538ce812148f11"
+        },
+        {
+          "path": "tiles/14/8291/6119.pbf",
+          "file_size": 887504,
+          "checksum": "cc8654425c3088469a9982b78928728598f74bf7a0bb8e6daed3370997fb2fd3"
+        },
+        {
+          "path": "tiles/14/8291/6120.pbf",
+          "file_size": 182261,
+          "checksum": "6d71eb188ee0e77c22a4e0f742ea0307652d5b10f26c0aa91b62d253ad9ea2c0"
+        },
+        {
+          "path": "tiles/14/8292/6117.pbf",
+          "file_size": 425121,
+          "checksum": "c05c25fd6ed8e097fb477371c65938d72c5126b170badfcbfbf8024be3b3df44"
+        },
+        {
+          "path": "tiles/14/8292/6118.pbf",
+          "file_size": 482069,
+          "checksum": "46935bb59ec4b9090f69c8c3361c746f9564f8f890878104030d6f3ec09a7e6a"
+        },
+        {
+          "path": "tiles/14/8292/6119.pbf",
+          "file_size": 84908,
+          "checksum": "5e92ae27f516167d57b737af9e1b79b643b9ba86881b5c1321d91a9a8ca6e838"
+        },
+        {
+          "path": "tiles/14/8292/6120.pbf",
+          "file_size": 8288,
+          "checksum": "936bb3ebd620affcaa0aa38b06b1fcad7f30bf8cc38fd5ac136626015fc2f836"
+        }
+      ],
+      "layer_counts": {
+        "aeroway": 6,
+        "boundary": 36,
+        "building": 919,
+        "housenumber": 20031,
+        "landcover": 5526,
+        "landuse": 1596,
+        "mountain_peak": 87,
+        "park": 61,
+        "place": 710,
+        "poi": 91306,
+        "transportation": 14489,
+        "transportation_name": 7170,
+        "water": 627,
+        "water_name": 143,
+        "waterway": 94
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "dataset_version": "dba7bf3b8d1f0923",
+      "layer": "attractions",
+      "region_id": "barcelona",
+      "bounding_box": [
+        2.13134766,
+        41.36031866,
+        2.21923828,
+        41.4262532
+      ],
+      "source": "www.wikidata.org",
+      "license": "Apache-2.0 (text), CC0-1.0 (Wikidata)",
+      "attribution": "TerraGuide · Wikidata",
+      "generated_at": "2026-12-14T09:28:29Z",
+      "source_updated_at": null,
+      "published_at": null,
+      "feature_count": 8,
+      "file_size": 4588,
+      "checksum": "dba7bf3b8d1f092332d18ef178ffd2b7712787473c8406d7431a31bfa9917fcf",
+      "coverage_status": "partial",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "path": "attractions/barcelona.json",
+      "retrieved_at": "2026-12-14"
+    },
+    {
+      "schema_version": "1.0",
+      "dataset_version": "20261122_124456_pt",
+      "layer": "tiles",
+      "region_id": "vienna",
+      "bounding_box": [
+        16.32568359,
+        48.18073851,
+        16.41357422,
+        48.23930899
+      ],
+      "source": "https://btrfs.openfreemap.com/areas/planet/20261122_124456_pt/tiles.pmtiles",
+      "license": "ODbL-1.0 (OSM data), CC-BY-4.0 (OpenMapTiles schema)",
+      "attribution": "OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors",
+      "generated_at": "2026-12-14T09:25:22Z",
+      "source_updated_at": "2026-11-16",
+      "published_at": null,
+      "feature_count": 126545,
+      "file_size": 7467859,
+      "checksum": "07dfe4021911d9caa6c1f3fe5483bb6b287899da47ba52688e1b8e93f8df9b3c",
+      "coverage_status": "partial",
+      "minzoom": 14,
+      "maxzoom": 14,
+      "files": [
+        {
+          "path": "tiles/14/8935/5679.pbf",
+          "file_size": 338617,
+          "checksum": "62da0bfceada5f7f2faa6a18bc66b865c112d029906d1bd3870853e74036e8b5"
+        },
+        {
+          "path": "tiles/14/8935/5680.pbf",
+          "file_size": 462262,
+          "checksum": "285b92c12ae113310dc796d054459345f6d378689be336ced7aaf2efa0347d0e"
+        },
+        {
+          "path": "tiles/14/8935/5681.pbf",
+          "file_size": 527937,
+          "checksum": "1951a96c80ec3076146ca41dc7163489e2c4e66804d0ddea5450cec9f3dea889"
+        },
+        {
+          "path": "tiles/14/8935/5682.pbf",
+          "file_size": 466243,
+          "checksum": "b93e286f9a1430156771896837ba28e9084afd1fb55ba29f93e82807311254ed"
+        },
+        {
+          "path": "tiles/14/8936/5679.pbf",
+          "file_size": 410327,
+          "checksum": "9f2c751b0f1f011cda3198e0b6822370946e29c2304b9e23b46dcee1376fcc56"
+        },
+        {
+          "path": "tiles/14/8936/5680.pbf",
+          "file_size": 661869,
+          "checksum": "7bcbd067fbe79697312dffe54a7399f78506e0f663b3bc71c1e794a07724cf81"
+        },
+        {
+          "path": "tiles/14/8936/5681.pbf",
+          "file_size": 832374,
+          "checksum": "31b722a2658e2f89065a1068652365fc754f8dea4584414b377fc6fe6f88bd57"
+        },
+        {
+          "path": "tiles/14/8936/5682.pbf",
+          "file_size": 553042,
+          "checksum": "930310c4709bae701c624da310137d171c2159532f9ab04adfaf660d17e6ca02"
+        },
+        {
+          "path": "tiles/14/8937/5679.pbf",
+          "file_size": 314847,
+          "checksum": "11ee7476ef90c3ffc4ad50a9e85dbc0166f8304644ea9a0652efb3b55221fae6"
+        },
+        {
+          "path": "tiles/14/8937/5680.pbf",
+          "file_size": 606356,
+          "checksum": "bbfb9beab6633acf4181271c7044e054d44620980233e9367ce2e119edfb8642"
+        },
+        {
+          "path": "tiles/14/8937/5681.pbf",
+          "file_size": 735554,
+          "checksum": "2fcc45fe06202043154bb9244b6075c89057a8538f1921936a62066f270b1a35"
+        },
+        {
+          "path": "tiles/14/8937/5682.pbf",
+          "file_size": 410679,
+          "checksum": "c24db2e877144be0864ed468503a93358e0ebb035807548bb52ec7c47c14d811"
+        },
+        {
+          "path": "tiles/14/8938/5679.pbf",
+          "file_size": 233118,
+          "checksum": "50d44dfcc8e209694f7bf2b0a6117e8bc404098bb22a7e6b7b02106998885120"
+        },
+        {
+          "path": "tiles/14/8938/5680.pbf",
+          "file_size": 316916,
+          "checksum": "5e923f2283910f42b71824eaf90beaa85f8b177ebe138726fbb5e785473759c0"
+        },
+        {
+          "path": "tiles/14/8938/5681.pbf",
+          "file_size": 323784,
+          "checksum": "ffadfb0bbed24c3722bb6765a3579128f164f81827b08533d582bed9a8178933"
+        },
+        {
+          "path": "tiles/14/8938/5682.pbf",
+          "file_size": 273934,
+          "checksum": "33bb85f46ce8fddcec3ff53e1f8a682e5868bf6c32f562ce0c65e0849a561e8a"
+        }
+      ],
+      "layer_counts": {
+        "aeroway": 10,
+        "boundary": 27,
+        "building": 1662,
+        "housenumber": 5627,
+        "landcover": 11555,
+        "landuse": 1479,
+        "mountain_peak": 13,
+        "park": 106,
+        "place": 643,
+        "poi": 88743,
+        "transportation": 12018,
+        "transportation_name": 3882,
+        "water": 456,
+        "water_name": 288,
+        "waterway": 36
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "dataset_version": "220a9dc2294d0af7",
+      "layer": "attractions",
+      "region_id": "vienna",
+      "bounding_box": [
+        16.32568359,
+        48.18073851,
+        16.41357422,
+        48.23930899
+      ],
+      "source": "www.wikidata.org",
+      "license": "Apache-2.0 (text), CC0-1.0 (Wikidata)",
+      "attribution": "TerraGuide · Wikidata",
+      "generated_at": "2026-12-14T09:29:57Z",
+      "source_updated_at": null,
+      "published_at": null,
+      "feature_count": 8,
+      "file_size": 4622,
+      "checksum": "220a9dc2294d0af7ad517909567b9f0c3d0d6431613c09b266215a65feb3084e",
+      "coverage_status": "partial",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "path": "attractions/vienna.json",
+      "retrieved_at": "2026-12-14"
+    },
+    {
+      "schema_version": "1.0",
+      "dataset_version": "20261122_124456_pt",
+      "layer": "tiles",
+      "region_id": "london",
+      "bounding_box": [
+        -0.17578125,
+        51.46769696,
+        -0.06591797,
+        51.5360856
+      ],
+      "source": "https://btrfs.openfreemap.com/areas/planet/20261122_124456_pt/tiles.pmtiles",
+      "license": "ODbL-1.0 (OSM data), CC-BY-4.0 (OpenMapTiles schema)",
+      "attribution": "OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors",
+      "generated_at": "2026-12-14T09:25:22Z",
+      "source_updated_at": "2026-11-16",
+      "published_at": null,
+      "feature_count": 158589,
+      "file_size": 10401419,
+      "checksum": "c5eee7bbe097304811671c5a5b7c4693bdc39e114e6cc14c137b32385fcf3d5a",
+      "coverage_status": "partial",
+      "minzoom": 14,
+      "maxzoom": 14,
+      "files": [
+        {
+          "path": "tiles/14/8184/5446.pbf",
+          "file_size": 313768,
+          "checksum": "b4464eb060504194f9fc6842c96893269bfc829c59006f8579345e44f1d42726"
+        },
+        {
+          "path": "tiles/14/8184/5447.pbf",
+          "file_size": 452445,
+          "checksum": "c02cddcf525935816c1192cf38d7aeffe808de88e639696086283e72a1602fdc"
+        },
+        {
+          "path": "tiles/14/8184/5448.pbf",
+          "file_size": 353107,
+          "checksum": "f0330be4f7db962cd992a52f58fddba150152882ae78e9d56a393debd782c966"
+        },
+        {
+          "path": "tiles/14/8184/5449.pbf",
+          "file_size": 394463,
+          "checksum": "be2bf6ee8e7389e14074dec2d55efe50d0587cd0069d61593e8ed5206c4068d4"
+        },
+        {
+          "path": "tiles/14/8184/5450.pbf",
+          "file_size": 230817,
+          "checksum": "af87bfd25049df08aa89c5f9fce2c4737802d2ec77485779c08efb410157c4b5"
+        },
+        {
+          "path": "tiles/14/8185/5446.pbf",
+          "file_size": 413517,
+          "checksum": "aa7af7c8aed17ac66df4b846406643aeb1b08d065b5970202787f62ad6308011"
+        },
+        {
+          "path": "tiles/14/8185/5447.pbf",
+          "file_size": 834706,
+          "checksum": "6951f2fd41c1e947544506b15568a5aafa21bf6ae8232b9720223a9fad6d8df7"
+        },
+        {
+          "path": "tiles/14/8185/5448.pbf",
+          "file_size": 564966,
+          "checksum": "16b2c1add52d3f951b00bcedd4346904d3a1abc24714af1bd048226dc0cb3ecd"
+        },
+        {
+          "path": "tiles/14/8185/5449.pbf",
+          "file_size": 329761,
+          "checksum": "416555f188a6e503f63bb2873b1053514885e4a6a9a17c85abd8338f2dbfbf16"
+        },
+        {
+          "path": "tiles/14/8185/5450.pbf",
+          "file_size": 194931,
+          "checksum": "f2dd5993517130d8c593b98a8dced36258f5ab3360de54cbeb027d7a18d399b8"
+        },
+        {
+          "path": "tiles/14/8186/5446.pbf",
+          "file_size": 511231,
+          "checksum": "702582b1493a61e242a80ca7117f81881069de57e1ee4e6ce6a371482898220e"
+        },
+        {
+          "path": "tiles/14/8186/5447.pbf",
+          "file_size": 796404,
+          "checksum": "6ce4a012042f2bd00d2a76d916a627385bf52e4a4c8a2749b74270fa7c0f7463"
+        },
+        {
+          "path": "tiles/14/8186/5448.pbf",
+          "file_size": 570302,
+          "checksum": "31e42dff9c10afd6cbd22dfce78db9df3b357978233053a47a2c56755ecb8db2"
+        },
+        {
+          "path": "tiles/14/8186/5449.pbf",
+          "file_size": 336088,
+          "checksum": "51fe6f990177b1a4d39e14ff8743731e2c87ed19e3ce93496b92bcc5bd67cbf1"
+        },
+        {
+          "path": "tiles/14/8186/5450.pbf",
+          "file_size": 248941,
+          "checksum": "24013d7d408e36af8722e42553490da7bef934f856d83e37293338d795be1639"
+        },
+        {
+          "path": "tiles/14/8187/5446.pbf",
+          "file_size": 438124,
+          "checksum": "df7fb8b053c31351b80820a0181f2cd8dbf4e5faa99e069234aa915cbde82c7d"
+        },
+        {
+          "path": "tiles/14/8187/5447.pbf",
+          "file_size": 612254,
+          "checksum": "6b54b05a872ef073977278a69c69641a70167f9a2c3d1d6ff6c25d68e8e9e173"
+        },
+        {
+          "path": "tiles/14/8187/5448.pbf",
+          "file_size": 441915,
+          "checksum": "c816010e5c66e57d3d29f936f6c8e7004426c1331024613b704cc5de28d2fa9a"
+        },
+        {
+          "path": "tiles/14/8187/5449.pbf",
+          "file_size": 287067,
+          "checksum": "14cd114be97c64a1e9d5d3542cd0550ded1a390dee25babb25760b24a0c6b291"
+        },
+        {
+          "path": "tiles/14/8187/5450.pbf",
+          "file_size": 254053,
+          "checksum": "b4788bb0d8cd2eec642feb00a072a4c9fc4083b047f8d331f580cdff661af0f8"
+        },
+        {
+          "path": "tiles/14/8188/5446.pbf",
+          "file_size": 392763,
+          "checksum": "859c57bf486aedf7ccda5d8dfb4f1c8377c49fd223614313d7080af754a5d013"
+        },
+        {
+          "path": "tiles/14/8188/5447.pbf",
+          "file_size": 605089,
+          "checksum": "b237c5034ca753953966bf95ff854ec3602e4f53182c9523452e7fe9f86b1dbf"
+        },
+        {
+          "path": "tiles/14/8188/5448.pbf",
+          "file_size": 363491,
+          "checksum": "4e90f55cb394c0569b697368fd69d671c65ec71fa2e2bb9a06fb2d7f2ab1c157"
+        },
+        {
+          "path": "tiles/14/8188/5449.pbf",
+          "file_size": 207910,
+          "checksum": "14e4825d00f763382dafc133fe72ca090939213193a62edfe22b5b50d03cc4fc"
+        },
+        {
+          "path": "tiles/14/8188/5450.pbf",
+          "file_size": 253306,
+          "checksum": "100b33d22f6008e6b0b311289ce764e3366a94c9a36b9503ebaad2eeb389ea5c"
+        }
+      ],
+      "layer_counts": {
+        "aeroway": 3,
+        "boundary": 29,
+        "building": 4262,
+        "housenumber": 12587,
+        "landcover": 4433,
+        "landuse": 3521,
+        "mountain_peak": 41,
+        "park": 135,
+        "place": 844,
+        "poi": 104160,
+        "transportation": 17295,
+        "transportation_name": 10625,
+        "water": 205,
+        "water_name": 325,
+        "waterway": 124
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "dataset_version": "1d91b357a064e17e",
+      "layer": "attractions",
+      "region_id": "london",
+      "bounding_box": [
+        -0.17578125,
+        51.46769696,
+        -0.06591797,
+        51.5360856
+      ],
+      "source": "www.wikidata.org",
+      "license": "Apache-2.0 (text), CC0-1.0 (Wikidata)",
+      "attribution": "TerraGuide · Wikidata",
+      "generated_at": "2026-12-14T09:29:58Z",
+      "source_updated_at": null,
+      "published_at": null,
+      "feature_count": 8,
+      "file_size": 4475,
+      "checksum": "1d91b357a064e17ed4685df64e2aec58f959d345f037aa8c3bbdfe5b2a5ee3b5",
+      "coverage_status": "partial",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "path": "attractions/london.json",
+      "retrieved_at": "2026-12-14"
+    },
+    {
+      "schema_version": "1.0",
+      "dataset_version": "20261122_124456_pt",
+      "layer": "tiles",
+      "region_id": "santa-maria",
+      "bounding_box": [
+        -22.93945312,
+        16.57302272,
+        -22.87353516,
+        16.63619188
+      ],
+      "source": "https://btrfs.openfreemap.com/areas/planet/20261122_124456_pt/tiles.pmtiles",
+      "license": "ODbL-1.0 (OSM data), CC-BY-4.0 (OpenMapTiles schema)",
+      "attribution": "OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors",
+      "generated_at": "2026-12-14T09:25:22Z",
+      "source_updated_at": "2026-11-16",
+      "published_at": null,
+      "feature_count": 3388,
+      "file_size": 210624,
+      "checksum": "14ed48fd5f6eb214cefb51b6dda6a630edb1b353dcd0e1e5df85ff84aed46711",
+      "coverage_status": "partial",
+      "minzoom": 14,
+      "maxzoom": 14,
+      "files": [
+        {
+          "path": "tiles/14/7148/7424.pbf",
+          "file_size": 24107,
+          "checksum": "3ea37ecd906dfb316329b1e21082648c8c51a9e4058af92e656e101a428f85fc"
+        },
+        {
+          "path": "tiles/14/7148/7425.pbf",
+          "file_size": 41834,
+          "checksum": "ecbf72360ce20fd9eb94b24265f0fd4aad823b20e2357dd3d233ad16526e77b3"
+        },
+        {
+          "path": "tiles/14/7148/7426.pbf",
+          "file_size": 24795,
+          "checksum": "2121b3dcff2f8bbb35d4443fa6869d2832376031f8ea6f974cab3febc6c432b6"
+        },
+        {
+          "path": "tiles/14/7149/7424.pbf",
+          "file_size": 10579,
+          "checksum": "4981dcc6514057fa1991cd5889341c0e722f3bffbbc4a93e3c741d87d221be9a"
+        },
+        {
+          "path": "tiles/14/7149/7425.pbf",
+          "file_size": 69382,
+          "checksum": "7cc7f049b33265038d03f0afba64f9c33c52b19b6e82eb6b572f2cef7d52e701"
+        },
+        {
+          "path": "tiles/14/7149/7426.pbf",
+          "file_size": 25819,
+          "checksum": "ba616bd46c7f64aee94fa53dda5a64d30212857d812829dffb4a0bbabe026eef"
+        },
+        {
+          "path": "tiles/14/7150/7424.pbf",
+          "file_size": 1783,
+          "checksum": "9d57c3f20e7c975505d7f3e31b6892a7570e6df3597b1e8d3678a1b92cc94169"
+        },
+        {
+          "path": "tiles/14/7150/7425.pbf",
+          "file_size": 7678,
+          "checksum": "e079771beb049c2d5442b6a6440d4d78d01e4d3bf21c39ba6d768502aea98821"
+        },
+        {
+          "path": "tiles/14/7150/7426.pbf",
+          "file_size": 4647,
+          "checksum": "3239930afce0913a0c22d0d544ac9413be1a1567f90061e92ae5bafb55ee291b"
+        }
+      ],
+      "layer_counts": {
+        "boundary": 8,
+        "building": 23,
+        "housenumber": 20,
+        "landcover": 255,
+        "landuse": 57,
+        "mountain_peak": 4,
+        "park": 8,
+        "place": 21,
+        "poi": 2329,
+        "transportation": 276,
+        "transportation_name": 82,
+        "water": 262,
+        "water_name": 37,
+        "waterway": 6
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "dataset_version": "04bab3f9bfeaa7af",
+      "layer": "attractions",
+      "region_id": "santa-maria",
+      "bounding_box": [
+        -22.93945312,
+        16.57302272,
+        -22.87353516,
+        16.63619188
+      ],
+      "source": "www.openstreetmap.org, www.wikidata.org",
+      "license": "Apache-2.0 (text), CC0-1.0 (Wikidata), ODbL-1.0 (OSM)",
+      "attribution": "TerraGuide · Wikidata · © OpenStreetMap contributors",
+      "generated_at": "2026-12-14T09:29:58Z",
+      "source_updated_at": null,
+      "published_at": null,
+      "feature_count": 6,
+      "file_size": 3336,
+      "checksum": "04bab3f9bfeaa7af12a0058387ee47c7a6c9205d46ff647589749782be186ee4",
+      "coverage_status": "partial",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "path": "attractions/santa-maria.json",
+      "retrieved_at": "2026-12-14"
+    },
+    {
+      "schema_version": "1.0",
+      "dataset_version": "20261122_124456_pt",
+      "layer": "tiles",
+      "region_id": "tokyo",
+      "bounding_box": [
+        139.72412109,
+        35.63944107,
+        139.81201172,
+        35.72867704
+      ],
+      "source": "https://btrfs.openfreemap.com/areas/planet/20261122_124456_pt/tiles.pmtiles",
+      "license": "ODbL-1.0 (OSM data), CC-BY-4.0 (OpenMapTiles schema)",
+      "attribution": "OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors",
+      "generated_at": "2026-12-14T09:25:22Z",
+      "source_updated_at": "2026-11-16",
+      "published_at": null,
+      "feature_count": 138194,
+      "file_size": 12738919,
+      "checksum": "ece9eaf15b23770b233a7b4aad22357153ebd4d417d38663780279e40c8f0364",
+      "coverage_status": "partial",
+      "minzoom": 14,
+      "maxzoom": 14,
+      "files": [
+        {
+          "path": "tiles/14/14551/6449.pbf",
+          "file_size": 538407,
+          "checksum": "0bbed97722838731398596440b9432fea4ed8ede375b9bc944cbefc298af55a4"
+        },
+        {
+          "path": "tiles/14/14551/6450.pbf",
+          "file_size": 576161,
+          "checksum": "5ed83ae6501136e202d8aa9737a3a3f1adef415359603575d96a336c148b68ae"
+        },
+        {
+          "path": "tiles/14/14551/6451.pbf",
+          "file_size": 536187,
+          "checksum": "e91f1620cca855bc16b8bbe415d48e51c973208b185cbdb927c1d0926481690f"
+        },
+        {
+          "path": "tiles/14/14551/6452.pbf",
+          "file_size": 646775,
+          "checksum": "ebc7d644a1282bd35f45ae6c0dccadbc81c73eca8ca30f48b799e110a83e00e1"
+        },
+        {
+          "path": "tiles/14/14551/6453.pbf",
+          "file_size": 558901,
+          "checksum": "cb8c80e35c236765b2803547d0d54fa18ff0cae12a7e1295963d21ab8d065413"
+        },
+        {
+          "path": "tiles/14/14552/6449.pbf",
+          "file_size": 760798,
+          "checksum": "4a07b7230b6e24b7f628abc3dbc0aba5ba985f4e0532b47653e7467bed556525"
+        },
+        {
+          "path": "tiles/14/14552/6450.pbf",
+          "file_size": 1041853,
+          "checksum": "6ab0fb8007a91d5e7d1e94df6c0639d66209afa16eeaf8aef25740af1fbf3e3a"
+        },
+        {
+          "path": "tiles/14/14552/6451.pbf",
+          "file_size": 749935,
+          "checksum": "9fe0ac5d2c1b314d986f4c73b7406c5d3389dde244fe5a1c91329a4bb8144e80"
+        },
+        {
+          "path": "tiles/14/14552/6452.pbf",
+          "file_size": 719707,
+          "checksum": "f4758a71a15bf76d4aa04f8c6e89525a1ef4be96381bfbc8c9790d9474f502fc"
+        },
+        {
+          "path": "tiles/14/14552/6453.pbf",
+          "file_size": 343968,
+          "checksum": "a40be5d8a508a38cbbf0a8f75eda37efa2fa9fb4e0e5df98ac75948259294f8a"
+        },
+        {
+          "path": "tiles/14/14553/6449.pbf",
+          "file_size": 925297,
+          "checksum": "62f8988df04c49d15a2c8f7528401952bb8694b1a8ef06c1576e59159d4ee423"
+        },
+        {
+          "path": "tiles/14/14553/6450.pbf",
+          "file_size": 1355943,
+          "checksum": "b4a8028457bc4e865c8cb5300c4cc5fd3dea9d3283be7b59645b92798ae20c97"
+        },
+        {
+          "path": "tiles/14/14553/6451.pbf",
+          "file_size": 763104,
+          "checksum": "d26e757621c828d6c23f5afd685601c7cce89f7f84bc43c867c4589fd0959749"
+        },
+        {
+          "path": "tiles/14/14553/6452.pbf",
+          "file_size": 476756,
+          "checksum": "901b3ad6a61a7efc827a1d479250e8e2721a3e170ff4a33e08c078891ea34ee3"
+        },
+        {
+          "path": "tiles/14/14553/6453.pbf",
+          "file_size": 154846,
+          "checksum": "d31d616700a265e7262419ef01a8377a20d850b677dc1e035acd690ee655f89c"
+        },
+        {
+          "path": "tiles/14/14554/6449.pbf",
+          "file_size": 685398,
+          "checksum": "ecdfc694402dce85c3e538550cf59d7f5ee8edcfb6add562878b18b08e83e71e"
+        },
+        {
+          "path": "tiles/14/14554/6450.pbf",
+          "file_size": 760498,
+          "checksum": "9122f046ea09986c00abb0a25bf83183106eb9edb16537cfde2a768d7aa29661"
+        },
+        {
+          "path": "tiles/14/14554/6451.pbf",
+          "file_size": 613478,
+          "checksum": "9b46eb5acee5a9ab5b10902da4bf44b613ccff6708b29ef19ea065ade6b6cc86"
+        },
+        {
+          "path": "tiles/14/14554/6452.pbf",
+          "file_size": 349604,
+          "checksum": "d0ed5dae476d17eaf5277205cc436ff2ce0e734a964f15dabd05e0715f3fcb10"
+        },
+        {
+          "path": "tiles/14/14554/6453.pbf",
+          "file_size": 181303,
+          "checksum": "ae6d3148ec32b1e401ff5ab23b054e3191019384b07875d81089570951139239"
+        }
+      ],
+      "layer_counts": {
+        "aeroway": 73,
+        "boundary": 60,
+        "building": 1991,
+        "housenumber": 880,
+        "landcover": 2922,
+        "landuse": 2222,
+        "mountain_peak": 56,
+        "park": 7,
+        "place": 6735,
+        "poi": 105676,
+        "transportation": 12828,
+        "transportation_name": 3502,
+        "water": 432,
+        "water_name": 484,
+        "waterway": 326
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "dataset_version": "e27cdb605dee913a",
+      "layer": "attractions",
+      "region_id": "tokyo",
+      "bounding_box": [
+        139.72412109,
+        35.63944107,
+        139.81201172,
+        35.72867704
+      ],
+      "source": "www.wikidata.org",
+      "license": "Apache-2.0 (text), CC0-1.0 (Wikidata)",
+      "attribution": "TerraGuide · Wikidata",
+      "generated_at": "2026-12-14T09:29:58Z",
+      "source_updated_at": null,
+      "published_at": null,
+      "feature_count": 8,
+      "file_size": 4452,
+      "checksum": "e27cdb605dee913a5c4041c1bc7e9dcab46eadb7262a65f698024819082d6f03",
+      "coverage_status": "partial",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "path": "attractions/tokyo.json",
+      "retrieved_at": "2026-12-14"
+    },
+    {
+      "schema_version": "1.0",
+      "dataset_version": "20261122_124456_pt",
+      "layer": "tiles",
+      "region_id": "new-york",
+      "bounding_box": [
+        -74.02587891,
+        40.71395583,
+        -73.93798828,
+        40.78054143
+      ],
+      "source": "https://btrfs.openfreemap.com/areas/planet/20261122_124456_pt/tiles.pmtiles",
+      "license": "ODbL-1.0 (OSM data), CC-BY-4.0 (OpenMapTiles schema)",
+      "attribution": "OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors",
+      "generated_at": "2026-12-14T09:25:22Z",
+      "source_updated_at": "2026-11-16",
+      "published_at": null,
+      "feature_count": 114019,
+      "file_size": 7092191,
+      "checksum": "fc3b0978e7185db1ca920e3a9619aa4c9300e68b140940ea064fc5f5b027d75a",
+      "coverage_status": "partial",
+      "minzoom": 14,
+      "maxzoom": 14,
+      "files": [
+        {
+          "path": "tiles/14/4823/6156.pbf",
+          "file_size": 145466,
+          "checksum": "7bdbbd7a853aadcfc3ef9074fc608bb09390b79f4e42e18fdc410637f141e630"
+        },
+        {
+          "path": "tiles/14/4823/6157.pbf",
+          "file_size": 172041,
+          "checksum": "994114bc1171908cd4af79a319fa09e0b6095aa0587721a0a6d714b0763efdef"
+        },
+        {
+          "path": "tiles/14/4823/6158.pbf",
+          "file_size": 332643,
+          "checksum": "94666225e057c67fe4c4015a0be2a1daf3241f3b402fc47d58b03b67ba7969c5"
+        },
+        {
+          "path": "tiles/14/4823/6159.pbf",
+          "file_size": 480655,
+          "checksum": "9020bbd2cbca50a66f4f9ecaf035e3ba2568cf742ef0a1dd170f0adb47390661"
+        },
+        {
+          "path": "tiles/14/4824/6156.pbf",
+          "file_size": 332400,
+          "checksum": "8cff9bf868c6b55ff87ddd94052a2ced540b6dac5fe8d85f9be3b3175f2e483d"
+        },
+        {
+          "path": "tiles/14/4824/6157.pbf",
+          "file_size": 689202,
+          "checksum": "6fe5878b60830ad61346986864bf5876d520b6f6907ad6977aec31d5ee9553d7"
+        },
+        {
+          "path": "tiles/14/4824/6158.pbf",
+          "file_size": 776442,
+          "checksum": "59307e217a429f8142c5155146725456fc1c847905391526dff92bcb1923666c"
+        },
+        {
+          "path": "tiles/14/4824/6159.pbf",
+          "file_size": 860780,
+          "checksum": "819b3cc858821f78f921ecd7e0da82e2bad475d83a455b4e5cd8cf630ea7eff1"
+        },
+        {
+          "path": "tiles/14/4825/6156.pbf",
+          "file_size": 532798,
+          "checksum": "5130ba8ccf8904afa0672274da14ce47fedb6b8de06d312f6c6505fa167e26ef"
+        },
+        {
+          "path": "tiles/14/4825/6157.pbf",
+          "file_size": 730475,
+          "checksum": "5feecbe7d764828e5602c0d2b7d2de4cc86537822136b73b071b4196d16e5fce"
+        },
+        {
+          "path": "tiles/14/4825/6158.pbf",
+          "file_size": 430265,
+          "checksum": "428fe959e786265ba0f19955b1048c3c5be5f0b78b6170d71a0c6bfe27ec6b56"
+        },
+        {
+          "path": "tiles/14/4825/6159.pbf",
+          "file_size": 344665,
+          "checksum": "4855b6bc1f314da12fb7bf3a15b4c69d09b51bc0024b24d3b2acae27e963fcfc"
+        },
+        {
+          "path": "tiles/14/4826/6156.pbf",
+          "file_size": 346683,
+          "checksum": "8763b017aad925c629b55de3c497905f9566d797d048bfa737eaf16ebf9adf05"
+        },
+        {
+          "path": "tiles/14/4826/6157.pbf",
+          "file_size": 251316,
+          "checksum": "acb3650e93f6f03811635783347d35adfa4ae301da63c0196dd834dfaa44249a"
+        },
+        {
+          "path": "tiles/14/4826/6158.pbf",
+          "file_size": 245903,
+          "checksum": "f636c2288ec756d6ea8221a0f70ec03a48e4d0b28209ad73978050935b114e48"
+        },
+        {
+          "path": "tiles/14/4826/6159.pbf",
+          "file_size": 420457,
+          "checksum": "be98eb4a04c059f346dc0a06a04ed37ff0fc480a72cc1274d201302d7c54c11f"
+        }
+      ],
+      "layer_counts": {
+        "aerodrome_label": 4,
+        "aeroway": 20,
+        "boundary": 30,
+        "building": 10036,
+        "housenumber": 13825,
+        "landcover": 5355,
+        "landuse": 1109,
+        "mountain_peak": 14,
+        "park": 79,
+        "place": 439,
+        "poi": 70841,
+        "transportation": 9414,
+        "transportation_name": 2251,
+        "water": 383,
+        "water_name": 202,
+        "waterway": 17
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "dataset_version": "587b4326ed8097e5",
+      "layer": "attractions",
+      "region_id": "new-york",
+      "bounding_box": [
+        -74.02587891,
+        40.71395583,
+        -73.93798828,
+        40.78054143
+      ],
+      "source": "www.wikidata.org",
+      "license": "Apache-2.0 (text), CC0-1.0 (Wikidata)",
+      "attribution": "TerraGuide · Wikidata",
+      "generated_at": "2026-12-14T09:29:58Z",
+      "source_updated_at": null,
+      "published_at": null,
+      "feature_count": 9,
+      "file_size": 5121,
+      "checksum": "587b4326ed8097e5cd74300cadff2ea495f303543f85897a9706cee2f97f2d3f",
+      "coverage_status": "partial",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "path": "attractions/new-york.json",
+      "retrieved_at": "2026-12-14"
+    },
+    {
+      "schema_version": "1.0",
+      "dataset_version": "dac57b86525802f8",
+      "region_id": "world",
+      "bounding_box": [
+        -176.17453,
+        -54.81084,
+        179.36451,
+        78.22334
+      ],
+      "source": "GeoNames",
+      "source_files": [
+        {
+          "url": "https://download.geonames.org/export/dump/cities15000.zip",
+          "sha256": "aab88c3c2783548dc9513f79beb4a926937abad0f355615441b0d6331aa738e5",
+          "source_updated_at": "2026-12-14T02:47:52+00:00"
+        },
+        {
+          "url": "https://download.geonames.org/export/dump/CZ.zip",
+          "sha256": "ecc4d41efb81585cbc2b3b2252e666028787a73aea1670e69ef87ef91c3c938d",
+          "source_updated_at": "2026-12-14T02:42:16+00:00"
+        }
+      ],
+      "license": "CC-BY-4.0",
+      "attribution": "GeoNames (geonames.org), CC BY 4.0, filtered and adapted by TerraGuide",
+      "source_updated_at": "2026-12-14T02:42:16+00:00",
+      "generated_at": "2026-12-14T09:25:11+00:00",
+      "published_at": null,
+      "feature_count": 50751,
+      "czech_count": 16623,
+      "country_count": 244,
+      "file_size": 1908789,
+      "checksum": "dac57b86525802f823c5ae97d3599476c4f3ec277d504a82108d7c087bfcdcbd",
+      "coverage_status": "partial",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "path": "search/places.json",
+      "layer": "search"
+    }
+  ]
+}

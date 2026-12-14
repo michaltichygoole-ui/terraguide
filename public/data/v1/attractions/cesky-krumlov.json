@@ -1,0 +1,93 @@
+[
+  {
+    "id": "Q2164919",
+    "region": "cesky-krumlov",
+    "name": "Hrad a zámek Český Krumlov",
+    "en": "Český Krumlov Castle",
+    "lon": 14.315278,
+    "lat": 48.8125,
+    "type": "castle",
+    "csText": "Na skalním ostrohu nad zákrutem Vltavy založili ve 13. století Vítkovci hrad. Postupně k němu přibyla zámecká nádvoří i zahrada.",
+    "enText": "The Vítkovci family built a castle on this spur above a bend in the Vltava in the 13th century. Courtyards and gardens followed.",
+    "url": "https://www.wikidata.org/wiki/Q2164919",
+    "date": "2026-12-14"
+  },
+  {
+    "id": "Q6837188",
+    "region": "cesky-krumlov",
+    "name": "Kostel sv. Víta",
+    "en": "St Vitus Church",
+    "lon": 14.316111,
+    "lat": 48.81,
+    "type": "church",
+    "csText": "Na protějším břehu Vltavy než zámek stojí pozdně gotický chrám. Jeho dnešní podobu z velké části určila přestavba v letech 1407 až 1438.",
+    "enText": "Across the river from the castle, the church owes much of its late Gothic appearance to rebuilding between 1407 and 1438.",
+    "url": "https://www.wikidata.org/wiki/Q6837188",
+    "date": "2026-12-14"
+  },
+  {
+    "id": "Q732091",
+    "region": "cesky-krumlov",
+    "name": "Plášťový most",
+    "en": "Cloak Bridge",
+    "lon": 14.313048,
+    "lat": 48.812656,
+    "type": "bridge",
+    "csText": "Po mostě se z Horního hradu dostanete k zámeckému divadlu. Nad otevřeným průchodem vedou další dvě kryté chodby.",
+    "enText": "The bridge links the Upper Castle with the theatre. Look above the open passage to see two enclosed corridors.",
+    "url": "https://www.wikidata.org/wiki/Q732091",
+    "date": "2026-12-14"
+  },
+  {
+    "id": "Q1298884",
+    "region": "cesky-krumlov",
+    "name": "Egon Schiele Art Centrum",
+    "en": "Egon Schiele Art Centrum",
+    "lon": 14.313203,
+    "lat": 48.810683,
+    "type": "museum",
+    "csText": "Galerie založená v roce 1992 připomíná život a tvorbu rakouského malíře Egona Schieleho. Pořádá také výstavy dalších umělců.",
+    "enText": "This gallery was founded in 1992 to explore the work of Austrian painter Egon Schiele. It also hosts exhibitions by other artists.",
+    "url": "https://www.wikidata.org/wiki/Q1298884",
+    "date": "2026-12-14"
+  },
+  {
+    "id": "Q12043334",
+    "region": "cesky-krumlov",
+    "name": "Otáčivé hlediště",
+    "en": "Revolving Auditorium",
+    "lon": 14.30774,
+    "lat": 48.81047,
+    "type": "monument",
+    "csText": "V zámecké zahradě se během představení otáčejí diváci spolu s hledištěm. První takovou inscenaci tu uvedli v roce 1958.",
+    "enText": "This open-air theatre turns the audience to face different parts of the castle gardens. Performances began in 1958.",
+    "url": "https://www.wikidata.org/wiki/Q12043334",
+    "date": "2026-12-14"
+  },
+  {
+    "id": "Q38076930",
+    "region": "cesky-krumlov",
+    "name": "Regionální muzeum",
+    "en": "Regional Museum",
+    "lon": 14.317721,
+    "lat": 48.810683,
+    "type": "museum",
+    "csText": "V bývalém jezuitském semináři v Horní ulici dnes sídlí muzeum. Sbírky přibližují dějiny Českého Krumlova a okolí.",
+    "enText": "The former Jesuit seminary on Horní Street houses a museum tracing the history of Český Krumlov and its surrounding countryside.",
+    "url": "https://www.wikidata.org/wiki/Q38076930",
+    "date": "2026-12-14"
+  },
+  {
+    "id": "Q23803439",
+    "region": "cesky-krumlov",
+    "name": "Minoritský klášter",
+    "en": "Minorite Monastery",
+    "lon": 14.318691,
+    "lat": 48.812875,
+    "type": "church",
+    "csText": "V uličkách Latránu stojí klášterní areál, který kdysi společně obývaly tři komunity. Vedle minoritů tu působily klarisky a bekyně.",
+    "enText": "Three religious communities once shared this complex in the Latrán quarter. The Minorite friars lived alongside the Poor Clares and the Beguines.",
+    "url": "https://www.wikidata.org/wiki/Q23803439",
+    "date": "2026-12-14"
+  }
+]

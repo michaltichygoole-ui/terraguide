@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100" height="80" viewBox="0 0 100 80" fill="#efb881" stroke="#413934" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">
+  <title>Pražský orloj</title>
+  <defs>
+    <g id="spire">
+      <path d="M-2 12V6H2V12Z" fill="#ffd7a0"/>
+      <path d="M-2.7 6 0-5 2.7 6ZM0-4V-7" fill="#294556"/>
+      <path d="M0 8V10"/>
+      <circle cy="-4" r="1" fill="#ffc34f" stroke-width=".6"/>
+    </g>
+    <g id="figure">
+      <path d="M-2 4H2L1-2H-1Z" fill="#73664b"/>
+      <circle cy="-3" r="1.4" fill="#f3c08a" stroke-width=".8"/>
+      <path d="M-2.4 4.5H2.4" stroke-width="1.3"/>
+    </g>
+    <g id="five">
+      <path d="M0-9V-7.5" stroke="#ffc758" stroke-width=".85"/>
+      <circle cy="6.8" r="1.4" fill="#ffe8aa" stroke="none"/>
+    </g>
+  </defs>
+  <path d="M31 78V20H55L66 25V78Z" fill="#b46b47"/>
+  <path d="M31 77V18H56V77Z"/>
+  <path d="M33 18 42 5H53L60 17 65 24H30Z" fill="#344c60"/>
+  <path d="M51 7 52 16 42 9Z" fill="#68868f" stroke="none"/>
+  <path d="M45 6V2M49 6V2" stroke-width="1.2"/>
+  <path d="M30 20H56L67 25 65 28 56 24H31Z" fill="#ffe2aa"/>
+  <use xlink:href="#spire" x="31" y="9"/>
+  <use xlink:href="#spire" x="56" y="9"/>
+  <use xlink:href="#spire" x="65" y="14"/>
+  <circle cx="43.5" cy="17" r="4.3" fill="#ffefc7"/>
+  <path d="M43.5 14V17L46 18M34 22H53M56 23V38M60 28V32M63 29V33" fill="none" stroke="#443f3a"/>
+  <path d="M56 42V77H76V44L67 34Z" fill="#f8d898"/>
+  <path d="M53 45 67 33 79 45Z" fill="#c94d2b"/>
+  <path d="M60 47H76V49H60ZM60 58H76V60H60ZM60 69H76V71H60Z" fill="#ffefb6" stroke-width=".6"/>
+  <path d="M65 51H68V56H65ZM71 51H74V56H71ZM65 62H68V67H65ZM71 62H74V67H71Z" fill="#3c484b" stroke-width=".7"/>
+  <path d="M25 36H62V78H25Z" fill="#f6d69d"/>
+  <path d="M26 36H61V55H26Z" fill="#ca855b" stroke="none"/>
+  <path d="M24 37 29 32H58L63 37Z" fill="#337866"/>
+  <path d="M32 36V28L44 24 55 28V36Z" fill="#ffcc83"/>
+  <path d="M30 28 43.5 22 57 28Z" fill="#35695e"/>
+  <path d="M34 35V30H39V35ZM48 35V30H53V35Z" fill="#418773"/>
+  <circle cx="43.5" cy="31" r="2.4" fill="#ea9a3e"/>
+  <path d="M24 38H63M24 56H63M24 76H63M31 39V76M56 39V76" fill="none" stroke-width="1.2"/>
+  <use xlink:href="#figure" x="28" y="47"/>
+  <use xlink:href="#figure" x="59" y="47"/>
+  <use xlink:href="#figure" x="28" y="66"/>
+  <use xlink:href="#figure" x="59" y="66"/>
+  <g transform="translate(43.5 66.5)">
+    <circle r="10.6" fill="#c3572d"/>
+    <circle r="8.8" fill="#316678" stroke="#ffca69" stroke-width=".8"/>
+    <circle r="5.1" fill="#f3c45f" stroke="#ffdf91"/>
+    <path d="M-2 3V-2H2V3H-2" fill="#bc3926" stroke="none"/>
+    <use xlink:href="#five"/>
+    <use xlink:href="#five" transform="rotate(30)"/>
+    <use xlink:href="#five" transform="rotate(60)"/>
+    <use xlink:href="#five" transform="rotate(90)"/>
+    <use xlink:href="#five" transform="rotate(120)"/>
+    <use xlink:href="#five" transform="rotate(150)"/>
+    <use xlink:href="#five" transform="rotate(180)"/>
+    <use xlink:href="#five" transform="rotate(210)"/>
+    <use xlink:href="#five" transform="rotate(240)"/>
+    <use xlink:href="#five" transform="rotate(270)"/>
+    <use xlink:href="#five" transform="rotate(300)"/>
+    <use xlink:href="#five" transform="rotate(330)"/>
+  </g>
+  <g transform="translate(43.5 45.5)">
+    <circle r="12" fill="#25293a"/>
+    <circle r="10.4" fill="#22364c" stroke="#fcd157" stroke-width=".8"/>
+    <circle r="7.5" fill="#1e9292" stroke="#f8b82f" stroke-width="1.3"/>
+    <path d="M-6 4Q0 0 6 4Q0 10-6 4Z" fill="#d84e2a" stroke="none"/>
+    <circle cx="-2.5" cy="1.5" r="5.4" fill="none" stroke="#2b3341" stroke-width="2"/>
+    <circle cx="-2.5" cy="1.5" r="4.5" fill="none" stroke="#ffdc72" stroke-width=".6"/>
+    <path d="M-7 6 7-6M-3-7 2 5" fill="none" stroke="#ffe796" stroke-width="1.1"/>
+    <circle cx="5" cy="-4.2" r="1.8" fill="#ffb519" stroke="#ffdf75" stroke-width=".7"/>
+  </g>
+  <path d="M23 78H77" stroke-width="1.6"/>
+</svg>

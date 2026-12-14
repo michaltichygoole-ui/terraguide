@@ -1,0 +1,80 @@
+[
+  {
+    "id": "Q266698",
+    "region": "karlstejn",
+    "name": "Hrad Karlštejn",
+    "en": "Karlštejn Castle",
+    "lon": 14.187933,
+    "lat": 49.93955,
+    "type": "castle",
+    "csText": "Karel IV. založil gotický hrad v roce 1348. V jeho zdech byly v různých dobách uloženy říšské i české korunovační klenoty.",
+    "enText": "Charles IV founded this Gothic castle in 1348. At different times its walls protected both the imperial regalia and the Bohemian crown jewels.",
+    "url": "https://www.wikidata.org/wiki/Q266698",
+    "date": "2026-12-14"
+  },
+  {
+    "id": "Q11832197",
+    "region": "karlstejn",
+    "name": "Dub sedmi bratří",
+    "en": "Oak of the Seven Brothers",
+    "lon": 14.1834,
+    "lat": 49.9474,
+    "type": "nature",
+    "csText": "Přibližně kilometr severně od hradu roste nad údolím Budňanského potoka mohutný dub letní. Obvod kmene přesahuje čtyři metry.",
+    "enText": "About a kilometre north of the castle, a pedunculate oak grows above the Budňanský stream. Its trunk measures over four metres around.",
+    "url": "https://www.wikidata.org/wiki/Q11832197",
+    "date": "2026-12-14"
+  },
+  {
+    "id": "Q13398619",
+    "region": "karlstejn",
+    "name": "Budňanská skála",
+    "en": "Budňanská Rock",
+    "lon": 14.17818,
+    "lat": 49.93519,
+    "type": "nature",
+    "csText": "Na levém břehu Berounky jsou ve skále vidět zvrásněné vrstvy z přelomu dvou geologických období, siluru a devonu.",
+    "enText": "Folded rock layers on the left bank of the Berounka record the transition from the Silurian to the Devonian period.",
+    "url": "https://www.wikidata.org/wiki/Q13398619",
+    "date": "2026-12-14"
+  },
+  {
+    "id": "Q7919095",
+    "region": "karlstejn",
+    "name": "Velká Amerika",
+    "en": "Velká Amerika Quarry",
+    "lon": 14.1986,
+    "lat": 49.9594,
+    "type": "nature",
+    "csText": "U Mořiny zůstala po těžbě vápence asi 800 metrů dlouhá jáma s jezerem na dně. Značka označuje střed lomu.",
+    "enText": "Quarrying limestone left a pit about 800 metres long near Mořina. Water covers part of the floor. The marker indicates the quarry itself.",
+    "url": "https://www.wikidata.org/wiki/Q7919095",
+    "date": "2026-12-14"
+  },
+  {
+    "id": "Q12035037",
+    "region": "karlstejn",
+    "name": "Malá Amerika",
+    "en": "Malá Amerika Quarry",
+    "lon": 14.1761,
+    "lat": 49.9542,
+    "type": "nature",
+    "csText": "V lese severozápadně od Karlštejna leží bývalý vápencový lom. Voda zaplavila spodní patro a vytvořila Rešenské jezero.",
+    "enText": "A former limestone quarry lies in the woods northwest of the castle. Water filled its lowest level to form Lake Rešenské.",
+    "url": "https://www.wikidata.org/wiki/Q12035037",
+    "date": "2026-12-14"
+  },
+  {
+    "id": "Q12036493",
+    "region": "karlstejn",
+    "name": "Lom Mexiko",
+    "en": "Mexiko Quarry",
+    "lon": 14.1911,
+    "lat": 49.9564,
+    "type": "nature",
+    "csText": "Mezi Velkou a Malou Amerikou leží další hluboký lom po těžbě vápence. Na jeho dně se vytvořilo malé jezero.",
+    "enText": "Another deep limestone quarry lies between Velká Amerika and Malá Amerika. A small lake occupies part of its floor.",
+    "url": "https://www.wikidata.org/wiki/Q12036493",
+    "date": "2026-12-14"
+  }
+]

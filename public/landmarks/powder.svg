@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100" height="80" viewBox="0 0 100 80" fill="#a08b77" stroke="#32363c" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round">
+  <title>Prašná brána</title>
+  <defs>
+    <g id="turret">
+      <path d="M-2 13V6H2V13Z" fill="#847671"/>
+      <path d="M-2.9 6 0-5 2.9 6ZM0-5V-7" fill="#293d4e"/>
+      <path d="M0 8V11" stroke="#25343c" stroke-width="1.4"/>
+      <circle cy="-5" r="1.2" fill="#ffc057" stroke-width=".5"/>
+    </g>
+    <g id="gothic">
+      <path d="M-3.5 10V4L0 0 3.5 4V10Z" fill="#293846"/>
+      <path d="M-4 3 0-1 4 3M0 2V10M-3 5H3" fill="none" stroke="#f6c68b" stroke-width=".8"/>
+    </g>
+    <g id="king">
+      <path d="M-2.8 9V2L0-1 2.8 2V9Z" fill="#3b3638"/>
+      <path d="M-1.6 8 0 4 1.6 8Z" fill="#efbb68" stroke="none"/>
+      <circle cy="3" r="1" fill="#f8cc77" stroke="none"/>
+    </g>
+  </defs>
+  <path d="M29 78V29H61L73 33V78H53V67L44 61 38 68V78Z" fill="#665f5d"/>
+  <path d="M29 78V29H62V78H57V70Q56 64 45.5 59 35 64 35 70V78Z"/>
+  <path d="M35 78V70Q35 64 45.5 59 56 64 57 70V78H53V69Q52 64 44 61 38 65 38 70V78Z" fill="#26313d"/>
+  <path d="M32 77V70Q32 61 45.5 56 59 61 59 70V77" fill="none" stroke-width="1.6"/>
+  <path d="M27 29 35 6H58L64 20 72 29V33H62Z" fill="#374c5f"/>
+  <path d="M58 6 52 28H65Z" fill="#1e3347" stroke="none"/>
+  <path d="M35 10H54M34 13H52" fill="none" stroke="#6b838d" stroke-width="1.3"/>
+  <path d="M36 17 38 14 40 17V20H36ZM47 17 49 14 51 17V20H47Z" fill="#9b9990"/>
+  <path d="M35 7V2M58 7V2M33 4H37M56 4H60"/>
+  <path d="M30 27H61V32H30Z" fill="#63564f"/>
+  <path d="M32 28H59M32 30H59" stroke="#d7a977" stroke-width="1.1" stroke-dasharray="1 3"/>
+  <path d="M27 32H64L75 36 73 38 62 34H29ZM28 45H62L73 48V50L62 47H28ZM28 56H62L74 59V61L62 58H28Z" fill="#dfb880"/>
+  <use xlink:href="#turret" x="29" y="17"/>
+  <use xlink:href="#turret" x="62" y="17"/>
+  <use xlink:href="#turret" x="73" y="21"/>
+  <use xlink:href="#gothic" x="35" y="35"/>
+  <use xlink:href="#gothic" x="45.5" y="35"/>
+  <use xlink:href="#gothic" x="56" y="35"/>
+  <use xlink:href="#gothic" x="67.5" y="38"/>
+  <use xlink:href="#king" x="34" y="47"/>
+  <use xlink:href="#king" x="41.5" y="47"/>
+  <use xlink:href="#king" x="49" y="47"/>
+  <use xlink:href="#king" x="56.5" y="47"/>
+  <path d="M64 53 67 51 70 53V57H64ZM65 73V66L67 63 69 66V73Z" fill="#263746"/>
+  <path d="M28 34V77M62 36V77M30 61H33M57 61H60M64 76H71" stroke="#e1b587" fill="none" stroke-width="1.2"/>
+  <path d="M26 78H38M53 78H75" stroke-width="2"/>
+</svg>

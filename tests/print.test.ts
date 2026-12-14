@@ -1,0 +1,67 @@
+import { crc32 } from 'node:zlib'
+import { describe, expect, it } from 'vitest'
+import { paperSize, printLink, printMap, printPixels, setDensity, type PrintOptions } from '../src/print'
+
+describe('physical print size', () => {
+  it('uses A4 at 300 DPI by default', () => {
+    expect(paperSize({lang:'en'})).toEqual([210, 297])
+    expect(printPixels({lang:'cs'})).toEqual([2480, 3508])
+    expect(printPixels({lang:'cs',landscape:true})).toEqual([3508, 2480])
+  })
+
+  it('normalizes orientation of the supplied sheet size', () => {
+    expect(paperSize({lang:'en',paper:[300,200]})).toEqual([200, 300])
+    expect(paperSize({lang:'en',paper:'A5',landscape:true})).toEqual([210, 148])
+  })
+
+  it('checks the pixel budget without silently reducing DPI', () => {
+    expect(printPixels({lang:'en',paper:'A0',dpi:150})).toEqual([4967,7022])
+    expect(printPixels({lang:'en',paper:'A4',dpi:600})).toEqual([4961,7016])
+    expect(() => printPixels({lang:'en',paper:'A0',dpi:600})).toThrow('150 DPI')
+    expect(() => printPixels({lang:'cs',paper:[500,NaN]})).toThrow('mm')
+    expect(() => printPixels({lang:'cs',dpi:Infinity})).toThrow('DPI')
+  })
+
+  it('sets JPEG density for both new and existing JFIF headers', async () => {
+    const input = new Uint8Array([0xff,0xd8,0xff,0xdb,0,24])
+    const once = await setDensity(input, 'jpeg', 150).arrayBuffer()
+    const twice = await setDensity(new Uint8Array(once), 'jpeg', 600).arrayBuffer()
+    expect(twice.byteLength).toBe(once.byteLength)
+    const v = new DataView(twice)
+    expect(v.getUint8(13)).toBe(1)
+    expect(v.getUint16(14)).toBe(600)
+    expect(v.getUint16(16)).toBe(600)
+  })
+
+  it('writes one PNG pHYs chunk with physical units and valid checksum', async () => {
+    const input = new Uint8Array(45)
+    input.set([73,68,65,84],37) // IDAT after 33-byte header
+    const once = await setDensity(input, 'png', 200).arrayBuffer()
+    const twice = await setDensity(new Uint8Array(once), 'png', 300).arrayBuffer()
+    expect(twice.byteLength).toBe(input.byteLength + 21)
+    const v = new DataView(twice)
+    expect(v.getUint32(37)).toBe(0x70485973)
+    expect(v.getUint32(41)).toBe(11811)
+    expect(v.getUint32(45)).toBe(11811)
+    expect(v.getUint8(49)).toBe(1)
+    expect(v.getUint32(50)).toBe(crc32(new Uint8Array(twice,37,13)))
+  })
+})
+
+describe('print input', () => {
+  it('accepts web destinations only for QR and PDF annotations', () => {
+    expect(printLink('https://www.wikidata.org/wiki/Q42')).toBe('https://www.wikidata.org/wiki/Q42')
+    for (const uri of ['javascript:alert(1)','file:///tmp/x','https://user:pass@example.com','data:text/html,test','/relative','']) {
+      expect(printLink(uri)).toBeUndefined()
+    }
+  })
+
+  it('honours cancellation before loading the renderer', async () => {
+    const signal = AbortSignal.abort()
+    const o: PrintOptions = {
+      signal, lang:'cs', title:'Praha', subtitle:'Mapa', places:[],
+      attribution:'© OpenStreetMap contributors', drawMap: () => { throw Error('Should not run') },
+    }
+    await expect(printMap(o,'guide')).rejects.toMatchObject({ name:'AbortError' })
+  })
+})

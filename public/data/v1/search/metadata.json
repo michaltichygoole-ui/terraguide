@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "dataset_version": "dac57b86525802f8",
+  "region_id": "world",
+  "bounding_box": [
+    -176.17453,
+    -54.81084,
+    179.36451,
+    78.22334
+  ],
+  "source": "GeoNames",
+  "source_files": [
+    {
+      "url": "https://download.geonames.org/export/dump/cities15000.zip",
+      "sha256": "aab88c3c2783548dc9513f79beb4a926937abad0f355615441b0d6331aa738e5",
+      "source_updated_at": "2026-12-14T02:47:52+00:00"
+    },
+    {
+      "url": "https://download.geonames.org/export/dump/CZ.zip",
+      "sha256": "ecc4d41efb81585cbc2b3b2252e666028787a73aea1670e69ef87ef91c3c938d",
+      "source_updated_at": "2026-12-14T02:42:16+00:00"
+    }
+  ],
+  "license": "CC-BY-4.0",
+  "attribution": "GeoNames (geonames.org), CC BY 4.0, filtered and adapted by TerraGuide",
+  "source_updated_at": "2026-12-14T02:42:16+00:00",
+  "generated_at": "2026-12-14T09:25:11+00:00",
+  "published_at": null,
+  "feature_count": 50751,
+  "czech_count": 16623,
+  "country_count": 244,
+  "file_size": 1908789,
+  "checksum": "dac57b86525802f823c5ae97d3599476c4f3ec277d504a82108d7c087bfcdcbd",
+  "coverage_status": "partial",
+  "minzoom": 0,
+  "maxzoom": 24,
+  "path": "search/places.json"
+}

@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "sources": [
+    {
+      "name": "OpenFreeMap",
+      "url": "https://btrfs.openfreemap.com/files.txt",
+      "layers": [
+        "tiles"
+      ],
+      "type": "XYZ vector extracts from the PMTiles planet archive",
+      "license": "ODbL-1.0 (OSM data), CC-BY-4.0 (OpenMapTiles schema)",
+      "attribution": "OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors",
+      "redistribution": "Keep data credits and share adapted OSM databases under ODbL.",
+      "coverage": "Worldwide source, selected local rectangles only",
+      "limits": "Use the published planet archives for automated builds. See https://openfreemap.org/tos/ for interactive service limits.",
+      "status": "snapshot",
+      "source_updated_at": "2026-11-16"
+    },
+    {
+      "name": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "layers": [
+        "tiles",
+        "hiking"
+      ],
+      "type": "Streets, land use, buildings, water, POIs and trails",
+      "license": "ODbL-1.0",
+      "attribution": "© OpenStreetMap contributors",
+      "redistribution": "Credit contributors and share adapted databases under ODbL.",
+      "coverage": "Worldwide with variable completeness",
+      "limits": "No use of the public standard raster tile server or Nominatim.",
+      "status": "snapshot",
+      "source_updated_at": "2026-11-16"
+    },
+    {
+      "name": "Geofabrik",
+      "url": "https://download.geofabrik.de/europe/czech-republic.html",
+      "layers": [
+        "hiking"
+      ],
+      "type": "OpenStreetMap regional extracts",
+      "license": "ODbL-1.0",
+      "attribution": "© OpenStreetMap contributors via Geofabrik",
+      "redistribution": "Credit contributors and share adapted databases under ODbL.",
+      "coverage": "Selected regions in Czechia",
+      "limits": "Download once per source update and reuse the extract for each regional build.",
+      "status": "snapshot",
+      "source_updated_at": "2026-12-13T21:20:59Z"
+    },
+    {
+      "name": "ROPID",
+      "url": "https://data.pid.cz/PID_GTFS.zip",
+      "layers": [
+        "transport"
+      ],
+      "type": "Static GTFS stop and shape extracts",
+      "license": "CC-BY-4.0",
+      "attribution": "ROPID · PID GTFS (modified) · CC BY 4.0",
+      "redistribution": "Credit ROPID, link the license and indicate changes. See https://pid.cz/o-systemu/opendata/.",
+      "coverage": "Selected PID service areas",
+      "limits": "Consult each feed validity period. No real-time arrivals.",
+      "status": "snapshot",
+      "source_updated_at": "2026-12-14T03:09:04Z"
+    },
+    {
+      "name": "GeoNames",
+      "url": "https://download.geonames.org/export/dump/",
+      "layers": [
+        "search"
+      ],
+      "type": "Search index from cities15000.zip and CZ.zip",
+      "license": "CC-BY-4.0",
+      "attribution": "GeoNames (geonames.org), CC BY 4.0, filtered and adapted by TerraGuide",
+      "redistribution": "Credit GeoNames, link the license and indicate changes.",
+      "coverage": "Major world settlements and additional Czech places",
+      "limits": "Use dumps for batched updates. Data may be incomplete.",
+      "status": "snapshot",
+      "source_updated_at": "2026-12-14T02:42:16+00:00"
+    },
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/",
+      "layers": [
+        "attractions"
+      ],
+      "type": "Selected structured facts and identifiers",
+      "license": "CC0-1.0",
+      "attribution": "Wikidata",
+      "redistribution": "Structured facts are CC0. TerraGuide descriptions are original Apache-2.0 text.",
+      "coverage": "Selected points in sample destinations",
+      "limits": "Each record has a source link and retrieval date. The upstream edit time is unknown.",
+      "status": "snapshot",
+      "source_updated_at": null
+    }
+  ]
+}

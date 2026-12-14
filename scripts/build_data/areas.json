@@ -1,0 +1,14 @@
+[
+  {"id":"prague","name":"Praha","country":"CZ","center":[14.414,50.0873],"z":14,"radius_km":3.55},
+  {"id":"cesky-krumlov","name":"Český Krumlov","country":"CZ","center":[14.315,48.811],"z":14,"radius_km":2.5},
+  {"id":"karlstejn","name":"Karlštejn","country":"CZ","center":[14.188,49.939],"z":14,"radius_km":2.5},
+  {"id":"krkonose","name":"Krkonoše","country":"CZ","center":[15.71,50.725],"z":12,"radius_km":11.5},
+  {"id":"rome","name":"Roma","country":"IT","center":[12.485,41.895],"z":14,"radius_km":2.8},
+  {"id":"paris","name":"Paris","country":"FR","center":[2.337,48.86],"z":14,"radius_km":3.6},
+  {"id":"barcelona","name":"Barcelona","country":"ES","center":[2.171,41.39],"z":14,"radius_km":3.2},
+  {"id":"vienna","name":"Wien","country":"AT","center":[16.37,48.208],"z":14,"radius_km":2.5},
+  {"id":"london","name":"London","country":"GB","center":[-0.126,51.507],"z":14,"radius_km":3.1},
+  {"id":"santa-maria","name":"Santa Maria","country":"CV","center":[-22.905,16.599],"z":14,"radius_km":2.5},
+  {"id":"tokyo","name":"東京","country":"JP","center":[139.765,35.681],"z":14,"radius_km":3.5},
+  {"id":"new-york","name":"New York","country":"US","center":[-73.985,40.753],"z":14,"radius_km":2.8}
+]

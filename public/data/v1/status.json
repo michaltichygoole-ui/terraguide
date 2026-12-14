@@ -1,0 +1,222 @@
+{
+  "schema_version": "1.0",
+  "datasets": [
+    {
+      "region_id": "prague",
+      "layer": "tiles",
+      "coverage_status": "partial",
+      "source_updated_at": "2026-11-16",
+      "valid_until": null
+    },
+    {
+      "region_id": "prague",
+      "layer": "attractions",
+      "coverage_status": "partial",
+      "source_updated_at": null,
+      "valid_until": null
+    },
+    {
+      "region_id": "prague",
+      "layer": "hiking",
+      "coverage_status": "partial",
+      "source_updated_at": "2026-12-13T21:20:59Z",
+      "valid_until": null
+    },
+    {
+      "region_id": "prague",
+      "layer": "transport",
+      "coverage_status": "partial",
+      "source_updated_at": "2026-12-14T03:09:04Z",
+      "valid_until": "2026-12-27"
+    },
+    {
+      "region_id": "cesky-krumlov",
+      "layer": "tiles",
+      "coverage_status": "partial",
+      "source_updated_at": "2026-11-16",
+      "valid_until": null
+    },
+    {
+      "region_id": "cesky-krumlov",
+      "layer": "attractions",
+      "coverage_status": "partial",
+      "source_updated_at": null,
+      "valid_until": null
+    },
+    {
+      "region_id": "cesky-krumlov",
+      "layer": "hiking",
+      "coverage_status": "partial",
+      "source_updated_at": "2026-12-13T21:20:59Z",
+      "valid_until": null
+    },
+    {
+      "region_id": "karlstejn",
+      "layer": "tiles",
+      "coverage_status": "partial",
+      "source_updated_at": "2026-11-16",
+      "valid_until": null
+    },
+    {
+      "region_id": "karlstejn",
+      "layer": "attractions",
+      "coverage_status": "partial",
+      "source_updated_at": null,
+      "valid_until": null
+    },
+    {
+      "region_id": "karlstejn",
+      "layer": "hiking",
+      "coverage_status": "partial",
+      "source_updated_at": "2026-12-13T21:20:59Z",
+      "valid_until": null
+    },
+    {
+      "region_id": "karlstejn",
+      "layer": "transport",
+      "coverage_status": "partial",
+      "source_updated_at": "2026-12-14T03:09:04Z",
+      "valid_until": "2026-12-27"
+    },
+    {
+      "region_id": "krkonose",
+      "layer": "tiles",
+      "coverage_status": "partial",
+      "source_updated_at": "2026-11-16",
+      "valid_until": null
+    },
+    {
+      "region_id": "krkonose",
+      "layer": "attractions",
+      "coverage_status": "partial",
+      "source_updated_at": null,
+      "valid_until": null
+    },
+    {
+      "region_id": "krkonose",
+      "layer": "hiking",
+      "coverage_status": "partial",
+      "source_updated_at": "2026-12-13T21:20:59Z",
+      "valid_until": null
+    },
+    {
+      "region_id": "rome",
+      "layer": "tiles",
+      "coverage_status": "partial",
+      "source_updated_at": "2026-11-16",
+      "valid_until": null
+    },
+    {
+      "region_id": "rome",
+      "layer": "attractions",
+      "coverage_status": "partial",
+      "source_updated_at": null,
+      "valid_until": null
+    },
+    {
+      "region_id": "paris",
+      "layer": "tiles",
+      "coverage_status": "partial",
+      "source_updated_at": "2026-11-16",
+      "valid_until": null
+    },
+    {
+      "region_id": "paris",
+      "layer": "attractions",
+      "coverage_status": "partial",
+      "source_updated_at": null,
+      "valid_until": null
+    },
+    {
+      "region_id": "barcelona",
+      "layer": "tiles",
+      "coverage_status": "partial",
+      "source_updated_at": "2026-11-16",
+      "valid_until": null
+    },
+    {
+      "region_id": "barcelona",
+      "layer": "attractions",
+      "coverage_status": "partial",
+      "source_updated_at": null,
+      "valid_until": null
+    },
+    {
+      "region_id": "vienna",
+      "layer": "tiles",
+      "coverage_status": "partial",
+      "source_updated_at": "2026-11-16",
+      "valid_until": null
+    },
+    {
+      "region_id": "vienna",
+      "layer": "attractions",
+      "coverage_status": "partial",
+      "source_updated_at": null,
+      "valid_until": null
+    },
+    {
+      "region_id": "london",
+      "layer": "tiles",
+      "coverage_status": "partial",
+      "source_updated_at": "2026-11-16",
+      "valid_until": null
+    },
+    {
+      "region_id": "london",
+      "layer": "attractions",
+      "coverage_status": "partial",
+      "source_updated_at": null,
+      "valid_until": null
+    },
+    {
+      "region_id": "santa-maria",
+      "layer": "tiles",
+      "coverage_status": "partial",
+      "source_updated_at": "2026-11-16",
+      "valid_until": null
+    },
+    {
+      "region_id": "santa-maria",
+      "layer": "attractions",
+      "coverage_status": "partial",
+      "source_updated_at": null,
+      "valid_until": null
+    },
+    {
+      "region_id": "tokyo",
+      "layer": "tiles",
+      "coverage_status": "partial",
+      "source_updated_at": "2026-11-16",
+      "valid_until": null
+    },
+    {
+      "region_id": "tokyo",
+      "layer": "attractions",
+      "coverage_status": "partial",
+      "source_updated_at": null,
+      "valid_until": null
+    },
+    {
+      "region_id": "new-york",
+      "layer": "tiles",
+      "coverage_status": "partial",
+      "source_updated_at": "2026-11-16",
+      "valid_until": null
+    },
+    {
+      "region_id": "new-york",
+      "layer": "attractions",
+      "coverage_status": "partial",
+      "source_updated_at": null,
+      "valid_until": null
+    },
+    {
+      "region_id": "world",
+      "layer": "search",
+      "coverage_status": "partial",
+      "source_updated_at": "2026-12-14T02:42:16+00:00",
+      "valid_until": null
+    }
+  ]
+}

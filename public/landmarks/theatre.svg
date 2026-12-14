@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100" height="80" viewBox="0 0 100 80" fill="#f3c58a" stroke="#413934" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">
+  <title>Národní divadlo</title>
+  <defs>
+    <g id="bay">
+      <path d="M-4 0H4V-12A4 4 0 0 0-4-12Z" fill="#354650"/>
+      <path d="M0-15V-1M-3-11H3" stroke="#9e8a70" stroke-width=".8"/>
+      <path d="M-3 16H3V8A3 3 0 0 0-3 8Z" fill="#5c4136"/>
+      <path d="M-1 16V9M-2 10H2" stroke="#e0b370" stroke-width=".75"/>
+    </g>
+    <g id="column">
+      <path d="M-1.6 0H1.6V17H-1.6Z" fill="#ffefc2" stroke="#b48149" stroke-width=".8"/>
+      <path d="M-2 0H2V2H-2ZM-2 15H2V17H-2Z" fill="#d89842" stroke-width=".7"/>
+    </g>
+    <g id="triga" fill="#346b63" stroke="#2f4142" stroke-width=".9">
+      <path d="M4 0 3-4H-3L-6-2 -8-4 -5-8 -3-9 -4-11Q0-9 0-6L4-7 6-10 4-12 6-13 9-9 8-7 11 0Z"/>
+      <circle cx="7" cy="-14" r="1.5"/>
+      <circle cx="7" cy="-2" r="2.7" fill="#5d9384"/>
+      <path d="M-5-7 -7-10 -10-6 -8-5 -6-6 -5-3 -8 0M-4-2 -6 0M-2-2 -3 0M6-9 0-10 0-15" fill="none" stroke-width="1.5"/>
+    </g>
+    <path d="M0-2 .7-.7 2 0 .7.7 0 2-.7.7-2 0-.7-.7Z" id="star" fill="#ffce57" stroke="none"/>
+  </defs>
+  <path d="M7 78V31L23 22H90L96 34V78Z" fill="#b87848"/>
+  <path d="M18 31Q22 28 24 15L33 8H74L86 13Q85 22 94 32Z" fill="#2f445c"/>
+  <path d="M65 11H79Q77 22 88 30H66Z" fill="#23374b" stroke="none"/>
+  <path d="M22 30Q28 24 28 16L37 10H41Q36 23 37 31Z" fill="#49647a" stroke="none"/>
+  <path d="M21 31Q26 26 26 16L36 8H74L86 14Q86 24 94 31M37 9H73Q75 24 81 30M29 14H71M31 28H77" fill="none" stroke="#ffc94e" stroke-width="1.6"/>
+  <path d="M40 11H71M76 11 83 15M77 14 84 18" fill="none" stroke="#c58431" stroke-width="1.1"/>
+  <use xlink:href="#star" x="30" y="21"/>
+  <use xlink:href="#star" x="39" y="21"/>
+  <use xlink:href="#star" x="48" y="21"/>
+  <use xlink:href="#star" x="57" y="21"/>
+  <use xlink:href="#star" x="66" y="21"/>
+  <use xlink:href="#star" x="73" y="21"/>
+  <path d="M32 9V5H76V9Z" fill="#eaa634"/>
+  <path d="M35 6H73" stroke="#fff1a8" stroke-dasharray="1 3" stroke-width="2"/>
+  <path d="M31 5H77M35 5V2M55 5V2M73 5V2"/>
+  <path d="M7 32H78V76H7Z" fill="#ffda97"/>
+  <path d="M7 37H78V41H7Z" stroke="none" fill="#c08951"/>
+  <path d="M5 30H80L98 33V37L78 35H5Z" fill="#fed069"/>
+  <path d="M5 35H79M5 38H78L96 40M6 57H78L96 59M6 61H78L96 62" fill="none"/>
+  <use xlink:href="#triga" x="14" y="30"/>
+  <use xlink:href="#triga" transform="translate(71 30) scale(-1 1)"/>
+  <path d="M26 30V26H58V30Z" fill="#d79c46"/>
+  <path d="M29 28H56" fill="none" stroke="#fff5b8" stroke-dasharray="1 3" stroke-width="1.9"/>
+  <path d="M9 33H75" fill="none" stroke="#a5682e" stroke-dasharray="2 2" stroke-linecap="butt" stroke-width="1.5"/>
+  <use xlink:href="#bay" x="18" y="56"/>
+  <use xlink:href="#bay" x="30" y="56"/>
+  <use xlink:href="#bay" x="42" y="56"/>
+  <use xlink:href="#bay" x="54" y="56"/>
+  <use xlink:href="#bay" x="66" y="56"/>
+  <use xlink:href="#column" x="12" y="39"/>
+  <use xlink:href="#column" x="24" y="39"/>
+  <use xlink:href="#column" x="36" y="39"/>
+  <use xlink:href="#column" x="48" y="39"/>
+  <use xlink:href="#column" x="60" y="39"/>
+  <use xlink:href="#column" x="72" y="39"/>
+  <path d="M8 57H77V60H8Z" fill="#edb34d"/>
+  <path d="M11 58.5H74" stroke="#7d5839" stroke-dasharray="1 4"/>
+  <path d="M81 55V44L85 45V55ZM89 55V45L93 46V56ZM81 72V65H85V72ZM89 72V65H93V72Z" fill="#3b4241"/>
+  <path d="M9 72H75L80 78H3Z" fill="#edc48b"/>
+  <path d="M7 75H77M3 78H97"/>
+</svg>
