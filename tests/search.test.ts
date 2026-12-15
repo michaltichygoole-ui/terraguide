@@ -7,13 +7,13 @@ import { bundledPlaces, findPlaces, geoBounds, loadPlaces, parseGPX } from '../s
 afterEach(() => vi.unstubAllGlobals())
 
 describe('Local place search', () => {
-  it('resolves all twelve regions by local, Czech or English names without fetching data', () => {
+  it('resolves all packaged regions by local, Czech or English names without fetching data', () => {
     const places = bundledPlaces()
     const samples = {
       Praha: 'prague', Prague: 'prague', 'cesky krumlov': 'cesky-krumlov', KARLSTEJN: 'karlstejn',
       'Giant Mountains': 'krkonose', Krkonoše: 'krkonose', Řím: 'rome', Paříž: 'paris',
       Barcelona: 'barcelona', 'Viden, Rakousko': 'vienna', Londýn: 'london',
-      'Santa Maria, Kapverdy': 'santa-maria', Tokyo: 'tokyo', Tokio: 'tokyo', 東京: 'tokyo',
+      'Santa Maria, Kapverdy': 'santa-maria', 'Ilha do Sal': 'sal', 'Sal': 'sal', Tokyo: 'tokyo', Tokio: 'tokyo', 東京: 'tokyo',
       'New York City': 'new-york',
     }
     for (const [q, id] of Object.entries(samples)) {

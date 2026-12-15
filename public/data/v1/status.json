@@ -184,6 +184,20 @@
       "valid_until": null
     },
     {
+      "region_id": "sal",
+      "layer": "tiles",
+      "coverage_status": "partial",
+      "source_updated_at": "2026-11-16",
+      "valid_until": null
+    },
+    {
+      "region_id": "sal",
+      "layer": "attractions",
+      "coverage_status": "partial",
+      "source_updated_at": null,
+      "valid_until": null
+    },
+    {
       "region_id": "tokyo",
       "layer": "tiles",
       "coverage_status": "partial",

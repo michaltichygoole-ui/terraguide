@@ -298,6 +298,35 @@
       ]
     },
     {
+      "id": "sal",
+      "name": "Sal",
+      "country": "CV",
+      "center": [
+        -22.93,
+        16.734
+      ],
+      "z": 11,
+      "radius_km": 26,
+      "tiles": [
+        892,
+        926,
+        894,
+        928
+      ],
+      "bounding_box": [
+        -23.203125,
+        16.46769475,
+        -22.67578125,
+        16.97274102
+      ],
+      "source_updated_at": "2026-11-16",
+      "coverage_status": "partial",
+      "layers": [
+        "tiles",
+        "attractions"
+      ]
+    },
+    {
       "id": "tokyo",
       "name": "東京",
       "country": "JP",

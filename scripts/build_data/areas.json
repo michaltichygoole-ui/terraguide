@@ -9,6 +9,7 @@
   {"id":"vienna","name":"Wien","country":"AT","center":[16.37,48.208],"z":14,"radius_km":2.5},
   {"id":"london","name":"London","country":"GB","center":[-0.126,51.507],"z":14,"radius_km":3.1},
   {"id":"santa-maria","name":"Santa Maria","country":"CV","center":[-22.905,16.599],"z":14,"radius_km":2.5},
+  {"id":"sal","name":"Sal","country":"CV","center":[-22.93,16.734],"z":11,"radius_km":26},
   {"id":"tokyo","name":"東京","country":"JP","center":[139.765,35.681],"z":14,"radius_km":3.5},
   {"id":"new-york","name":"New York","country":"US","center":[-73.985,40.753],"z":14,"radius_km":2.8}
 ]

@@ -194,3 +194,14 @@ The table links to the historical source versions consulted for this release. Th
 | Chrysler Building | [Q11274](https://www.wikidata.org/w/index.php?title=Q11274&oldid=2582366186) | [en.wiki](https://en.wikipedia.org/w/index.php?oldid=1388334718) |
 | Museum of Modern Art | [Q188740](https://www.wikidata.org/w/index.php?title=Q188740&oldid=2574460585) | [en.wiki](https://en.wikipedia.org/w/index.php?oldid=1390240735) |
 | St Patrick’s Cathedral | [Q624556](https://www.wikidata.org/w/index.php?title=Q624556&oldid=2581741964) | [en.wiki](https://en.wikipedia.org/w/index.php?oldid=1387447472) |
+
+## Sal island overview
+
+Coordinates and geographic descriptions use the [Cape Verde OSM extract](https://download.geofabrik.de/africa/cape-verde.html) from 14 December 2026. Distances are straight-line estimates.
+
+- Blue Eye, Buracona · [n1526774017](https://www.openstreetmap.org/node/1526774017)
+- Salinas Visitor Center · [n13671866782](https://www.openstreetmap.org/node/13671866782)
+- Monte Curral · [n335312545](https://www.openstreetmap.org/node/335312545)
+- Monte Grande · [n335299120](https://www.openstreetmap.org/node/335299120)
+- Farol de Fiúra · [n2505893738](https://www.openstreetmap.org/node/2505893738)
+- Monte Leão · [n335300807](https://www.openstreetmap.org/node/335300807)

@@ -114,6 +114,7 @@ export function destination(p: Place, c: Config): Config {
     london: 2180,
     'santa-maria': 1510,
     vienna: 1880,
+    sal: 19200,
     tokyo: 2200,
     'new-york': 1420,
   }

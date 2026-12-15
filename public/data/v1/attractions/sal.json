@@ -1,0 +1,80 @@
+[
+  {
+    "id": "n1526774017",
+    "region": "sal",
+    "name": "Blue Eye, Buracona",
+    "en": "Blue Eye, Buracona",
+    "lon": -22.9921993,
+    "lat": 16.7992586,
+    "type": "nature",
+    "csText": "Jeskynní otvor u Buracony leží na severozápadním pobřeží Salu. Od přístavu Palmeira je vzdálen přibližně pět kilometrů vzdušnou čarou.",
+    "enText": "This cave entrance lies on Sal’s northwestern coast near Buracona, about five kilometres north of Palmeira in a straight line.",
+    "url": "https://www.openstreetmap.org/node/1526774017",
+    "date": "2026-12-14"
+  },
+  {
+    "id": "n13671866782",
+    "region": "sal",
+    "name": "Salinas Visitor Center",
+    "en": "Salinas Visitor Center",
+    "lon": -22.8980786,
+    "lat": 16.7690023,
+    "type": "monument",
+    "csText": "Návštěvnické centrum u solných pánví Pedra de Lume leží poblíž začátku okruhu po okraji kráteru.",
+    "enText": "This visitor centre beside the Pedra de Lume salt pans stands near the start of a walk around the crater.",
+    "url": "https://www.openstreetmap.org/node/13671866782",
+    "date": "2026-12-14"
+  },
+  {
+    "id": "n335312545",
+    "region": "sal",
+    "name": "Monte Curral",
+    "en": "Monte Curral",
+    "lon": -22.9432205,
+    "lat": 16.756971,
+    "type": "view",
+    "csText": "Vyhlídka na kopci Monte Curral leží přímo v Espargosu, severně od mezinárodního letiště na ostrově Sal.",
+    "enText": "This viewpoint on Monte Curral lies in the town of Espargos, just north of the island’s international airport.",
+    "url": "https://www.openstreetmap.org/node/335312545",
+    "date": "2026-12-14"
+  },
+  {
+    "id": "n335299120",
+    "region": "sal",
+    "name": "Monte Grande",
+    "en": "Monte Grande",
+    "lon": -22.9093669,
+    "lat": 16.8206182,
+    "type": "nature",
+    "csText": "Sopečný vrchol Monte Grande leží v severovýchodní části ostrova Sal, mezi oblastí Pedra de Lume a severním pobřežím.",
+    "enText": "The volcanic summit of Monte Grande lies in northeastern Sal, between the Pedra de Lume area and the northern coast.",
+    "url": "https://www.openstreetmap.org/node/335299120",
+    "date": "2026-12-14"
+  },
+  {
+    "id": "n2505893738",
+    "region": "sal",
+    "name": "Farol de Fiúra",
+    "en": "Farol de Fiúra",
+    "lon": -22.9216352,
+    "lat": 16.8500513,
+    "type": "monument",
+    "csText": "Maják Farol de Fiúra stojí u severního pobřeží ostrova Sal, západně od zátoky Baia da Fiúra.",
+    "enText": "The Farol de Fiúra lighthouse stands on the northern coast of Sal, west of the Baia da Fiúra inlet.",
+    "url": "https://www.openstreetmap.org/node/2505893738",
+    "date": "2026-12-14"
+  },
+  {
+    "id": "n335300807",
+    "region": "sal",
+    "name": "Monte Leão",
+    "en": "Monte Leão",
+    "lon": -22.9817221,
+    "lat": 16.6967753,
+    "type": "nature",
+    "csText": "Vrchol Monte Leão se zvedá na západním pobřeží ostrova Sal, severozápadně od obce Murdeira a její zátoky.",
+    "enText": "The summit of Monte Leão rises on the western coast of Sal, northwest of the settlement and bay of Murdeira.",
+    "url": "https://www.openstreetmap.org/node/335300807",
+    "date": "2026-12-14"
+  }
+]

@@ -1837,6 +1837,116 @@
       "schema_version": "1.0",
       "dataset_version": "20261122_124456_pt",
       "layer": "tiles",
+      "region_id": "sal",
+      "bounding_box": [
+        -23.203125,
+        16.46769475,
+        -22.67578125,
+        16.97274102
+      ],
+      "source": "https://btrfs.openfreemap.com/areas/planet/20261122_124456_pt/tiles.pmtiles",
+      "license": "ODbL-1.0 (OSM data), CC-BY-4.0 (OpenMapTiles schema)",
+      "attribution": "OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors",
+      "generated_at": "2026-12-14T09:25:22Z",
+      "source_updated_at": "2026-11-16",
+      "published_at": null,
+      "feature_count": 375,
+      "file_size": 48275,
+      "checksum": "c7738574610752a37549b3184e6170d2642ff3434fdd92caaec68700706a549d",
+      "coverage_status": "partial",
+      "minzoom": 11,
+      "maxzoom": 11,
+      "files": [
+        {
+          "path": "tiles/11/892/926.pbf",
+          "file_size": 2078,
+          "checksum": "8e1622ff5d907b209930dad6dfe8274480c0a94957b5ae398afb39c4fc3302d1"
+        },
+        {
+          "path": "tiles/11/892/927.pbf",
+          "file_size": 2737,
+          "checksum": "2fe8efd74f95ca390aacc0912e44d20e7e7c088deec34e61587e9126eba239d1"
+        },
+        {
+          "path": "tiles/11/892/928.pbf",
+          "file_size": 2673,
+          "checksum": "092626b9371e9a2191f4cf4072acd1b2dda9d7eaf4520fe075f4935a656a25a6"
+        },
+        {
+          "path": "tiles/11/893/926.pbf",
+          "file_size": 5545,
+          "checksum": "d1d70487410585226e3a0f90dea68749ca61c4150d5ebb8f6ee3167be5466855"
+        },
+        {
+          "path": "tiles/11/893/927.pbf",
+          "file_size": 20337,
+          "checksum": "af02478773616fb085e7b84e021d09964d8230e655f5d61a2a1e6b8983375530"
+        },
+        {
+          "path": "tiles/11/893/928.pbf",
+          "file_size": 6458,
+          "checksum": "35a634a4ae42e55bb8ebc80b59a57f6e260ed855aef998c26984bb72c5a93aaa"
+        },
+        {
+          "path": "tiles/11/894/926.pbf",
+          "file_size": 2446,
+          "checksum": "d9fecefb22109934bbb1ae14e1daf5ae34d16a35ac42204f993027a1d26f4eee"
+        },
+        {
+          "path": "tiles/11/894/927.pbf",
+          "file_size": 3082,
+          "checksum": "b5c31f376caadbdeb09e429a355f3fc5db07ba737b026a6e90c5c2cd4b4fadc3"
+        },
+        {
+          "path": "tiles/11/894/928.pbf",
+          "file_size": 2919,
+          "checksum": "ef0cdb51aa7fba5b9da64213afa7deba53e709432937e7a286528e8f09846cd9"
+        }
+      ],
+      "layer_counts": {
+        "aerodrome_label": 2,
+        "aeroway": 11,
+        "boundary": 4,
+        "landcover": 87,
+        "landuse": 5,
+        "mountain_peak": 39,
+        "park": 10,
+        "place": 180,
+        "transportation": 16,
+        "transportation_name": 2,
+        "water": 19
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "dataset_version": "e3c1395a7f8d53da",
+      "layer": "attractions",
+      "region_id": "sal",
+      "bounding_box": [
+        -23.203125,
+        16.46769475,
+        -22.67578125,
+        16.97274102
+      ],
+      "source": "www.openstreetmap.org",
+      "license": "Apache-2.0 (text), CC0-1.0 (Wikidata), ODbL-1.0 (OSM)",
+      "attribution": "TerraGuide · Wikidata · © OpenStreetMap contributors",
+      "generated_at": "2026-12-15T07:36:09Z",
+      "source_updated_at": null,
+      "published_at": null,
+      "feature_count": 6,
+      "file_size": 3225,
+      "checksum": "e3c1395a7f8d53da8f7218038bc6c153c37bc0cca3b1d745b43b16fe6411184e",
+      "coverage_status": "partial",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "path": "attractions/sal.json",
+      "retrieved_at": "2026-12-14"
+    },
+    {
+      "schema_version": "1.0",
+      "dataset_version": "20261122_124456_pt",
+      "layer": "tiles",
       "region_id": "tokyo",
       "bounding_box": [
         139.72412109,

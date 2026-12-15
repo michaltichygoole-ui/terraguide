@@ -23,7 +23,8 @@ const aliases: Record<string, string[]> = {
   barcelona: ['Barcelone', 'Barcellona'],
   vienna: ['Vídeň', 'Vienna', 'Viedeň', 'Vienne', 'Viena', 'Вена'],
   london: ['Londýn', 'Londres', 'Londra', 'Londyn', 'Лондон'],
-  'santa-maria': ['Santa Maria Sal', 'Sal', 'Santa Maria na ostrově Sal'],
+  'santa-maria': ['Santa Maria Sal', 'Santa Maria na ostrově Sal'],
+  sal: ['Ilha do Sal', 'Ostrov Sal', 'Sal Island'],
   tokyo: ['Tokyo', 'Tokio', 'Tōkyō', '東京都', 'Токио'],
   'new-york': ['NYC', 'New York City', 'Manhattan', 'Nueva York', 'Нью-Йорк'],
 }
