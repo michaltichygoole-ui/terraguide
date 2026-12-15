@@ -3,14 +3,16 @@
 import { randomUUID, createHash } from 'node:crypto'
 import { existsSync } from 'node:fs'
 import { lstat, mkdir, readFile, rename, unlink } from 'node:fs/promises'
-import { dirname, join, relative, resolve } from 'node:path'
+import { dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 import { chromium } from '@playwright/test'
 import { preview } from 'vite'
+import { examples } from './examples.mjs'
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
-const help = `npm run render -- --destination prague --format pdf,png,guide
+const help = `npm run samples    Build the release gallery in dist/examples/v2
+npm run render -- --destination prague --format pdf,png,guide
 npm run render -- --all --lang cs --dpi 150 --format png --out generated/maps
 
   --destination PLACE   Repeatable. City, region ID, latitude,longitude or bbox:w,s,e,n
@@ -22,7 +24,7 @@ npm run render -- --all --lang cs --dpi 150 --format png --out generated/maps
   --layers LIST         sights,transit,hiking,food,hotel,service,bike,labels,art
   --radius METRES       150 to 100000, subject to local data coverage
   --count NUMBER        Maximum number of sights (1 to 100)
-  --paper A0..A5        Paper size (default A4)
+  --paper SIZE          A0 to A5, Letter or Legal (default A4)
   --dpi NUMBER          150, 200, 300 or 600 (default 300), up to 42 megapixels
   --landscape           Use landscape orientation
   --qr                  Add QR link to the public interactive map
@@ -44,10 +46,10 @@ function validate(request) {
     return [...new Set(parts)]
   }
   match('lang', ['cs', 'en'])
-  match('paper', ['A0', 'A1', 'A2', 'A3', 'A4', 'A5'])
+  match('paper', ['A0', 'A1', 'A2', 'A3', 'A4', 'A5', 'Letter', 'Legal'])
   match('dpi', ['150', '200', '300', '600'])
   const dpi = Number(request.dpi)
-  const maxDpi = [150, 200, 300, 300, 600, 600][Number(request.paper[1])]
+  const maxDpi = request.paper==='Letter'?600:request.paper==='Legal'?300:[150, 200, 300, 300, 600, 600][Number(request.paper[1])]
   check(dpi <= maxDpi, request.paper + ' at ' + dpi + ' DPI exceeds the 42 MP limit. Use ' + maxDpi + ' DPI or less.')
   request.dpi = dpi
   if (request.template !== undefined) match('template', ['city', 'heritage', 'hiking', 'transit', 'holiday', 'nature', 'cycling', 'custom'])
@@ -88,6 +90,7 @@ async function options() {
     : destination.map(d => d.trim())
   check(destinations.length >= 1 && destinations.length <= 50, 'Use 1 to 50 destinations in each run.')
   for (const place of destinations) {
+    // oxlint-disable-next-line no-control-regex -- Strip or reject control characters in untrusted input.
     check(place.length > 0 && place.length <= 256 && !/[\x00-\x1f\x7f<>]/.test(place), 'Invalid destination.')
   }
   const formats = validate(request)
@@ -153,7 +156,8 @@ async function render(page, request, filename) {
 }
 
 async function main() {
-  const batch = await options()
+  const gallery = process.argv.length === 3 && process.argv[2] === '--examples'
+  const batch = gallery ? {request:{lang:'cs'},out:'dist/examples/v2'} : await options()
   if (!batch) return console.info(help)
   check(existsSync(join(root, 'dist/index.html')), 'Run npm run build before rendering.')
   const directory = await outputDirectory(batch.out)
@@ -175,6 +179,12 @@ async function main() {
     page.on('pageerror', err => console.error(err.message))
     await page.goto(url)
     await page.waitForFunction(() => typeof window.terraExport === 'function', undefined, { timeout: 15_000 })
+    if(gallery) {
+      for (const [name,opts] of Object.entries(examples)) {
+        await render(page,{lang:'cs',paper:'A4',format:'pdf',dpi:150,...opts},join(directory,name+'.pdf'))
+      }
+      return
+    }
     const used = new Set()
     const suffix = { png: '.png', jpeg: '.jpg', pdf: '.pdf', guide: '-guide.pdf' }
     for (const destination of batch.destinations) {
@@ -199,6 +209,7 @@ async function main() {
 
 main().catch(error => {
   // Avoid multiline workflow commands in diagnostics from user-supplied input.
+  // oxlint-disable-next-line no-control-regex -- Strip or reject control characters in untrusted input.
   console.error('TerraGuide render failed. ' + error.message.replace(/[\x00-\x1f\x7f]+/g, ' '))
   process.exitCode = 1
 })

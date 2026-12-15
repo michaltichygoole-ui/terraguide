@@ -49,6 +49,8 @@ jobs:
           for delay in 1 3 6 10 20 30; do
             if check release.txt revision && [[ "$(cat revision)" == "$GITHUB_SHA" ]] \
                && check '' home && grep -q 'TerraGuide' home \
+               && check mobility/index.json mobility \
+               && jq -e '.prague.services > 0 and .rome.edges > 0' mobility >/dev/null \
                && check data/v1/manifest.json catalog \
                && jq -e '(.datasets | type == "array") and (.datasets | length > 0)' catalog >/dev/null; then
               echo "Verified $GITHUB_SHA at $root/" >> "$GITHUB_STEP_SUMMARY"

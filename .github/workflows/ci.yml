@@ -40,21 +40,26 @@ jobs:
       - name: Validate snapshots and run offline data tests
         run: |
           python scripts/build_data/validate.py
+          python -m scripts.mobility.validate
           python -m unittest discover -s tests/data
           python -m unittest discover -s tests/transport
       - name: Test application and build static site
         run: |
+          npm run lint
           npm test
           npm run build
       - name: Run browser tests
         run: |
           npx playwright install --with-deps chromium
           npm run e2e
+      - name: Render eight examples with external tile requests blocked
+        run: npm run samples
       - name: Check release payload
         run: |
           set -euo pipefail
           test -s dist/index.html
           test -s dist/sw.js
+          test "$(find dist/examples/v2 -name '*.pdf' -size +8k | wc -l)" -eq 8
           test -s dist/manifest.webmanifest
           test -z "$(find dist -type l -print -quit)"
           python scripts/build_data/validate.py dist/data/v1
