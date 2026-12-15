@@ -1,0 +1,83 @@
+name: Review data updates
+
+on:
+  schedule:
+    - cron: '47 5 * * *'
+  workflow_dispatch:
+    inputs:
+      layer:
+        description: Source to refresh in the temporary checkout
+        type: choice
+        required: true
+        default: all
+        options: [all, tiles, transport, hiking, search, index]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: terraguide-data-refresh
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install pinned data tools
+        run: python -m pip install -r scripts/build_data/requirements.txt -r scripts/transport/requirements.txt
+      - name: Refresh selected sources
+        timeout-minutes: 35
+        env:
+          LAYER: ${{ inputs.layer || 'scheduled' }}
+        run: |
+          set -euo pipefail
+          if [[ "$LAYER" == scheduled || "$LAYER" == transport || "$LAYER" == all ]]; then
+            python -m scripts.transport.refresh --layer transport
+          fi
+          if [[ "$LAYER" == search || "$LAYER" == all || ( "$LAYER" == scheduled && "$(date -u +%d)" == 01 ) ]]; then
+            python scripts/search/build.py
+          fi
+          if [[ "$LAYER" == hiking || "$LAYER" == all || ( "$LAYER" == scheduled && "$(date -u +%u)" == 2 ) ]]; then
+            python -m scripts.transport.refresh --layer hiking
+          fi
+          if [[ "$LAYER" == tiles || "$LAYER" == all || ( "$LAYER" == scheduled && "$(date -u +%u)" == 2 ) ]]; then
+            python scripts/build_data/update.py
+          else
+            if [[ "$LAYER" == scheduled ]]; then
+              python scripts/build_data/update.py --check | tee -a "$GITHUB_STEP_SUMMARY"
+            fi
+            python scripts/build_data/update.py --index
+          fi
+      - name: Check integrity and extraction tests
+        run: |
+          python scripts/build_data/validate.py
+          python -m unittest discover -s tests/data
+          python -m unittest discover -s tests/transport
+      - name: Create checksummed review bundle
+        id: review
+        run: python scripts/build_data/review.py
+      - name: Test application with proposed data
+        if: steps.review.outputs.changed == 'true'
+        run: |
+          npm ci
+          npm test
+          npm run build
+      - name: Upload changed files only
+        if: steps.review.outputs.changed == 'true'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: terraguide-data-${{ github.run_id }}-${{ github.run_attempt }}
+          path: generated/data-review/
+          if-no-files-found: error
+          retention-days: 3

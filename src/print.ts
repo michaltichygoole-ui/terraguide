@@ -362,33 +362,33 @@ class Composer {
 
   private article(s: PrintOptions['places'][number], i: number, width: number): Block {
     const title = this.wrap(s.name, width - 11, 4.55, true)
-    const body = this.wrap(s.description, width, 3.55)
-    const transit = this.wrap(s.transit ?? '', width - 2.5, 3.12)
+    const body = this.wrap(s.description, width, 3.43)
+    const transit = this.wrap(s.transit ?? '', width - 2.5, 3.04)
     const link = printLink(s.url)
     const origin = s.source || (link ? new URL(link).hostname : '')
     const item = link?.match(/^https:\/\/www\.wikidata\.org\/wiki\/(Q\d+)$/)?.[1]
     const source = [origin, item, s.date].filter(Boolean).join('  ·  ')
-    const h = 15 + title.length * 5.6 + body.length * 4.9 + (transit.length ? transit.length * 4.3 + 2 : 0) + (source ? 5 : 0)
+    const h = 13.5 + title.length * 5.6 + body.length * 4.55 + (transit.length ? transit.length * 4.1 + 2 : 0) + (source ? 3.9 : 0)
     return { h, draw: (p, x, y) => {
       rect(p, x, y, width, .28)
-      this.number(p, i + 1, x + 3.8, y + 7.9, 3.8)
-      y += 7.7
+      this.number(p, i + 1, x + 3.8, y + 7.2, 3.8)
+      y += 7.1
       for (const name of title) {
         this.text(p, name, x + 10, y, 4.55, true)
         y += 5.6
       }
       this.text(p, `${s.lat.toFixed(5)}°   ${s.lon.toFixed(5)}°`, x + 10, y - 1.1, 2.95, false, soft)
-      y += 5
+      y += 4.5
       for (const line of body) {
-        this.text(p, line, x, y, 3.55)
-        y += 4.9
+        this.text(p, line, x, y, 3.43)
+        y += 4.55
       }
       if (transit.length) {
         y += 1
-        rect(p, x, y - 2.7, .65, 4.3 * transit.length - .5, '#35a584')
+        rect(p, x, y - 2.7, .65, 4.1 * transit.length - .5, '#35a584')
         for (const line of transit) {
-          this.text(p, line, x + 2.5, y, 3.12, false, green)
-          y += 4.3
+          this.text(p, line, x + 2.5, y, 3.04, false, green)
+          y += 4.1
         }
         y += 1
       }

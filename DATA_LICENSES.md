@@ -1,0 +1,27 @@
+# Geographic data and reuse
+
+TerraGuide distributes several databases alongside the [Apache-2.0 application](LICENSE). Each source keeps its own terms. Use the [source registry](public/data/v1/sources.json) to identify providers, [manifest](public/data/v1/manifest.json) to match files with sources and dates, and [coverage records](public/data/v1/regions.json) to find boundaries. The map can also show online data beyond these snapshots.
+
+| Material | Origin and changes | Reuse |
+| --- | --- | --- |
+| Roads, buildings, water, land cover, place names, points of interest and other OSM features in `tiles/` | [OpenStreetMap](https://www.openstreetmap.org/copyright) via the [OpenFreeMap archive](https://btrfs.openfreemap.com/files.txt). TerraGuide extracts selected vector tiles into regional sets. | **© OpenStreetMap contributors**. The OSM portions of these databases are available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). |
+| Vector tile schema | [OpenMapTiles schema](https://openmaptiles.org/schema/) used by OpenFreeMap. The app reads selected layers and draws its own styles. | **© OpenMapTiles** under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Retain the schema credit and acknowledge [OpenFreeMap](https://openfreemap.org/). |
+| Routes and guideposts in `hiking/` | [Geofabrik Czech regional extracts](https://download.geofabrik.de/europe/czech-republic/). The importer filters OSM relations, ways, nodes and tags, clips the selection and assigns display offsets and colors. | **© OpenStreetMap contributors via Geofabrik**. We offer the extracted route databases under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). |
+| Stops, participating lines and shapes in `transport/` | [ROPID’s PID GTFS feed](https://data.pid.cz/PID_GTFS.zip) for selected areas. TerraGuide groups platforms, filters service dates and selects representative route segments. | **ROPID · PID GTFS (modified) · CC BY 4.0**. Link to the [provider](https://pid.cz/o-systemu/opendata/) and [license](https://creativecommons.org/licenses/by/4.0/) and indicate further changes. |
+| Settlement index in `search/` | [GeoNames downloads](https://download.geonames.org/export/dump/), files `cities15000.zip` and `CZ.zip`. TerraGuide filters settlements, chooses aliases and reorders records. | **GeoNames (geonames.org), CC BY 4.0, filtered and adapted by TerraGuide**. Link to [GeoNames](https://www.geonames.org/) and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and indicate further changes. |
+| Attraction names, IDs and representative points | [Wikidata](https://www.wikidata.org/) structured facts in records with a Q identifier. Three Santa Maria entries with an n or w identifier use OSM features. | Wikidata structured statements are available under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Retain OSM credit and ODbL terms for the OSM data. |
+| Brief guide texts, logo and landmark artwork | Original TerraGuide material. [Editorial notes](docs/attractions.md) cite factual references, including article revisions. | [Apache 2.0](LICENSE). Article text and photographs from Wikimedia sites have separate terms. TerraGuide includes no article passages or photos from those sites. |
+
+## Sharing a map
+
+Retain readable credits on screen and on every exported map. Link **© OpenStreetMap contributors** to [openstreetmap.org/copyright](https://www.openstreetmap.org/copyright). In print, write that URL next to the credit. Retain the applicable OpenMapTiles, OpenFreeMap, GeoNames and transit credits along with the source and license information. See the [attribution examples](ATTRIBUTION.md) and [OSMF guidance](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines).
+
+A rendered map is a produced work. Its own design can have a separate license. Sharing a modified OSM database, or publicly using a produced work from such a database, also entails the relevant ODbL share-alike and access obligations. The public [data directory](public/data/v1/) supplies the bundled extracts in machine-readable form. [Build scripts](scripts/) document the transformations. Preserve that access for recipients when redistributing the bundles. For data exports, retain the metadata even if a viewer hides it. Keep independent sources identifiable. Check any rights attached to personal tracks, notes or other additions before publication.
+
+## Updating or extending coverage
+
+For interactive areas outside the bundled tiles the browser may request [OpenFreeMap](https://openfreemap.org/) data. Its [service terms](https://openfreemap.org/tos/) govern those requests separately from the licenses on the underlying data. Use the planet archive for unattended processing. Avoid bulk collection from interactive tile endpoints.
+
+The initial PID service period covers 14–27 December 2026 in Europe/Prague. Consult the current `metadata.valid_from` and `metadata.valid_until` in each transport file before planning travel. Routes, trail conditions and access can change. See [transport processing](docs/transport.md) for the selection rules.
+
+Before adding a provider, document the redistribution grant, exact source URL, attribution, geographic scope, access limits and update dates in [providers.json](scripts/build_data/providers.json). A feed format such as GTFS specifies structure only. Each publisher grants rights separately. Keep sources with uncertain rights out of the public distribution.

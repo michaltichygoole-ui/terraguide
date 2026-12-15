@@ -1,0 +1,105 @@
+name: Generate maps and guides
+
+on:
+  workflow_dispatch:
+    inputs:
+      destination:
+        description: Bundled region, city, lat/lon pair, bbox, or all. Inputs are public.
+        type: string
+        required: true
+        default: prague
+      format:
+        description: Output formats, comma-separated
+        type: string
+        required: true
+        default: pdf,png
+      lang:
+        description: Text language
+        type: choice
+        options: [cs, en]
+        default: cs
+      template:
+        description: Map template
+        type: choice
+        options: [auto, city, heritage, hiking, transit, holiday, nature, cycling, custom]
+        default: auto
+      theme:
+        description: Cartographic style
+        type: choice
+        options: [auto, classic, modern, history, nature, outdoor, minimal, contrast, dark, mono, transport]
+        default: auto
+      layers:
+        description: Comma-separated layer keys, or blank for the template default
+        type: string
+      radius:
+        description: Ground radius in metres, within the bundled area
+        type: string
+      count:
+        description: Maximum number of sights (1–100)
+        type: string
+        default: '10'
+      paper:
+        description: Paper size and orientation
+        type: choice
+        options: [A5, A4, A3, A2, A1, A0, A5-landscape, A4-landscape, A3-landscape, A2-landscape, A1-landscape, A0-landscape]
+        default: A4
+      dpi:
+        description: Raster resolution (A0 up to 150, A1 up to 200)
+        type: choice
+        options: ['150', '200', '300', '600']
+        default: '300'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: terraguide-generate-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Build and install headless Chromium
+        run: |
+          npm ci
+          npm run build
+          npx playwright install --with-deps chromium
+      - name: Render from the local data pack
+        env:
+          PLACE: ${{ inputs.destination }}
+          FORMAT: ${{ inputs.format }}
+          LANGUAGE: ${{ inputs.lang }}
+          TEMPLATE: ${{ inputs.template }}
+          THEME: ${{ inputs.theme }}
+          LAYERS: ${{ inputs.layers }}
+          RADIUS: ${{ inputs.radius }}
+          COUNT: ${{ inputs.count }}
+          PAPER: ${{ inputs.paper }}
+          DPI: ${{ inputs.dpi }}
+        run: |
+          set -euo pipefail
+          args=("--format=$FORMAT" "--lang=$LANGUAGE" "--paper=${PAPER%-landscape}" "--dpi=$DPI")
+          if [[ "$PLACE" == all ]]; then args+=(--all); else args+=("--destination=$PLACE"); fi
+          if [[ "$TEMPLATE" != auto ]]; then args+=("--template=$TEMPLATE"); fi
+          if [[ "$THEME" != auto ]]; then args+=("--theme=$THEME"); fi
+          if [[ -n "$LAYERS" ]]; then args+=("--layers=$LAYERS"); fi
+          if [[ -n "$RADIUS" ]]; then args+=("--radius=$RADIUS"); fi
+          if [[ -n "$COUNT" ]]; then args+=("--count=$COUNT"); fi
+          if [[ "$PAPER" == *-landscape ]]; then args+=(--landscape); fi
+          node scripts/render.mjs "${args[@]}"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: terraguide-maps-${{ github.run_id }}-${{ github.run_attempt }}
+          path: generated/maps/
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0
