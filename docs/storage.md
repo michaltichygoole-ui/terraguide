@@ -8,6 +8,8 @@
 
 A shared link omits custom points, notes, GPX tracks, title, hidden items, manual ordering and label offsets. It **does reveal the destination and the center coordinates**, which may be a GPS position. Review the map area before sharing. A QR code carries the same information. A printed map, guide or geographic export may visibly include personal details.
 
+The 0.2 project reader accepts older projects with missing optional sections. It validates profiles, pinned IDs, service preferences, visits and trip budgets. Recalculate the itinerary after opening the project. The viewer discards precomputed routes on import and rebuilds them against the available graph. Share links omit these settings.
+
 A link opens the map with the current published data. The list of sights can change after a data update. Keep a PDF or PNG if the exact appearance matters.
 
 ## Local library

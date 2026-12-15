@@ -1,5 +1,14 @@
 # Change log
 
+## 0.2.0 — personal trips and practical maps
+
+- Choose from five attraction levels and 13 profiles, combine interests, review the evidence for a score, pin sites, hide them or restore them from the catalogue.
+- Search for services near the map center, a location fix or a route. Filter toilets by reported fee, access, wheelchair status and parseable hours. Check drinking-water tags and nearby rest options. Service layers have a separate symbol budget.
+- Plan 1–14 days with time, walking distance, visits, breaks and return options. Download regional walking graphs for local pathfinding, inspect unscheduled visits and distinguish estimates from connected walking paths.
+- Export daily maps, numbered visits and nearby facilities in the PDF guide. Use the same numbers while zooming. Render eight offline PDF examples during deployment.
+- Add Sal and six bilingual places, bringing the totals to 13 regions and 110 authored places. Verify service and route data by checksum. Projects made in 0.1 still open.
+- Coverage, access, operating times and routability vary. See [regional coverage](docs/data-coverage.md), [walking assumptions](docs/itineraries.md) and [printing](docs/exchange.md).
+
 ## 0.1.0 — initial development version
 
 ### Editor

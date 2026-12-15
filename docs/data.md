@@ -2,6 +2,10 @@
 
 The static API starts at `data/v1/` relative to the application. Region IDs identify specific windows. A visitor can find a place in the local search index without having a complete offline map for that place.
 
+## Current release
+
+Version 0.2 includes 13 partial regions, 110 bilingual sights and the Sal island overview. The core catalog totals 90,111,162 bytes. The separately versioned [services and walking networks](mobility.md) add 93,886,289 bytes. See [coverage](data-coverage.md) for regional limits. The [ranking snapshot](ranking.md) is bundled with the application. Review and rebuild these two additional sources separately from the core refresh.
+
 ## Contents of the first release
 
 | Dataset | Coverage | Payload |

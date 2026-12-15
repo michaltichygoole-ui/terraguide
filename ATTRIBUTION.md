@@ -5,6 +5,8 @@ Use the credits for the sources shown in your map. Keep each link or its printed
 ## Map and guide
 
 - Basemap and OSM points — [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [© OpenMapTiles](https://openmaptiles.org/) · [OpenFreeMap](https://openfreemap.org/).
+- Services and pedestrian paths — [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) via Geofabrik, BBBike and OpenStreetMap Italia, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). [Derived files and dates](docs/mobility.md).
+- Ranking signals — Wikidata and Wikimedia Pageviews, [CC0](https://creativecommons.org/publicdomain/zero/1.0/). [Method and snapshot](docs/ranking.md).
 - Hiking routes and guideposts — [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) via [Geofabrik](https://download.geofabrik.de/).
 - Public transit from PID — [ROPID · PID GTFS (modified)](https://pid.cz/o-systemu/opendata/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - Destination search — [GeoNames](https://www.geonames.org/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), filtered and adapted by TerraGuide.

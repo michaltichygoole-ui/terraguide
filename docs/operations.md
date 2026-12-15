@@ -12,12 +12,15 @@ python3.12 -m venv .venv
 python -m pip install -r scripts/build_data/requirements.txt
 npm ci
 python scripts/build_data/validate.py
+python -m scripts.mobility.validate
 python -m unittest discover -s tests/data
 python -m unittest discover -s tests/transport
+npm run lint
 npm test
 npm run build
 npx playwright install --with-deps chromium
 npm run e2e
+npm run samples
 python scripts/build_data/validate.py dist/data/v1
 npx vite preview --host 127.0.0.1
 ```
@@ -71,6 +74,8 @@ gh pr create --base main --head restore-terraguide --fill
 ```
 
 Verify the new deployment SHA on a fresh browser session. Existing tabs can still use the previous service worker. Open the app online, close all tabs for the site and reopen it to let the new worker take control. Updates include the current versions of previously downloaded regional packs.
+
+See also [0.2 performance and release checks](performance.md).
 
 ## Measured performance
 

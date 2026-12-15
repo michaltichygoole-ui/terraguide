@@ -5,7 +5,7 @@
 3. Switch off the network and reopen the same site in the same browser profile. Open the saved project or choose the destination again. Test the desired print format as well as the screen view before leaving.
 4. Use the browser's install or add-to-home-screen command if available. The installation UI varies by browser. TerraGuide can also reopen offline as a regular browser tab.
 
-Visiting a map caches the local files used by that view. An explicit region download also includes the other bundled tiles and available layers for the region. Only complete, explicitly requested packages appear in the downloaded list. Package sizes depend on the data version. The bundled snapshot ranges from approximately 0.21 MB for Santa Maria to 17.2 MB for Paris, plus the shared application.
+Visiting a map caches the local files used by that view. An explicit region download also includes the other bundled tiles and available layers for the region. Only complete, explicitly requested packages appear in the downloaded list. Package sizes depend on the data version. The bundled snapshot ranges from approximately 0.54 MB for Santa Maria to 34.89 MB for Paris, plus the shared application. Each of the 13 explicit downloads includes [services and a walking network](mobility.md). Opening just the map can leave the graph uncached. Test a new itinerary without a network connection before travel. [Package sizes and coverage](data-coverage.md).
 
 The coverage of each package is a rectangle at a fixed source zoom. View bounds change with screen size, print orientation and the zoom level. A wide map or print frame can extend outside the package. Reduce the radius or recenter the map if part of the background is unavailable. The application stores no third-party online map tiles for offline use. The global search index can find destinations where no package exists.
 
@@ -28,3 +28,7 @@ Browser site-data controls can clear the entire cache and the separate project l
 ## Verification
 
 Run the production build and open it over localhost. In browser developer tools, verify a worker under the expected site path and examine Cache Storage. Download Karlštejn, go offline, reload the site at `#karlstejn`, and check the map, trails, transport and PDF generation. Reconnect and remove the package. Confirm that the downloaded list no longer shows it. A package download interrupted by a lost network connection should never be reported as complete.
+
+## Checking a package
+
+Open **My maps** for the estimated storage left for this site when the browser exposes that estimate. Each region lists its uncompressed size, basemap and network dates, and any hiking or PID overlay. **Check packages and updates** asks the browser to check the published worker and counts the explicitly downloaded regions whose required cache entries are present. This checks file presence. The SHA-256 integrity check takes place when the files are fetched. A pending release stages updates to downloaded regions automatically. Close all TerraGuide tabs after it finishes and reopen to activate it. Keep a PDF of your itinerary for reading without recalculation.

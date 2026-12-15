@@ -1,6 +1,6 @@
 # Editorial guide entries
 
-[The catalogue](../src/sights.ts) supplies 104 places in the 12 example regions, with 15–30 words in each of Czech and English. Prague has 21 entries, including the castle complex and the distinct cathedral inside it. The list is selective. A missing place says nothing about its importance or public access. New destinations need their own editorial review to gain this level of detail.
+[The catalogue](../src/sights.ts) supplies 110 places in the 13 example regions, with 15–30 words in each of Czech and English. Prague has 21 entries, including the castle complex and the distinct cathedral inside it. The list is selective. A missing place says nothing about its importance or public access. New destinations need their own editorial review to gain this level of detail.
 
 Each entry contains a stable source identifier, a region ID from [areas.json](../scripts/build_data/areas.json), WGS84 longitude then latitude in decimal degrees, a map category, local and English display names, two original descriptions, a source link and the date of the source check. Local names use Latin script, including romanised Japanese names. Categories group sites for display. For example, `church` covers places of worship and `castle` includes palaces.
 
@@ -9,7 +9,7 @@ The marker indicates a representative location. For parks, mountains, quarries a
 ## Provenance and reuse
 
 - Records beginning with `Q` use [Wikidata](https://www.wikidata.org/) structured facts, including property [P625](https://www.wikidata.org/wiki/Property:P625) for coordinates, under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). The catalogue rounds positions to at most six decimal places and takes the first listed coordinate when there are equivalent points for the same object.
-- Three Santa Maria records beginning with `n` or `w` use OpenStreetMap nodes or ways. The ways use point labels from the OpenFreeMap tile snapshot. Feature identity and tags were checked against the OSM API. Keep **© OpenStreetMap contributors** and the [Open Database Licence notice](https://www.openstreetmap.org/copyright) with OSM-derived data. Tile credits also include [OpenFreeMap](https://openfreemap.org/) and [© OpenMapTiles](https://openmaptiles.org/).
+- Three Santa Maria records and six Sal records beginning with `n` or `w` use OpenStreetMap nodes or ways. The ways use point labels from the OpenFreeMap tile snapshot. Feature identity and tags were checked against the OSM API. Keep **© OpenStreetMap contributors** and the [Open Database Licence notice](https://www.openstreetmap.org/copyright) with OSM-derived data. Tile credits also include [OpenFreeMap](https://openfreemap.org/) and [© OpenMapTiles](https://openmaptiles.org/).
 - Original guide prose is covered by the project's [Apache 2.0 licence](../LICENSE). Wikipedia links below document the factual background. The project includes no article extracts, translated passages or photographs.
 - The initial source check took place on 14 December 2026. A record’s `date` identifies retrieval, independent of the upstream revision date and the build date. The app can read these records offline. Following source links requires internet access.
 
