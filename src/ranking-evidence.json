@@ -1,0 +1,1257 @@
+{
+  "checked": "2026-12-15",
+  "first": "2025-12",
+  "last": "2026-11",
+  "summary": {
+    "Q193369": {
+      "revision": 2581049623,
+      "languages": 65,
+      "designations": [
+        "Q30118401",
+        "Q649434"
+      ],
+      "aliases": [
+        "Prague Castle",
+        "Pražský hrad"
+      ],
+      "article": "Prague_Castle",
+      "views": 196899
+    },
+    "Q204871": {
+      "revision": 2563019049,
+      "languages": 61,
+      "designations": [
+        "Q385405",
+        "Q649434"
+      ],
+      "aliases": [
+        "Charles Bridge",
+        "Karlův most"
+      ],
+      "article": "Charles_Bridge",
+      "views": 135617
+    },
+    "Q729370": {
+      "revision": 2574344807,
+      "languages": 46,
+      "designations": [
+        "Q30118385",
+        "Q30118401"
+      ],
+      "aliases": [
+        "Prague Astronomical Clock",
+        "Staroměstský orloj"
+      ],
+      "article": "Prague_astronomical_clock",
+      "views": 203212
+    },
+    "Q732697": {
+      "revision": 2569296588,
+      "languages": 36,
+      "designations": [],
+      "aliases": [
+        "National Theatre",
+        "Národní divadlo"
+      ],
+      "article": "National_Theatre_(Prague)",
+      "views": 16136
+    },
+    "Q12256": {
+      "revision": 2553713304,
+      "languages": 21,
+      "designations": [
+        "Q385405"
+      ],
+      "aliases": [
+        "Petřín Lookout Tower",
+        "Petřínská rozhledna"
+      ],
+      "article": "Petřín_Lookout_Tower",
+      "views": 31053
+    },
+    "Q1130137": {
+      "revision": 2577627508,
+      "languages": 25,
+      "designations": [
+        "Q385405",
+        "Q649434"
+      ],
+      "aliases": [
+        "Rudolfinum"
+      ],
+      "article": "Rudolfinum",
+      "views": 11365
+    },
+    "Q1488700": {
+      "revision": 2551191351,
+      "languages": 27,
+      "designations": [
+        "Q30118401",
+        "Q385405"
+      ],
+      "aliases": [
+        "Powder Tower",
+        "Prašná brána"
+      ],
+      "article": "Powder_Tower,_Prague",
+      "views": 24515
+    },
+    "Q443107": {
+      "revision": 2532043159,
+      "languages": 32,
+      "designations": [
+        "Q385405",
+        "Q649434"
+      ],
+      "aliases": [
+        "Old New Synagogue",
+        "Staronová synagoga"
+      ],
+      "article": "Old_New_Synagogue",
+      "views": 28566
+    },
+    "Q2420392": {
+      "revision": 2570083682,
+      "languages": 25,
+      "designations": [
+        "Q30118385"
+      ],
+      "aliases": [
+        "St. Nicholas Church",
+        "Kostel svatého Mikuláše na Malé Straně"
+      ],
+      "article": "St._Nicholas_Church_(Malá_Strana)",
+      "views": 18962
+    },
+    "Q244816": {
+      "revision": 2517605177,
+      "languages": 48,
+      "designations": [],
+      "aliases": [
+        "Dancing House",
+        "Tančící dům"
+      ],
+      "article": "Dancing_House",
+      "views": 87873
+    },
+    "Q5949": {
+      "revision": 2556004133,
+      "languages": 59,
+      "designations": [
+        "Q30118401"
+      ],
+      "aliases": [
+        "St. Vitus Cathedral",
+        "katedrála svatého Víta v Praze"
+      ],
+      "article": "St._Vitus_Cathedral",
+      "views": 114124
+    },
+    "Q188112": {
+      "revision": 2578911288,
+      "languages": 41,
+      "designations": [],
+      "aliases": [
+        "National Museum in Prague",
+        "Národní muzeum"
+      ],
+      "article": "National_Museum_(Prague)",
+      "views": 26595
+    },
+    "Q421678": {
+      "revision": 2581022207,
+      "languages": 40,
+      "designations": [
+        "Q385405",
+        "Q649434"
+      ],
+      "aliases": [
+        "Old Town Square",
+        "Staroměstské náměstí"
+      ],
+      "article": "Old_Town_Square",
+      "views": 35042
+    },
+    "Q2139553": {
+      "revision": 2578911333,
+      "languages": 8,
+      "designations": [],
+      "aliases": [
+        "Museum Kampa"
+      ],
+      "article": "Museum_Kampa",
+      "views": 3766
+    },
+    "Q569877": {
+      "revision": 2553186564,
+      "languages": 24,
+      "designations": [
+        "Q30118401",
+        "Q385405"
+      ],
+      "aliases": [
+        "Wallenstein Palace",
+        "Valdštejnský palác v Praze"
+      ],
+      "article": "Wallenstein_Palace",
+      "views": 13848
+    },
+    "Q1453427": {
+      "revision": 2569609148,
+      "languages": 37,
+      "designations": [
+        "Q385405",
+        "Q649434"
+      ],
+      "aliases": [
+        "Church of Our Lady before Týn",
+        "Kostel Panny Marie před Týnem"
+      ],
+      "article": "Church_of_Our_Lady_before_Týn",
+      "views": 30054
+    },
+    "Q1630131": {
+      "revision": 2556207229,
+      "languages": 25,
+      "designations": [],
+      "aliases": [
+        "Lennon Wall",
+        "Lennonova zeď"
+      ],
+      "article": "Lennon_Wall",
+      "views": 47388
+    },
+    "Q1100429": {
+      "revision": 2581869051,
+      "languages": 28,
+      "designations": [
+        "Q385405",
+        "Q649434"
+      ],
+      "aliases": [
+        "Clementinum",
+        "Klementinum"
+      ],
+      "article": "Clementinum",
+      "views": 25032
+    },
+    "Q438026": {
+      "revision": 2531441310,
+      "languages": 28,
+      "designations": [
+        "Q385405",
+        "Q649434"
+      ],
+      "aliases": [
+        "Old Jewish Cemetery",
+        "Starý židovský hřbitov v Praze-Josefově"
+      ],
+      "article": "Old_Jewish_Cemetery,_Prague",
+      "views": 21785
+    },
+    "Q2334312": {
+      "revision": 2562512807,
+      "languages": 20,
+      "designations": [
+        "Q385405",
+        "Q649434"
+      ],
+      "aliases": [
+        "Municipal House",
+        "Obecní dům"
+      ],
+      "article": "Municipal_House",
+      "views": 13799
+    },
+    "Q969482": {
+      "revision": 2510773151,
+      "languages": 32,
+      "designations": [
+        "Q385405",
+        "Q649434"
+      ],
+      "aliases": [
+        "Strahov Monastery",
+        "Strahovský klášter"
+      ],
+      "article": "Strahov_Monastery",
+      "views": 15528
+    },
+    "Q2164919": {
+      "revision": 2552211747,
+      "languages": 28,
+      "designations": [
+        "Q649434"
+      ],
+      "aliases": [
+        "Český Krumlov Castle",
+        "Český Krumlov"
+      ],
+      "article": "Český_Krumlov_Castle",
+      "views": 18142
+    },
+    "Q6837188": {
+      "revision": 2570709832,
+      "languages": 9,
+      "designations": [
+        "Q649434"
+      ],
+      "aliases": [
+        "Church of Saint Vitus",
+        "Kostel svatého Víta v Českém Krumlově"
+      ],
+      "article": "Church_of_Saint_Vitus_(Český_Krumlov)",
+      "views": 2132
+    },
+    "Q732091": {
+      "revision": 2578933703,
+      "languages": 5,
+      "designations": [
+        "Q30118385",
+        "Q30118401"
+      ],
+      "aliases": [
+        "Cloak Bridge",
+        "Plášťový most"
+      ]
+    },
+    "Q1298884": {
+      "revision": 2505117608,
+      "languages": 4,
+      "designations": [],
+      "aliases": [
+        "Egon Schiele Art Centrum"
+      ],
+      "article": "Egon_Schiele_Art_Centrum",
+      "views": 836
+    },
+    "Q12043334": {
+      "revision": 2529722630,
+      "languages": 2,
+      "designations": [],
+      "aliases": [
+        "Otáčivé hlediště Český Krumlov"
+      ]
+    },
+    "Q38076930": {
+      "revision": 2579539764,
+      "languages": 2,
+      "designations": [],
+      "aliases": [
+        "Regionální muzeum v Českém Krumlově"
+      ]
+    },
+    "Q23803439": {
+      "revision": 2504959603,
+      "languages": 4,
+      "designations": [
+        "Q385405"
+      ],
+      "aliases": [
+        "Minorite monastery in Český Krumlov",
+        "Minoritský klášter v Českém Krumlově"
+      ]
+    },
+    "Q266698": {
+      "revision": 2563937724,
+      "languages": 49,
+      "designations": [
+        "Q1459900",
+        "Q385405",
+        "Q649434"
+      ],
+      "aliases": [
+        "Karlštejn Castle",
+        "Karlštejn"
+      ],
+      "article": "Karlštejn",
+      "views": 34534
+    },
+    "Q11832197": {
+      "revision": 1901567654,
+      "languages": 1,
+      "designations": [],
+      "aliases": [
+        "Dub sedmi bratří"
+      ]
+    },
+    "Q13398619": {
+      "revision": 1434490857,
+      "languages": 2,
+      "designations": [],
+      "aliases": [
+        "Budňanská skála"
+      ]
+    },
+    "Q7919095": {
+      "revision": 2264293269,
+      "languages": 4,
+      "designations": [],
+      "aliases": [
+        "Velká Amerika"
+      ],
+      "article": "Velká_Amerika",
+      "views": 4131
+    },
+    "Q12035037": {
+      "revision": 2548034734,
+      "languages": 2,
+      "designations": [],
+      "aliases": [
+        "Malá Amerika"
+      ]
+    },
+    "Q12036493": {
+      "revision": 2264293084,
+      "languages": 2,
+      "designations": [],
+      "aliases": [
+        "Mexiko"
+      ]
+    },
+    "Q617511": {
+      "revision": 2576105811,
+      "languages": 55,
+      "designations": [],
+      "aliases": [
+        "Sněžka"
+      ],
+      "article": "Sněžka",
+      "views": 28885
+    },
+    "Q132423": {
+      "revision": 2504981566,
+      "languages": 4,
+      "designations": [],
+      "aliases": [
+        "Luční bouda"
+      ],
+      "article": "Luční_bouda",
+      "views": 691
+    },
+    "Q2013287": {
+      "revision": 2504748975,
+      "languages": 4,
+      "designations": [],
+      "aliases": [
+        "Obří důl"
+      ],
+      "article": "Obří_důl",
+      "views": 213
+    },
+    "Q11087134": {
+      "revision": 2491575708,
+      "languages": 2,
+      "designations": [],
+      "aliases": [
+        "Úpské rašeliniště"
+      ],
+      "article": "Úpské_rašelinistě",
+      "views": 219
+    },
+    "Q1767298": {
+      "revision": 2485969516,
+      "languages": 11,
+      "designations": [],
+      "aliases": [
+        "Luční hora"
+      ],
+      "article": "Luční_hora",
+      "views": 798
+    },
+    "Q2358834": {
+      "revision": 2448302722,
+      "languages": 9,
+      "designations": [],
+      "aliases": [
+        "Studniční hora"
+      ],
+      "article": "Studniční_hora",
+      "views": 648
+    },
+    "Q9325939": {
+      "revision": 2575255136,
+      "languages": 6,
+      "designations": [],
+      "aliases": [
+        "Růžová hora"
+      ]
+    },
+    "Q10285": {
+      "revision": 2579515553,
+      "languages": 143,
+      "designations": [
+        "Q26971668"
+      ],
+      "aliases": [
+        "Colosseum",
+        "Koloseum",
+        "Colosseo"
+      ],
+      "article": "Colosseum",
+      "views": 1165369
+    },
+    "Q180212": {
+      "revision": 2578219691,
+      "languages": 68,
+      "designations": [
+        "Q26971668"
+      ],
+      "aliases": [
+        "Roman Forum",
+        "Forum Romanum",
+        "Foro Romano"
+      ],
+      "article": "Roman_Forum",
+      "views": 209654
+    },
+    "Q99309": {
+      "revision": 2572500776,
+      "languages": 79,
+      "designations": [
+        "Q26971668"
+      ],
+      "aliases": [
+        "Pantheon"
+      ],
+      "article": "Pantheon,_Rome",
+      "views": 908000
+    },
+    "Q185382": {
+      "revision": 2569200011,
+      "languages": 66,
+      "designations": [],
+      "aliases": [
+        "Trevi Fountain",
+        "Fontána di Trevi",
+        "Fontana di Trevi"
+      ],
+      "article": "Trevi_Fountain",
+      "views": 443419
+    },
+    "Q463400": {
+      "revision": 2578219934,
+      "languages": 45,
+      "designations": [],
+      "aliases": [
+        "Piazza Navona"
+      ],
+      "article": "Piazza_Navona",
+      "views": 92845
+    },
+    "Q486382": {
+      "revision": 2573707884,
+      "languages": 56,
+      "designations": [
+        "Q26971668"
+      ],
+      "aliases": [
+        "Castel Sant'Angelo",
+        "Andělský hrad"
+      ],
+      "article": "Castel_Sant'Angelo",
+      "views": 245032
+    },
+    "Q506234": {
+      "revision": 2564765939,
+      "languages": 42,
+      "designations": [
+        "Q26971668"
+      ],
+      "aliases": [
+        "Altare della Patria",
+        "Vittoriano"
+      ],
+      "article": "Victor_Emmanuel_II_Monument",
+      "views": 194170
+    },
+    "Q207808": {
+      "revision": 2513533364,
+      "languages": 51,
+      "designations": [],
+      "aliases": [
+        "Circus Maximus",
+        "Circo Massimo"
+      ],
+      "article": "Circus_Maximus",
+      "views": 220224
+    },
+    "Q19675": {
+      "revision": 2582168055,
+      "languages": 159,
+      "designations": [],
+      "aliases": [
+        "Louvre Museum",
+        "Louvre",
+        "Musée du Louvre"
+      ],
+      "article": "Louvre",
+      "views": 523136
+    },
+    "Q2981": {
+      "revision": 2574183273,
+      "languages": 116,
+      "designations": [
+        "Q10387684"
+      ],
+      "aliases": [
+        "Notre-Dame de Paris",
+        "Katedrála Notre-Dame",
+        "cathédrale Notre-Dame de Paris"
+      ],
+      "article": "Notre-Dame_de_Paris",
+      "views": 641109
+    },
+    "Q193193": {
+      "revision": 2573936105,
+      "languages": 57,
+      "designations": [
+        "Q10387684"
+      ],
+      "aliases": [
+        "Sainte Chapelle",
+        "Sainte-Chapelle"
+      ],
+      "article": "Sainte-Chapelle",
+      "views": 193998
+    },
+    "Q23402": {
+      "revision": 2581606531,
+      "languages": 120,
+      "designations": [],
+      "aliases": [
+        "Musée d'Orsay",
+        "Muzeum Orsay",
+        "musée d'Orsay"
+      ],
+      "article": "Musée_d'Orsay",
+      "views": 188276
+    },
+    "Q335277": {
+      "revision": 2579274217,
+      "languages": 43,
+      "designations": [
+        "Q10387684",
+        "Q43113623"
+      ],
+      "aliases": [
+        "Pont Neuf",
+        "pont Neuf"
+      ],
+      "article": "Pont_Neuf",
+      "views": 61599
+    },
+    "Q818517": {
+      "revision": 2557774621,
+      "languages": 47,
+      "designations": [
+        "Q10387684",
+        "Q498842"
+      ],
+      "aliases": [
+        "Tuileries Garden",
+        "Jardin des Tuileries",
+        "jardin des Tuileries"
+      ],
+      "article": "Tuileries_Garden",
+      "views": 69300
+    },
+    "Q243": {
+      "revision": 2582093214,
+      "languages": 178,
+      "designations": [
+        "Q10387575",
+        "Q56637937"
+      ],
+      "aliases": [
+        "Eiffel Tower",
+        "Eiffelova věž",
+        "tour Eiffel"
+      ],
+      "article": "Eiffel_Tower",
+      "views": 1453266
+    },
+    "Q187840": {
+      "revision": 2574066595,
+      "languages": 61,
+      "designations": [
+        "Q10387684"
+      ],
+      "aliases": [
+        "Palais Garnier",
+        "Opéra Garnier",
+        "palais Garnier"
+      ],
+      "article": "Palais_Garnier",
+      "views": 172136
+    },
+    "Q48435": {
+      "revision": 2577816419,
+      "languages": 104,
+      "designations": [
+        "Q1019352",
+        "Q23712",
+        "Q9259"
+      ],
+      "aliases": [
+        "Basilica and Expiatory Church of the Holy Family",
+        "Sagrada Família",
+        "Temple Expiatori de la Sagrada Família"
+      ],
+      "article": "Sagrada_Família",
+      "views": 2311817
+    },
+    "Q461371": {
+      "revision": 2564387979,
+      "languages": 49,
+      "designations": [
+        "Q1019352",
+        "Q23712",
+        "Q43113623"
+      ],
+      "aliases": [
+        "Casa Batlló"
+      ],
+      "article": "Casa_Batlló",
+      "views": 181141
+    },
+    "Q17155": {
+      "revision": 2561403915,
+      "languages": 42,
+      "designations": [
+        "Q1019352",
+        "Q23712"
+      ],
+      "aliases": [
+        "Cathedral of the Holy Cross and Saint Eulalia",
+        "Katedrála v Barceloně",
+        "Catedral de Barcelona"
+      ],
+      "article": "Barcelona_Cathedral",
+      "views": 122224
+    },
+    "Q327940": {
+      "revision": 2578309242,
+      "languages": 43,
+      "designations": [
+        "Q1019352",
+        "Q23712",
+        "Q43113623"
+      ],
+      "aliases": [
+        "Palau de la Música Catalana"
+      ],
+      "article": "Palau_de_la_Música_Catalana",
+      "views": 43296
+    },
+    "Q207870": {
+      "revision": 2570280602,
+      "languages": 49,
+      "designations": [
+        "Q1019352",
+        "Q23712",
+        "Q43113623"
+      ],
+      "aliases": [
+        "Casa Milà"
+      ]
+    },
+    "Q908802": {
+      "revision": 2573041663,
+      "languages": 29,
+      "designations": [
+        "Q1019352",
+        "Q23712"
+      ],
+      "aliases": [
+        "Basilica of Our Lady of the Sea",
+        "Kostel Santa Maria del Mar",
+        "Santa Maria del Mar"
+      ],
+      "article": "Santa_Maria_del_Mar,_Barcelona",
+      "views": 27283
+    },
+    "Q631075": {
+      "revision": 2545373667,
+      "languages": 27,
+      "designations": [
+        "Q11910250",
+        "Q15945449"
+      ],
+      "aliases": [
+        "Arc de Triomf",
+        "Vítězný oblouk",
+        "Arc de Triomf de Barcelona"
+      ],
+      "article": "Arc_de_Triomf",
+      "views": 52259
+    },
+    "Q212867": {
+      "revision": 2578308654,
+      "languages": 52,
+      "designations": [
+        "Q1019352",
+        "Q15945449",
+        "Q23712",
+        "Q43113623"
+      ],
+      "aliases": [
+        "Park Güell",
+        "Parc Güell"
+      ],
+      "article": "Park_Güell",
+      "views": 160081
+    },
+    "Q5943": {
+      "revision": 2565136867,
+      "languages": 59,
+      "designations": [
+        "Q1188447"
+      ],
+      "aliases": [
+        "St. Stephen's Cathedral",
+        "Katedrála svatého Štěpána ve Vídni",
+        "Stephansdom"
+      ],
+      "article": "St._Stephen's_Cathedral,_Vienna",
+      "views": 172442
+    },
+    "Q46242": {
+      "revision": 2574358833,
+      "languages": 54,
+      "designations": [],
+      "aliases": [
+        "Hofburg Palace",
+        "Hofburg"
+      ],
+      "article": "Hofburg",
+      "views": 150401
+    },
+    "Q209937": {
+      "revision": 2568006069,
+      "languages": 53,
+      "designations": [
+        "Q1188447"
+      ],
+      "aliases": [
+        "Vienna State Opera house",
+        "Vídeňská státní opera",
+        "Wiener Staatsoper"
+      ],
+      "article": "Vienna_State_Opera",
+      "views": 70505
+    },
+    "Q95569": {
+      "revision": 2580623929,
+      "languages": 51,
+      "designations": [
+        "Q1188447"
+      ],
+      "aliases": [
+        "Kunsthistorisches Museum",
+        "Uměleckohistorické muzeum",
+        "Kunsthistorisches Museum Wien"
+      ],
+      "article": "Kunsthistorisches_Museum",
+      "views": 91292
+    },
+    "Q408847": {
+      "revision": 2568923419,
+      "languages": 38,
+      "designations": [
+        "Q1188447"
+      ],
+      "aliases": [
+        "Karlskirche",
+        "Kostel svatého Karla Boromejského",
+        "Wiener Karlskirche"
+      ],
+      "article": "Karlskirche",
+      "views": 47040
+    },
+    "Q371908": {
+      "revision": 2580623351,
+      "languages": 46,
+      "designations": [],
+      "aliases": [
+        "Albertina"
+      ],
+      "article": "Albertina",
+      "views": 32669
+    },
+    "Q211818": {
+      "revision": 2570227220,
+      "languages": 61,
+      "designations": [
+        "Q1188447"
+      ],
+      "aliases": [
+        "Belvedere",
+        "Belveder",
+        "Schloss Belvedere"
+      ],
+      "article": "Belvedere,_Vienna",
+      "views": 106763
+    },
+    "Q493126": {
+      "revision": 2513533631,
+      "languages": 35,
+      "designations": [
+        "Q1188447"
+      ],
+      "aliases": [
+        "Hundertwasserhaus"
+      ],
+      "article": "Hundertwasserhaus",
+      "views": 44677
+    },
+    "Q41225": {
+      "revision": 2572194131,
+      "languages": 87,
+      "designations": [],
+      "aliases": [
+        "Big Ben"
+      ],
+      "article": "Big_Ben",
+      "views": 632763
+    },
+    "Q5933": {
+      "revision": 2582089803,
+      "languages": 86,
+      "designations": [
+        "Q15700818"
+      ],
+      "aliases": [
+        "Westminster Abbey",
+        "Westminsterské opatství"
+      ],
+      "article": "Westminster_Abbey",
+      "views": 588130
+    },
+    "Q160659": {
+      "revision": 2564276295,
+      "languages": 77,
+      "designations": [],
+      "aliases": [
+        "London Eye",
+        "Londýnské oko"
+      ],
+      "article": "London_Eye",
+      "views": 281331
+    },
+    "Q42182": {
+      "revision": 2535771261,
+      "languages": 93,
+      "designations": [
+        "Q15700818"
+      ],
+      "aliases": [
+        "Buckingham Palace",
+        "Buckinghamský palác"
+      ],
+      "article": "Buckingham_Palace",
+      "views": 652120
+    },
+    "Q129143": {
+      "revision": 2572614343,
+      "languages": 72,
+      "designations": [
+        "Q26789527"
+      ],
+      "aliases": [
+        "Trafalgar Square",
+        "Trafalgarské náměstí"
+      ],
+      "article": "Trafalgar_Square",
+      "views": 284064
+    },
+    "Q6373": {
+      "revision": 2577116888,
+      "languages": 107,
+      "designations": [
+        "Q15700818"
+      ],
+      "aliases": [
+        "British Museum",
+        "Britské muzeum"
+      ],
+      "article": "British_Museum",
+      "views": 390044
+    },
+    "Q180788": {
+      "revision": 2578470288,
+      "languages": 70,
+      "designations": [
+        "Q15700818"
+      ],
+      "aliases": [
+        "National Gallery",
+        "Národní galerie"
+      ],
+      "article": "National_Gallery",
+      "views": 115388
+    },
+    "Q173882": {
+      "revision": 2577884247,
+      "languages": 72,
+      "designations": [
+        "Q15700818"
+      ],
+      "aliases": [
+        "St Paul's Cathedral",
+        "Katedrála svatého Pavla"
+      ],
+      "article": "St_Paul's_Cathedral",
+      "views": 520254
+    },
+    "Q55630355": {
+      "revision": 2578700685,
+      "languages": 5,
+      "designations": [],
+      "aliases": [
+        "Santa Maria Beach",
+        "Santa Maria"
+      ],
+      "article": "Praia_de_Santa_Maria",
+      "views": 1481
+    },
+    "Q48803897": {
+      "revision": 1774907109,
+      "languages": 2,
+      "designations": [],
+      "aliases": [
+        "Ponta de Vera Cruz"
+      ],
+      "article": "Ponta_de_Vera_Cruz",
+      "views": 499
+    },
+    "Q30591417": {
+      "revision": 2508329440,
+      "languages": 1,
+      "designations": [],
+      "aliases": [
+        "Santa Maria saltpans",
+        "Salinas de Santa Maria"
+      ],
+      "article": "Santa_Maria_salt_ponds",
+      "views": 1102
+    },
+    "Q500681": {
+      "revision": 2582143871,
+      "languages": 44,
+      "designations": [],
+      "aliases": [
+        "Tokyo Imperial Palace",
+        "Kókjo",
+        "皇居"
+      ],
+      "article": "Tokyo_Imperial_Palace",
+      "views": 228507
+    },
+    "Q283196": {
+      "revision": 2582135407,
+      "languages": 38,
+      "designations": [
+        "Q1188622"
+      ],
+      "aliases": [
+        "Tokyo Station",
+        "東京駅"
+      ],
+      "article": "Tokyo_Station",
+      "views": 106998
+    },
+    "Q1378533": {
+      "revision": 2568722817,
+      "languages": 16,
+      "designations": [],
+      "aliases": [
+        "Hibiya Park",
+        "日比谷公園"
+      ],
+      "article": "Hibiya_Park",
+      "views": 7651
+    },
+    "Q3082575": {
+      "revision": 2556816444,
+      "languages": 16,
+      "designations": [],
+      "aliases": [
+        "Kabuki-za",
+        "歌舞伎座"
+      ],
+      "article": "Kabuki-za",
+      "views": 10887
+    },
+    "Q1359892": {
+      "revision": 2534554304,
+      "languages": 21,
+      "designations": [],
+      "aliases": [
+        "Tokyo International Forum",
+        "東京国際フォーラム"
+      ],
+      "article": "Tokyo_International_Forum",
+      "views": 14297
+    },
+    "Q3815458": {
+      "revision": 2514184149,
+      "languages": 8,
+      "designations": [],
+      "aliases": [
+        "Mitsubishi Ichigokan Museum",
+        "三菱一号館美術館"
+      ],
+      "article": "Mitsubishi_Ichigokan_Museum,_Tokyo",
+      "views": 3577
+    },
+    "Q183536": {
+      "revision": 2582127327,
+      "languages": 69,
+      "designations": [
+        "Q11579194"
+      ],
+      "aliases": [
+        "Tokyo Tower",
+        "東京タワー"
+      ],
+      "article": "Tokyo_Tower",
+      "views": 233444
+    },
+    "Q1134652": {
+      "revision": 2519413465,
+      "languages": 7,
+      "designations": [],
+      "aliases": [
+        "Tokyo Takarazuka Theater",
+        "東京宝塚劇場"
+      ],
+      "article": "Tokyo_Takarazuka_Theater",
+      "views": 1989
+    },
+    "Q9188": {
+      "revision": 2581741867,
+      "languages": 119,
+      "designations": [
+        "Q120763427",
+        "Q19558910",
+        "Q19825927",
+        "Q624232"
+      ],
+      "aliases": [
+        "Empire State Building"
+      ],
+      "article": "Empire_State_Building",
+      "views": 1094383
+    },
+    "Q11259": {
+      "revision": 2576121133,
+      "languages": 71,
+      "designations": [],
+      "aliases": [
+        "Times Square"
+      ],
+      "article": "Times_Square",
+      "views": 383197
+    },
+    "Q11290": {
+      "revision": 2581631025,
+      "languages": 51,
+      "designations": [
+        "Q120763427",
+        "Q19558910",
+        "Q56637937",
+        "Q624232"
+      ],
+      "aliases": [
+        "Grand Central Terminal"
+      ],
+      "article": "Grand_Central_Terminal",
+      "views": 273899
+    },
+    "Q11277": {
+      "revision": 2579390227,
+      "languages": 48,
+      "designations": [
+        "Q19558910",
+        "Q19825927",
+        "Q624232"
+      ],
+      "aliases": [
+        "Rockefeller Center"
+      ],
+      "article": "Rockefeller_Center",
+      "views": 238787
+    },
+    "Q995174": {
+      "revision": 2542031906,
+      "languages": 22,
+      "designations": [
+        "Q1129142",
+        "Q120763427",
+        "Q19825927"
+      ],
+      "aliases": [
+        "Bryant Park"
+      ],
+      "article": "Bryant_Park",
+      "views": 46327
+    },
+    "Q7013887": {
+      "revision": 2532394125,
+      "languages": 6,
+      "designations": [
+        "Q120763427",
+        "Q19558910",
+        "Q624232"
+      ],
+      "aliases": [
+        "New York Public Library Main Branch",
+        "Hlavní pobočka Newyorské veřejné knihovny"
+      ],
+      "article": "New_York_Public_Library_Main_Branch",
+      "views": 56253
+    },
+    "Q11274": {
+      "revision": 2582366186,
+      "languages": 73,
+      "designations": [
+        "Q120763427",
+        "Q19558910",
+        "Q19825927",
+        "Q624232"
+      ],
+      "aliases": [
+        "Chrysler Building"
+      ],
+      "article": "Chrysler_Building",
+      "views": 439422
+    },
+    "Q188740": {
+      "revision": 2574460585,
+      "languages": 67,
+      "designations": [],
+      "aliases": [
+        "Museum of Modern Art",
+        "Muzeum moderního umění"
+      ],
+      "article": "Museum_of_Modern_Art",
+      "views": 206854
+    },
+    "Q624556": {
+      "revision": 2581741964,
+      "languages": 41,
+      "designations": [
+        "Q120763427",
+        "Q19558910",
+        "Q624232"
+      ],
+      "aliases": [
+        "St. Patrick's Cathedral",
+        "Katedrála svatého Patrika"
+      ],
+      "article": "St._Patrick's_Cathedral_(New_York_City)",
+      "views": 145424
+    }
+  }
+}
