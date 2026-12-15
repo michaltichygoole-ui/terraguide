@@ -41,6 +41,7 @@ const valid = (lon: number, lat: number) => Number.isFinite(lon) && Number.isFin
   && Math.abs(lon) <= 180 && Math.abs(lat) <= mercatorLimit
 
 const label = (name: unknown): name is string =>
+  // oxlint-disable-next-line no-control-regex -- Strip or reject control characters in untrusted input.
   typeof name === 'string' && name.length > 0 && name.length <= 128 && !/[<>\x00-\x1f\x7f]/.test(name)
 
 export async function loadPlaces(): Promise<Place[]> {

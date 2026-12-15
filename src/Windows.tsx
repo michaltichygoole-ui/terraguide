@@ -1,21 +1,18 @@
+import { ItemControls, type Patch } from './Preferences'
 import { useEffect, useRef, useState } from 'preact/hooks'
 import {
   Check,
   Copy,
   Download,
-  FileText,
   FolderOpen,
   Save,
   Trash2,
-  ArrowRight,
   ExternalLink,
   CloudDownload,
   FileJson,
   MapPin,
   Move,
   Navigation,
-  Link2,
-  BookOpen,
 } from 'lucide'
 import type { Lang, Config, Item, Region, Scene } from './data'
 import { type Sheet, type Format } from './exporter'
@@ -36,6 +33,7 @@ export function PrintDialog({
   initial,
   preview,
 }: { scene: Scene; initial: Format; preview: boolean } & Base) {
+  // The trip's original frame keeps route numbers stable after zooming or panning.
   const t = uiText(lang)
   const [sheet, setSheet] = useState<Sheet>({
     format: initial,
@@ -125,6 +123,14 @@ export function PrintDialog({
           </div>
         )}
         <div class="printconfig">
+          {c.itinerary && (
+            <small>
+              {t(
+                'Tisk používá oblast z okamžiku výpočtu itineráře.',
+                'Printing uses the area from when the itinerary was calculated.',
+              )}
+            </small>
+          )}
           <fieldset disabled={!!progress}>
             <label>
               {t('Formát souboru', 'File format')}
@@ -148,7 +154,7 @@ export function PrintDialog({
                       value={custom ? 'custom' : String(sheet.paper)}
                       onChange={(v) => edit({ paper: v === 'custom' ? [210, 297] : (v as Sheet['paper']) })}
                     >
-                      {['A5', 'A4', 'A3', 'A2', 'A1', 'A0'].map((n) => (
+                      {['A5', 'A4', 'A3', 'A2', 'A1', 'A0', 'Letter', 'Legal'].map((n) => (
                         <option>{n}</option>
                       ))}
                       <option value="custom">{t('Vlastní', 'Custom')}</option>
@@ -212,6 +218,13 @@ export function PrintDialog({
                     active={sheet.legend}
                     action={() => edit({ legend: !sheet.legend })}
                   />
+                  {['guide', 'pdf'].includes(sheet.format) && (
+                    <Toggle
+                      label={t('Detailní výřez', 'Detail map')}
+                      active={sheet.detail ?? sheet.format === 'guide'}
+                      action={() => edit({ detail: !(sheet.detail ?? sheet.format === 'guide') })}
+                    />
+                  )}
                   <Toggle
                     label={t('QR kód mapy', 'Map QR code')}
                     active={sheet.qr}
@@ -221,8 +234,8 @@ export function PrintDialog({
                 {sheet.format === 'guide' && (
                   <small>
                     {t(
-                      'Náhled ukazuje první stránku. PDF obsahuje také detail a popisy vybraných míst.',
-                      'This is the first page. The PDF also includes a detail map and descriptions.',
+                      'Náhled ukazuje první stránku. Další stránky obsahují informace o vybraných místech.',
+                      'This is the first page. The PDF includes details of selected places.',
                     )}
                   </small>
                 )}
@@ -319,7 +332,12 @@ export function Library({
           <button
             class="secondary"
             onClick={() =>
-              saveFile(new Blob([JSON.stringify(c)], { type: 'application/json' }), fileName(c) + '.json')
+              saveFile(
+                new Blob([JSON.stringify({ ...c, itinerary: undefined, activeDay: undefined })], {
+                  type: 'application/json',
+                }),
+                fileName(c) + '.json',
+              )
             }
           >
             <Icon i={FileJson} />
@@ -425,12 +443,18 @@ export function Share({ c, lang, close }: Base) {
   )
 }
 export function Details({
+  c,
+  patch,
+  nearby,
   item,
   lang,
   close,
   move,
   remove,
 }: {
+  c: Config
+  patch: Patch
+  nearby: () => void
   item: Item
   lang: Lang
   close: () => void
@@ -451,6 +475,7 @@ export function Details({
         </small>
         {item.type === 'user' && <strong>{t('Vlastní poznámka', 'Personal note')}</strong>}
         <p>{item.description}</p>
+        <ItemControls {...{ item, c, lang, close, patch, nearby }} />
         {item.transit && (
           <p>
             <strong>{t('Nejbližší zastávka z dostupných dat', 'Nearest stop in available data')}</strong>
@@ -520,8 +545,8 @@ export function About({ lang, close }: { lang: Lang; close: () => void }) {
         <h3>{t('Pokrytí a zdroje', 'Coverage and sources')}</h3>
         <p>
           {t(
-            'Dvanáct připravených oblastí obsahuje výběr 104 zajímavostí. Mimo ně se mapové podklady načítají online z OpenFreeMap. Názvy a další body pocházejí z OpenStreetMap. Popisy využívají údaje Wikidat.',
-            'Twelve regional extracts include 104 curated sights. Elsewhere, maps load online from OpenFreeMap. Names and other points come from OpenStreetMap. Descriptions use data from Wikidata.',
+            'Ve 13 připravených oblastech najdete 110 podrobně popsaných zajímavostí. Mimo ně se mapové podklady načítají online z OpenFreeMap. Názvy a další body pocházejí z OpenStreetMap. Popisy využívají údaje Wikidat.',
+            'Thirteen regional extracts include 110 curated sights. Elsewhere, maps load online from OpenFreeMap. Names and other points come from OpenStreetMap. Descriptions use data from Wikidata.',
           )}
         </p>
         <p>
@@ -531,9 +556,13 @@ export function About({ lang, close }: { lang: Lang; close: () => void }) {
           )}
         </p>
         <small>
-          © OpenStreetMap contributors · ODbL 1.0 · © OpenMapTiles · OpenFreeMap · Wikidata CC0 · GeoNames
-          (adapted) CC BY 4.0 · ROPID (modified) CC BY 4.0
+          TerraGuide 0.2.0 · © OpenStreetMap contributors · ODbL 1.0 · Geofabrik · BBBike · OpenStreetMap
+          Italia · Wikimedia Pageviews · © OpenMapTiles · OpenFreeMap · Wikidata CC0 · GeoNames (adapted) CC
+          BY 4.0 · ROPID (modified) CC BY 4.0
         </small>
+        <a href="./mobility/index.json" target="_blank">
+          {t('Služby a pěší sítě', 'Services and walking networks')} ↗
+        </a>
         <a href="./data/v1/sources.json" target="_blank">
           {t('Registr zdrojů', 'Data registry')} ↗
         </a>

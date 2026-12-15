@@ -10,9 +10,8 @@ import {
   MapPinPlus,
   Route,
   Focus,
-  Navigation2,
+  Radar,
   X,
-  Compass,
 } from 'lucide'
 import { Button, Icon, uiText } from './ui'
 import { type Config, type Scene, type Region, type Lang, type Item, loadScene, regionFor } from './data'
@@ -45,6 +44,7 @@ type Props = {
   gps: () => void
   fit: () => void
   gpx: () => void
+  nearby: () => void
   mode: Mode
   setMode: (m: Mode) => void
   add: (pt: Coord) => void
@@ -68,6 +68,7 @@ export function MapView({
   gps,
   fit,
   gpx,
+  nearby,
   mode,
   setMode,
   add,
@@ -319,6 +320,15 @@ export function MapView({
         </button>
       ) : (
         <div class="tools glass">
+          <button
+            class="near-tool"
+            aria-label={t('Co je poblíž?', 'What’s nearby?')}
+            title={t('Co je poblíž?', 'What’s nearby?')}
+            onClick={nearby}
+          >
+            <Icon i={Radar} />
+            <span>{t('Poblíž', 'Nearby')}</span>
+          </button>
           <button onClick={() => setMode('point')}>
             <Icon i={MapPinPlus} />
             {t('Přidat bod', 'Add point')}

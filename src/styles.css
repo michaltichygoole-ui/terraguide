@@ -1293,3 +1293,303 @@ button > svg,
     padding-top: 10px;
   }
 }
+
+/* Discovery and planning panels */
+.history,
+.prefheading,
+.tripaction,
+.pickrow,
+.trip-stop,
+.interests,
+.inlinecheck {
+  display: flex;
+  align-items: center;
+}
+.history {
+  gap: 4px;
+  height: 13px;
+}
+.history button {
+  color: var(--primary);
+  padding: 5px;
+  border-radius: 6px;
+}
+.history button:disabled {
+  opacity: 0.33;
+}
+.edit-prefs,
+.prefcontent,
+.planner fieldset,
+.day-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 12px;
+}
+.edit-prefs {
+  gap: 8px;
+}
+.prefbox {
+  border-radius: 12px;
+  border: 1px solid var(--edge);
+}
+.prefheading,
+.tripaction {
+  width: 100%;
+  color: var(--primary);
+  padding: 10px 12px;
+  font-size: 13px;
+  gap: 10px;
+  border-radius: 11px;
+  font-weight: 650;
+}
+.prefheading {
+  text-align: left;
+}
+.prefheading span {
+  flex: 1;
+}
+.prefheading small {
+  display: block;
+  font-weight: 470;
+  font-size: 12px;
+}
+.prefheading[aria-expanded='true'] > svg:last-child {
+  transform: rotate(180deg);
+}
+.prefcontent {
+  padding: 10px 12px 14px;
+  border-top: 1px solid var(--rule);
+}
+.prefcontent .fieldtitle {
+  margin: 3px 0 0;
+}
+.tripaction {
+  background: var(--soft);
+  min-height: 40px;
+}
+.tripaction svg:last-child {
+  margin-left: auto;
+}
+.prefheading:hover,
+.history button:hover,
+.tripaction:hover {
+  background: var(--faint);
+}
+.interests {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.interests button {
+  font-size: 12px;
+  line-height: 1.35;
+  padding: 7px 10px;
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  font-weight: 500;
+}
+.interests button[aria-pressed='true'] {
+  color: var(--primary);
+  border-color: var(--primary);
+  background: var(--soft);
+  font-weight: 650;
+}
+.planner fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  gap: 18px;
+}
+.planner label,
+.prefcontent label:not(.inlinecheck) {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.planner .twofields {
+  row-gap: 12px;
+}
+.planner .planextras,
+.catalogue,
+.scorecard,
+.day-card {
+  background: var(--faint);
+  border-radius: 12px;
+  padding: 13px;
+  font-size: 13px;
+}
+.scorecard small,
+.scorecard p {
+  display: block;
+  margin-top: 8px;
+}
+.scorecard summary span {
+  color: var(--primary);
+  margin-left: 6px;
+}
+summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 630;
+  line-height: 1.45;
+  color: var(--primary);
+}
+.planner .prefcontent {
+  padding: 12px 0 0;
+  margin-top: 10px;
+}
+.day-card {
+  gap: 9px;
+}
+.day-card p {
+  font-size: 12px;
+}
+.trip-stop {
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.38;
+}
+.trip-stop time {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  min-width: 40px;
+  font-size: 12px;
+}
+.trip-stop b {
+  background: var(--accent);
+  color: white;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 100%;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+.trip-stop small {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.inlinecheck {
+  gap: 8px;
+}
+.inlinecheck input[type='checkbox'] {
+  width: 17px;
+  height: 17px;
+}
+.user-note {
+  white-space: pre-line;
+  background: var(--soft);
+  padding: 10px;
+  border-radius: 10px;
+}
+.poirow small {
+  display: block;
+  font-size: 11px;
+}
+.poirow span,
+.pickrow span {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.poirow button:first-child {
+  min-width: 0;
+}
+.poirow .icon.active {
+  color: var(--primary);
+  background: var(--soft);
+}
+.catalogue input {
+  margin: 10px 0;
+}
+.pickrow > button:first-of-type {
+  text-align: left;
+  font-size: 12px;
+  flex: 1;
+  justify-content: space-between;
+}
+.pickrow b {
+  color: var(--primary);
+}
+.item-buttons {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.item-buttons button {
+  white-space: nowrap;
+}
+.tools .near-tool {
+  background: var(--soft);
+  color: var(--primary);
+}
+@media (min-width: 761px) and (max-width: 1250px) {
+  nav {
+    gap: 12px;
+    margin-left: 12px;
+  }
+  nav button {
+    font-size: 13px;
+  }
+  header {
+    padding: 0 12px;
+    gap: 9px;
+  }
+}
+@media (min-width: 761px) and (max-width: 1080px) {
+  nav button svg,
+  .tools .near-tool span {
+    display: none;
+  }
+  nav {
+    gap: 7px;
+    margin-left: 3px;
+  }
+  .topactions {
+    gap: 3px;
+  }
+  .tools button {
+    padding: 0 9px;
+  }
+}
+@media (min-width: 761px) and (max-width: 930px) {
+  nav .navplan {
+    display: none;
+  }
+  .tools button {
+    gap: 4px;
+    font-size: 12px;
+    padding: 0 7px;
+  }
+}
+@media (max-width: 760px) {
+  .tools .near-tool span {
+    display: none;
+  }
+  .tools button {
+    padding: 0 7px;
+  }
+  .planner,
+  .trip-summary {
+    padding: 17px;
+  }
+  .interests button {
+    font-size: 12px;
+    padding: 7px 9px;
+  }
+  .planner input {
+    max-width: 100%;
+  }
+}
+@media (max-width: 370px) {
+  .tools .near-tool svg {
+    display: block;
+  }
+  .item-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .item-buttons .secondary {
+    min-height: 40px;
+  }
+}

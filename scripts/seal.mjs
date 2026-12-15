@@ -24,6 +24,19 @@ for (const dataset of datasets) {
   }
 }
 
+// The supplementary services and walking graph belong to the same explicit
+// download as the basemap. Verify the independent ODbL catalog before sealing.
+const mobility = JSON.parse(await readFile(resolve(dist,'mobility/index.json'),'utf8'))
+for(const [id,entry] of Object.entries(mobility)){
+  if(!Object.hasOwn(regions,id))throw Error('Missing matching region: '+id)
+  for(const [type,info] of Object.entries(entry.files)){
+    const expected = id + (type === 'graph' ? '.graph.json' : '.json')
+    if(!['services','graph'].includes(type)||info.path!==expected)throw Error('Invalid pack path')
+    const path='mobility/'+expected
+    maps.set(path,Buffer.from(info.sha256,'hex').toString('base64'))
+    regions[id].push(path)
+  }
+}
 async function collect(dir) {
   for (const name of (await readdir(dir)).sort()) {
     const file = resolve(dir, name)
@@ -35,7 +48,7 @@ async function collect(dir) {
     size += stat.size
     if (size > limit) throw Error('Published website exceeds the 700 MB budget')
     const map = maps.has(path)
-    if (!map && !/^(?:index\.html|assets\/|data\/v1\/|landmarks\/|logo\.svg|icon-\d+\.png|manifest\.webmanifest|licenses\/)/.test(path)) continue
+    if (!map && !/^(?:index\.html|mobility\/index\.json|assets\/|data\/v1\/|landmarks\/|logo\.svg|icon-\d+\.png|manifest\.webmanifest|licenses\/)/.test(path)) continue
     const digest = sha(await readFile(file))
     if (map && digest !== maps.get(path)) throw Error('Checksum mismatch: ' + path)
     if (!map) shell.push(path)

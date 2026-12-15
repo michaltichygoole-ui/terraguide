@@ -1,3 +1,6 @@
+import { Planner } from './Planner'
+import { Nearby } from './Nearby'
+import { CalendarDays } from 'lucide'
 import { render } from 'preact'
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import {
@@ -14,11 +17,9 @@ import {
   SlidersHorizontal,
   MapPinned,
   Download,
-  X,
   Menu,
   MapPinPlus,
   Check,
-  Save,
 } from 'lucide'
 import '@fontsource-variable/inter'
 import './styles.css'
@@ -51,6 +52,8 @@ declare global {
 }
 window.terraExport = async (req) => (await import('./exporter')).batchExport(req)
 type Popup =
+  | 'plan'
+  | 'nearby'
   | 'styles'
   | 'share'
   | 'points'
@@ -100,21 +103,92 @@ function App() {
   const gpx = useRef<HTMLInputElement>(null),
     json = useRef<HTMLInputElement>(null)
   const t = uiText(lang)
-  const { list, extras } = useMemo(() => placesFor(c, scene), [c, scene])
-  const change = (v: Partial<Config>) => config((old) => ({ ...old, ...v }))
+  const { list, extras, catalog } = useMemo(() => placesFor(c, scene), [c, scene])
+  const history = useRef<{ past: Config[]; future: Config[] }>({ past: [], future: [] })
+  const [origin, near] = useState<Item | undefined>()
+  const openNearby = (point?: Item) => {
+    near(point)
+    select(null)
+    show('nearby')
+  }
+  const route = useMemo(
+    () =>
+      c.itinerary?.days.filter((_, i) => !c.activeDay || i + 1 === c.activeDay).flatMap((d) => d.tracks) ??
+      [],
+    [c.itinerary, c.activeDay],
+  )
+  const change = (v: Partial<Config>) => {
+    const hist = history.current
+    hist.past = [...hist.past.slice(-24), c]
+    hist.future = []
+    const next = { ...c, ...v }
+    if (
+      !('itinerary' in v) &&
+      ([
+        'edits',
+        'lang',
+        'custom',
+        'count',
+        'hidden',
+        'order',
+        'selection',
+        'template',
+        'size',
+        'bilingual',
+        'trip',
+      ].some((k) => k in v) ||
+        (v.layers && v.layers.includes('sights') !== c.layers.includes('sights')))
+    ) {
+      if (c.itinerary && !popup)
+        message(
+          t(
+            'Výběr se změnil. Itinerář můžete přepočítat v plánu výletu.',
+            'Selection changed. Rebuild the itinerary in the trip planner.',
+          ),
+        )
+      next.itinerary = undefined
+      next.activeDay = undefined
+    }
+    config(next)
+  }
+  function step(back: boolean) {
+    const hist = history.current,
+      dest = back ? hist.future : hist.past
+    const saved = (back ? hist.past : hist.future).pop()
+    if (saved) {
+      dest.push(c)
+      config(saved)
+      select(null)
+      setMode('')
+    }
+  }
+  function reset() {
+    const next = destination(c.place, { ...defaults, lang: c.lang })
+    change({
+      ...next,
+      custom: c.custom,
+      tracks: c.tracks,
+      edits: c.edits,
+      trip: undefined,
+      itinerary: undefined,
+      activeDay: undefined,
+    })
+  }
   const close = () => show('')
   function setMode(m: typeof mode) {
     modeSet(m)
     if (mobile && m) setPanel(false)
     if (m !== 'label') select(null)
   }
-  function restore(next: Config) {
+  function restore(next: Config, planner = false) {
+    history.current = { past: [], future: [] }
     config(next)
     setMode('')
-    close()
+    if (planner || next.trip) show('plan')
+    else close()
     if (mobile) setPanel(false)
   }
-  function choose(p: Place) {
+  function choose(p: Place, planner = false) {
     const next = destination(p, c)
     if (
       ['karlstejn', 'krkonose'].includes(c.place.id || '') &&
@@ -122,7 +196,7 @@ function App() {
       c.template === 'hiking'
     )
       Object.assign(next, { template: 'city', layers: defaults.layers, theme: 'classic' })
-    restore(next)
+    restore(next, planner)
   }
   function gps() {
     if (!navigator.geolocation) {
@@ -196,7 +270,11 @@ function App() {
   }
   function remove(i: Item) {
     if (i.type === 'user') change({ custom: c.custom.filter((p) => p.id !== i.id) })
-    else change({ hidden: [...c.hidden, i.id] })
+    else
+      change({
+        hidden: [...new Set([...c.hidden, i.id])],
+        selection: c.selection && { ...c.selection, pinned: c.selection.pinned.filter((id) => id !== i.id) },
+      })
     select(null)
   }
   useEffect(() => {
@@ -271,6 +349,10 @@ function App() {
       >
         <Icon i={MapIcon} />
         {t('Editor mapy', 'Map editor')}
+      </button>
+      <button class="navplan" onClick={() => show('plan')} disabled={busy}>
+        <Icon i={CalendarDays} />
+        {c.itinerary ? t('Itinerář', 'Itinerary') : t('Plán výletu', 'Plan a trip')}
       </button>
       <button onClick={() => show('guide')} disabled={busy}>
         <Icon i={BookOpen} />
@@ -349,6 +431,7 @@ function App() {
           full={() => full(!fullscreen)}
           gps={gps}
           fit={() => change({ view: destination(c.place, c).view })}
+          nearby={() => openNearby()}
           gpx={() => gpx.current?.click()}
           mode={mode}
           setMode={setMode}
@@ -363,6 +446,12 @@ function App() {
             {...props}
             busy={busy}
             change={change}
+            catalog={catalog}
+            undo={history.current.past.length ? () => step(true) : undefined}
+            redo={history.current.future.length ? () => step(false) : undefined}
+            reset={reset}
+            nearby={() => openNearby()}
+            plan={() => show('plan')}
             choose={choose}
             places={places}
             item={item}
@@ -438,6 +527,28 @@ function App() {
         accept=".json,application/json"
         onChange={(e) => file(e, 'json')}
       />
+      {popup === 'plan' && (
+        <Planner
+          {...props}
+          list={list}
+          patch={change}
+          guide={() => show('guide')}
+          nearby={() => openNearby()}
+          scene={scene}
+          busy={busy}
+          places={places}
+          choose={(p) => choose(p, true)}
+        />
+      )}
+      {popup === 'nearby' && (
+        <Nearby
+          {...props}
+          patch={change}
+          scene={scene}
+          origin={origin}
+          tracks={route.length ? route : c.tracks}
+        />
+      )}
       {popup === 'points' && (
         <Modal {...props} title={t('Přidat vlastní bod', 'Add a point')}>
           <form
@@ -549,6 +660,7 @@ function App() {
       {['preview', 'export', 'guide'].includes(popup) && (
         <PrintDialog
           {...props}
+          c={c.itinerary?.view ? { ...c, view: c.itinerary.view } : c}
           scene={scene}
           initial={popup === 'guide' ? 'guide' : 'pdf'}
           preview={popup === 'preview'}
@@ -556,6 +668,9 @@ function App() {
       )}
       {item && !popup && mode !== 'label' && (
         <Details
+          c={c}
+          patch={change}
+          nearby={() => openNearby(item)}
           lang={lang}
           item={item}
           close={() => select(null)}

@@ -94,7 +94,7 @@ test('local search, independent interface and map languages, attraction order an
   await expect(rows.first()).toContainText('Český Krumlov Castle')
   await rows
     .first()
-    .getByRole('button', { name: /Český Krumlov Castle/ })
+    .getByRole('button', { name: /^Český Krumlov Castle/ })
     .click()
   const dialog = page.getByRole('dialog')
   await expect(dialog.getByRole('link', { name: /Wikidata/ })).toHaveAttribute(

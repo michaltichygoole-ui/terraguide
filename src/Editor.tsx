@@ -1,10 +1,11 @@
+import { Preferences, Catalogue, togglePin, selectionOf } from './Preferences'
+import { ServiceControls } from './Nearby'
+import { Pin, PinOff, Undo2, Redo2, CalendarDays } from 'lucide'
 import { useEffect, useRef, useState } from 'preact/hooks'
 import {
   Building2,
-  Check,
   ChevronDown,
   ChevronRight,
-  ChevronLeft,
   SlidersHorizontal,
   MapPinned,
   MapPin,
@@ -26,7 +27,6 @@ import {
   X,
   Flag,
   Route,
-  List,
   Settings2,
   PanelLeftClose,
   RotateCcw,
@@ -43,7 +43,7 @@ import {
   styles,
   templateSettings,
 } from './data'
-import { templateName, themeName, layerName, local, country, searchSights } from './destinations'
+import { templateName, layerName, local, country, searchSights } from './destinations'
 import { findPlaces, bundledPlaces, type Place } from './search'
 const layerIcons = {
   sights: Landmark,
@@ -74,6 +74,12 @@ type Props = {
   choose: (p: Place) => void
   change: (v: Partial<Config>) => void
   list: Item[]
+  catalog: Item[]
+  plan: () => void
+  nearby: () => void
+  undo?: () => void
+  redo?: () => void
+  reset: () => void
   select: (i: Item) => void
   item: Item | null
   close: () => void
@@ -132,6 +138,7 @@ export function SearchField({ places, c, choose, lang }: Pick<Props, 'places' | 
             setOpen(false)
             e.currentTarget.blur()
           }
+          if (e.key === 'Enter') e.preventDefault()
           if (e.key === 'Enter' && matches[cursor]) {
             pick(matches[cursor])
             e.currentTarget.blur()
@@ -155,6 +162,7 @@ export function SearchField({ places, c, choose, lang }: Pick<Props, 'places' | 
           )}
           {matches.map((p, i) => (
             <button
+              type="button"
               onMouseDown={(e) => e.preventDefault()}
               class={cursor === i ? 'focus' : ''}
               onClick={() => pick(p)}
@@ -187,21 +195,25 @@ export function Editor(pr: Props) {
     change({ order: ids })
   }
   const custom = c.view.radius,
-    options = [500, 1000, 1500, 2000, 5000, 10000, 25000, 50000, 100000]
+    options = [100, 250, 500, 1000, 1500, 2000, 5000, 10000, 25000, 50000, 100000]
   const radiusText = (n: number) =>
     n < 1000 ? Math.round(n) + ' m' : (n / 1000).toLocaleString(lang, { maximumFractionDigits: 2 }) + ' km'
   const rows = more ? layers : layers.slice(0, 5)
   const swatches = styles.slice(0, 3)
   if (!swatches.includes(c.theme)) swatches[2] = c.theme
+  const pins = selectionOf(c).pinned
+  const absent = pins.filter((id) => !list.some((i) => i.id === id)).length
   const count = (
     <Select
       label={t('Počet míst', 'Number of sights')}
       value={c.count}
-      onChange={(v) => change({ count: +v })}
+      onChange={(v) => change({ count: +v, selection: { ...selectionOf(c), density: 'custom' } })}
     >
-      {[5, 10, 20, 30, 50, 100].map((n) => (
-        <option value={n}>{n}</option>
-      ))}
+      {[...new Set([5, 7, 10, 15, 20, 30, 50, 100, c.count])]
+        .sort((a, b) => a - b)
+        .map((n) => (
+          <option value={n}>{n}</option>
+        ))}
     </Select>
   )
   return (
@@ -221,7 +233,27 @@ export function Editor(pr: Props) {
         {!tab ? (
           <div class="fields">
             <section>
-              <div class="fieldtitle">{t('Destinace', 'Destination')}</div>
+              <div class="fieldtitle">
+                {t('Destinace', 'Destination')}
+                <div class="history">
+                  <button
+                    title={t('Vrátit změnu', 'Undo')}
+                    aria-label={t('Vrátit změnu', 'Undo')}
+                    disabled={!pr.undo}
+                    onClick={pr.undo}
+                  >
+                    <Icon i={Undo2} s={15} />
+                  </button>
+                  <button
+                    title={t('Opakovat změnu', 'Redo')}
+                    aria-label={t('Opakovat změnu', 'Redo')}
+                    disabled={!pr.redo}
+                    onClick={pr.redo}
+                  >
+                    <Icon i={Redo2} s={15} />
+                  </button>
+                </div>
+              </div>
               <SearchField {...pr} />
             </section>
             <section class="twofields">
@@ -284,6 +316,33 @@ export function Editor(pr: Props) {
                 ))}
               </div>
             </section>
+            <div class="edit-prefs">
+              {c.itinerary && (
+                <small>
+                  {t(
+                    'Plán zachovává vybraná místa i při přiblížení.',
+                    'The plan keeps its stops as you zoom.',
+                  )}{' '}
+                  <button class="link" onClick={() => change({ itinerary: undefined, activeDay: undefined })}>
+                    {t('Uvolnit výběr', 'Unlock selection')}
+                  </button>
+                </small>
+              )}
+              <Preferences
+                {...{
+                  c,
+                  lang,
+                  patch: change,
+                  found: pr.catalog.length,
+                  selected: list.filter((i) => i.type !== 'user').length,
+                }}
+              />
+              <button class="tripaction" onClick={pr.plan} disabled={pr.busy}>
+                <Icon i={CalendarDays} s={17} />
+                {c.itinerary ? t('Můj itinerář', 'My itinerary') : t('Naplánovat výlet', 'Plan a trip')}
+                <Icon i={ChevronRight} s={15} />
+              </button>
+            </div>
             <section class="group">
               <div class="fieldtitle">{t('Vrstvy mapy', 'Map layers')}</div>
               {rows.map((k) => (
@@ -309,6 +368,24 @@ export function Editor(pr: Props) {
               {scene.online && (
                 <small>
                   {t('Online podklad • mimo uložený rozsah', 'Online map • outside the saved area')}
+                </small>
+              )}
+            </section>
+            <section class="group">
+              <div class="fieldtitle">
+                {t('Praktické služby', 'Practical services')}
+                <button class="link" onClick={pr.nearby}>
+                  {t('V okolí', 'Nearby')}
+                  <Icon i={ChevronRight} s={14} />
+                </button>
+              </div>
+              <ServiceControls {...{ c, lang, patch: change }} />
+              {scene.mobilityError && (
+                <small>
+                  {t(
+                    'Podrobné údaje se nenačetly. Služby pocházejí jen z mapy.',
+                    'Detailed data unavailable. Showing services from the map only.',
+                  )}
                 </small>
               )}
             </section>
@@ -339,6 +416,11 @@ export function Editor(pr: Props) {
                     <option value="en">English</option>
                   </Select>
                 </label>
+                <Toggle
+                  label={t('Dvojjazyčné názvy', 'Bilingual names')}
+                  active={!!c.bilingual}
+                  action={() => change({ bilingual: !c.bilingual })}
+                />
                 <label>
                   {t('Počet míst', 'Number of sights')}
                   {count}
@@ -392,6 +474,9 @@ export function Editor(pr: Props) {
                     )}
                   </small>
                 )}
+                <button class="link" onClick={pr.reset}>
+                  {t('Obnovit výchozí nastavení', 'Reset map settings')}
+                </button>
               </section>
             )}
           </div>
@@ -400,6 +485,12 @@ export function Editor(pr: Props) {
             <div class="fieldtitle">
               {t('Místa na mapě', 'Places on the map')} {count}
             </div>
+            {!!absent && (
+              <small>
+                {t('Připnutá místa mimo aktuální výběr', 'Pins outside this selection')} · {absent}.{' '}
+                {t('Zvětšete oblast nebo zapněte vrstvu památek.', 'Widen the area or enable sights.')}
+              </small>
+            )}
             {!list.length && (
               <p>
                 {t(
@@ -410,10 +501,28 @@ export function Editor(pr: Props) {
             )}
             {list.map((i, n) => (
               <div class={'poirow' + (pr.item?.id === i.id ? ' chosen' : '')}>
-                <button onClick={() => pr.select(i)}>
+                <button aria-label={i.name} onClick={() => pr.select(i)}>
                   <b style={{ background: i.color || c.accent }}>{i.number}</b>
-                  <span>{i.name}</span>
+                  <span>
+                    {i.name}
+                    {i.rating && (
+                      <small>
+                        {i.rating.score} / 100 {i.rating.local ? t(' · místní tip', ' · local pick') : ''}
+                      </small>
+                    )}
+                    {i.altName && <small>{i.altName}</small>}
+                  </span>
                 </button>
+                {i.rating && (
+                  <Button
+                    i={pins.includes(i.id) ? PinOff : Pin}
+                    active={pins.includes(i.id)}
+                    action={() => togglePin(c, change, i.id)}
+                    label={
+                      (pins.includes(i.id) ? t('Odepnout', 'Unpin') : t('Připnout', 'Pin')) + ' · ' + i.name
+                    }
+                  />
+                )}
                 {n > 0 && (
                   <Button i={ArrowUp} action={() => reorder(n, -1)} label={t('Posunout výš', 'Move up')} />
                 )}
@@ -423,6 +532,7 @@ export function Editor(pr: Props) {
                 <Button i={X} action={() => pr.remove(i)} label={t('Odebrat místo', 'Remove place')} />
               </div>
             ))}
+            <Catalogue {...{ c, lang, patch: change, catalog: pr.catalog, list, select: pr.select }} />
             <button class="secondary" onClick={pr.add}>
               <Icon i={MapPinPlus} />
               {t('Přidat vlastní bod', 'Add a custom point')}

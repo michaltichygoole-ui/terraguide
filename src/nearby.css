@@ -1,0 +1,118 @@
+.svc-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.svc-controls button {
+  padding: 7px 5px;
+  min-height: 38px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  font-size: 12px;
+  gap: 5px;
+}
+.svc-controls button[aria-checked='true'],
+.svc-controls button[aria-pressed='true'],
+.nearby-result button[aria-pressed='true'] {
+  background: var(--soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.nearby.modbody {
+  gap: 12px;
+}
+.nearby-origin {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 8px;
+  color: var(--primary);
+}
+.nearby-origin .secondary {
+  padding-inline: 10px;
+  font-size: 12px;
+}
+.nearby-kinds {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.nearby .toggle {
+  font-size: 13px;
+  width: 100%;
+  min-height: 36px;
+}
+.nearby summary {
+  cursor: pointer;
+  color: var(--primary);
+  font-size: 12px;
+  line-height: 30px;
+  font-weight: 600;
+}
+.nearby small {
+  display: block;
+}
+.nearby details[open] {
+  padding-block: 3px 8px;
+}
+.nearby-info {
+  padding: 12px;
+  background: var(--faint);
+  border-radius: 11px;
+  display: grid;
+  gap: 4px;
+}
+.nearby-info strong {
+  font-size: 13px;
+}
+.nearby article {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+.nearby-result,
+.nearby-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.nearby-result .secondary {
+  padding: 0 10px;
+  min-height: 34px;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+.nearby article p,
+.nearby article b {
+  font-size: 13px;
+}
+.nearby article b {
+  display: block;
+  color: var(--primary);
+  margin: 3px 0;
+}
+.nearby .link {
+  min-height: 32px;
+  gap: 5px;
+}
+.nearby dl {
+  font-size: 12px;
+  margin: 6px 0;
+  line-height: 1.55;
+}
+.nearby dl div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.nearby dd {
+  margin: 0;
+  color: var(--sub);
+}
+@media (max-width: 420px) {
+  .nearby-kinds button {
+    flex-direction: column;
+    line-height: 1.2;
+  }
+  .nearby-origin .secondary span {
+    display: none;
+  }
+}

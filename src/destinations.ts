@@ -131,6 +131,9 @@ export function destination(p: Place, c: Config): Config {
       ? templateSettings(template)
       : { template, theme: c.theme, layers: c.layers }),
     count: c.count,
+    selection: c.selection && { ...c.selection, pinned: [] },
+    services: c.services && { ...c.services, pins: [], hidden: [] },
+    bilingual: c.bilingual,
   }
 }
 export function searchSights(q: string, lang: Lang): Place[] {

@@ -1,3 +1,7 @@
+import { selectPlaces, type Selection, type Rating } from './ranking'
+import { practical, type ServicePack, type Service, type ServiceSettings } from './services'
+import { getServices } from './mobility'
+import type { Trip, TripSettings } from './trip'
 import type { Raw, Label } from './tile.worker'
 import { type View, type Projection, type Coord, inv, clamp, distance } from './geo'
 import { sights, type Sight } from './sights'
@@ -40,7 +44,15 @@ export const layers = [
 export type Layer = (typeof layers)[number]
 export type Template = (typeof templates)[number]
 export type Theme = (typeof styles)[number]
+export type Edit = { name?: string; note?: string; minutes?: number; day?: number; required?: boolean }
 export type Item = {
+  rating?: Rating
+  service?: Service
+  minutes?: number
+  required?: boolean
+  day?: number
+  note?: string
+  altName?: string
   lon: number
   lat: number
   id: string
@@ -57,6 +69,13 @@ export type Item = {
   color?: string
 }
 export type Config = {
+  selection?: Selection
+  services?: ServiceSettings
+  trip?: TripSettings
+  itinerary?: Trip
+  activeDay?: number
+  edits?: Record<string, Edit>
+  bilingual?: boolean
   place: Place
   view: View
   template: Template
@@ -149,6 +168,8 @@ export type Tile = {
 }
 export type Scene = {
   tiles: Tile[]
+  mobility?: ServicePack
+  mobilityError?: boolean
   transport?: Overlay
   hiking?: Overlay
   reg?: Region
@@ -268,6 +289,13 @@ export async function loadScene(
   const online = jobs.some((j) => !j.local)
   let missed = 0,
     done = 0
+  let mobilityError = false
+  const supplemental = reg
+    ? getServices(reg.id).catch(() => {
+        mobilityError = true
+        return undefined
+      })
+    : undefined
   const packs = Promise.all([
     overlay(reg, 'transport').catch(() => {
       missed++
@@ -297,7 +325,8 @@ export async function loadScene(
   await Promise.all(Array.from({ length: 4 }, read))
   const [transport, hiking] = await packs
   tiles.sort((a, b) => a.y - b.y || a.x - b.x)
-  return { tiles, transport, hiking, reg, online, missed }
+  const mobility = await supplemental
+  return { tiles, transport, hiking, reg, online, missed, mobility, mobilityError }
 }
 export function points(scene: Scene, v: View) {
   const all: ScenePt[] = []
@@ -348,10 +377,34 @@ export function prioritize(s: Pick<Sight, 'type'> | { type: string }, template: 
   if (template === 'holiday' && s.type === 'beach') return 20
   return 0
 }
+const facilities: Record<string, string> = {
+  bus_stop: 'autobusová zastávka|bus stop',
+  station: 'stanice|station',
+  stop: 'zastávka|stop',
+  tram_stop: 'tramvajová zastávka|tram stop',
+  bus: 'autobusová zastávka|bus stop',
+  subway: 'metro|metro',
+  railway: 'železniční zastávka|railway stop',
+  restaurant: 'restaurace|restaurant',
+  cafe: 'kavárna|café',
+  bakery: 'pekárna|bakery',
+  hotel: 'hotel|hotel',
+  lodging: 'ubytování|accommodation',
+  pharmacy: 'lékárna|pharmacy',
+  information: 'informace|information',
+  atm: 'bankomat|ATM',
+  hospital: 'nemocnice|hospital',
+  parking: 'parkování|parking',
+  grocery: 'potraviny|groceries',
+  shelter: 'přístřešek|shelter',
+}
 function asItem(p: ScenePt, lang: Lang, scene: Scene): Item {
   const name = lang === 'cs' ? p.cs : p.en,
     type = kinds[p.sub] ? p.sub : p.cls
-  const desc = kinds[type]?.split('|')[lang === 'cs' ? 0 : 1] || p.sub.replaceAll('_', ' ') || type
+  const desc =
+    (kinds[type] || facilities[p.sub] || facilities[type])?.split('|')[lang === 'cs' ? 0 : 1] ||
+    p.sub.replaceAll('_', ' ') ||
+    type
   return {
     id: 'osm' + (p.id ?? p.lon + '-' + p.lat),
     lon: p.lon,
@@ -382,6 +435,7 @@ export function nearStop(p: Pick<Item, 'lon' | 'lat'>, stops: Item[], lang: Lang
         (near.description ? ' · ' + near.description : '')
     : undefined
 }
+const nameDiff = (a: string, b: string) => b && a.toLowerCase() !== b.toLowerCase()
 export function placesFor(c: Config, scene: Scene) {
   const cs = c.lang === 'cs',
     v = c.view,
@@ -414,7 +468,7 @@ export function placesFor(c: Config, scene: Scene) {
       if (wanted(stop ? 'transit' : 'hiking')) extras.push(it)
     }
   }
-  const possible: { item: Item; score: number }[] = []
+  const possible: { item: Item; rank: number; aliases: string[] }[] = []
   for (const p of all) {
     const group: Layer | undefined = ['restaurant', 'cafe', 'bar', 'fast_food', 'bakery', 'beer'].includes(
       p.cls,
@@ -422,17 +476,7 @@ export function placesFor(c: Config, scene: Scene) {
       ? 'food'
       : ['lodging', 'campsite', 'hotel'].includes(p.cls)
         ? 'hotel'
-        : [
-              'pharmacy',
-              'information',
-              'toilets',
-              'atm',
-              'drinking_water',
-              'hospital',
-              'parking',
-              'grocery',
-              'shelter',
-            ].includes(p.cls)
+        : ['pharmacy', 'information', 'atm', 'hospital', 'parking', 'grocery', 'shelter'].includes(p.cls)
           ? 'service'
           : !scene.transport && ['railway', 'bus'].includes(p.cls)
             ? 'transit'
@@ -442,69 +486,28 @@ export function placesFor(c: Config, scene: Scene) {
       if (group === 'transit' && p.name) stops.push(it)
       if (wanted(group)) extras.push(it)
     }
-    if (!p.name || !(kinds[p.sub] || kinds[p.cls])) continue
+    const food = c.selection?.profiles.includes('food') && ['restaurant', 'cafe', 'bakery'].includes(p.cls)
+    if (!p.name || !(kinds[p.sub] || kinds[p.cls] || food)) continue
     const d = distance(v, p)
     if (d > v.radius) continue
     const item = asItem(p, c.lang, scene)
-    const score =
-      prioritize(item, c.template) +
-      (['castle', 'museum', 'monument', 'viewpoint', 'peak'].includes(item.type) ? 7 : 0) +
-      10 / (1 + p.rank) -
-      (d / v.radius) * 5
-    possible.push({ item, score })
+    if (c.bilingual && nameDiff(item.name, p.name)) item.altName = p.name
+    possible.push({ item, rank: p.rank, aliases: [p.name, p.cs, p.en] })
   }
-  const selected: Item[] = []
-  if (wanted('sights')) {
-    const authored = sights
-      .filter((p) => distance(v, p) <= v.radius)
-      .sort((a, b) => prioritize(b, c.template) - prioritize(a, c.template))
-    const candidates: Item[] = authored.map((p) => ({
+  extras.push(...practical(c, scene, all, stops))
+  const authored = sights
+    .filter((p) => distance(v, p) <= v.radius)
+    .map((p) => ({
       ...p,
       source: p.url.includes('wikidata') ? 'Wikidata' : 'OpenStreetMap',
       name: cs ? p.name : p.en,
       description: cs ? p.csText : p.enText,
+      altName: c.bilingual && nameDiff(p.name, p.en) ? (cs ? p.en : p.name) : undefined,
+      aliases: [p.name, p.en],
     }))
-    const aliases = new Map<string, Sight[]>()
-    function norm(s: string) {
-      return s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim()
-    }
-    for (const point of authored)
-      for (const name of [point.name, point.en]) {
-        const k = norm(name)
-        aliases.set(k, [...(aliases.get(k) || []), point])
-      }
-    const raw = new Map(all.map((p) => [p.id, p]))
-    for (const { item } of possible.sort((a, b) => b.score - a.score)) {
-      const poi = raw.get(Number(item.id.slice(3)))
-      if (
-        [item.name, poi?.en, poi?.name].some(
-          (name) => name && aliases.get(norm(name))?.some((a) => distance(a, item) < 600),
-        )
-      )
-        continue
-      candidates.push(item)
-    }
-    for (const id of c.order.slice().reverse()) {
-      const i = candidates.findIndex((it) => it.id === id)
-      if (i > 0) candidates.unshift(...candidates.splice(i, 1))
-    }
-    const consumed: Item[] = []
-    for (const it of candidates) {
-      if (
-        consumed.some(
-          (s) =>
-            s.id === it.id ||
-            distance(s, it) < (it.id.startsWith('osm') ? 65 : 12) ||
-            (s.name.toLowerCase() === it.name.toLowerCase() && distance(s, it) < 600),
-        )
-      )
-        continue
-      consumed.push(it)
-      if (!c.hidden.includes(it.id)) selected.push(it)
-      if (selected.length >= c.count) break
-    }
-  }
-  const final = [...selected, ...c.custom]
+  const { selected, catalog } = selectPlaces(c, authored, possible)
+  const applyEdits = (it: Item) => (c.edits?.[it.id] ? { ...it, ...c.edits[it.id] } : it)
+  const final = [...(wanted('sights') ? selected : []), ...c.custom].map(applyEdits)
   if (c.order.length) {
     const rank = new Map(c.order.map((id, i) => [id, i]))
     final.sort((a, b) => (rank.get(a.id) ?? 1000) - (rank.get(b.id) ?? 1000))
@@ -514,5 +517,5 @@ export function placesFor(c: Config, scene: Scene) {
     number: i + 1,
     transit: wanted('transit') ? nearStop(it, stops, c.lang) : undefined,
   }))
-  return { list, extras, stops }
+  return { list: c.itinerary?.selection ?? list, extras, stops, catalog: catalog.map(applyEdits) }
 }
