@@ -1,4 +1,5 @@
 import type { Region } from './data'
+import { getMobilityIndex } from './mobility'
 
 type Progress = (done: number, total: number) => void
 type Job = { type: 'list' } | { type: 'warm'; urls: string[] } | { type: 'download' | 'remove'; id: string }
@@ -122,4 +123,33 @@ export async function downloadRegion(r: Region, progress: Progress, signal: Abor
 
 export async function removeRegion(r: Region): Promise<void> {
   return send<void>(await service(), { type: 'remove', id: r.id })
+}
+
+// Use the same manifests as the release worker. This measures the full uncompressed
+// regional files, regardless of earlier visits or HTTP compression.
+export async function packageDetails() {
+  const [response, packs] = await Promise.all([
+    fetch(import.meta.env.BASE_URL + 'data/v1/manifest.json', { signal: AbortSignal.timeout(15000) }),
+    getMobilityIndex(),
+  ])
+  if (!response.ok) throw Error('Missing regional catalog')
+  const { datasets }: { datasets: { region_id: string; file_size: number; layer: string }[] } =
+    await response.json()
+  return Object.fromEntries(
+    Object.entries(packs).map(([id, pack]) => {
+      const rows = datasets.filter((d) => d.region_id === id)
+      const bytes = rows.reduce(
+        (sum, d) => sum + d.file_size,
+        pack.files.graph.bytes + pack.files.services.bytes,
+      )
+      return [id, { bytes, date: pack.date, layers: rows.map((d) => d.layer) }] as const
+    }),
+  )
+}
+
+export async function checkRegionUpdates() {
+  await service()
+  const registration = await navigator.serviceWorker.ready
+  await registration.update()
+  return !!(registration.installing || registration.waiting)
 }

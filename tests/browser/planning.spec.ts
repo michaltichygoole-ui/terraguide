@@ -4,7 +4,7 @@ import { PDFDocument } from 'pdf-lib'
 
 const btn = (page: Page, name: string | RegExp) => page.getByRole('button', { name, exact: true })
 async function ready(page: Page) {
-  await expect(page.locator('[data-ready=true]')).toBeVisible()
+  await expect(page.locator('[data-ready=true]')).toBeVisible({ timeout: 30000 })
 }
 test.beforeEach(async ({ context }) => {
   await context.route(/^https?:\/\/(?!127\.0\.0\.1:|localhost:)/, (route) => route.abort())

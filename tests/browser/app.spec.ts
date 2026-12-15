@@ -230,6 +230,8 @@ test('an explicitly downloaded, unvisited region opens offline and can be remove
   await ready(page)
   await button(page, 'Moje mapy').click()
   const region = page.locator('.record').filter({ hasText: 'Český Krumlov' })
+  await expect(region).toContainText(/[0-9]+(,[0-9]+)? MB/)
+  await expect(region).toContainText('Služby a cesty')
   await region.getByRole('button', { name: 'Stáhnout' }).click()
   await expect(region.getByRole('button', { name: 'Odebrat' })).toBeEnabled()
   await context.setOffline(true)

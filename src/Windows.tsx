@@ -18,7 +18,7 @@ import type { Lang, Config, Item, Region, Scene } from './data'
 import { type Sheet, type Format } from './exporter'
 import { Icon, Toggle, Select, Modal, Button, saveFile, uiText } from './ui'
 import { saveMap, savedMaps, deleteMap, shareLink } from './storage'
-import { offlineRegions, downloadRegion, removeRegion } from './offline'
+import { offlineRegions, downloadRegion, removeRegion, packageDetails, checkRegionUpdates } from './offline'
 import { local } from './destinations'
 import { bundledPlaces } from './search'
 import { pictures } from './draw'
@@ -280,10 +280,21 @@ export function Library({
   const t = uiText(lang),
     [saved, set] = useState<Awaited<ReturnType<typeof savedMaps>>>([]),
     [available, offline] = useState<string[]>([]),
+    [packages, setPackages] = useState<Awaited<ReturnType<typeof packageDetails>>>({}),
+    [free, setFree] = useState<number>(),
+    [report, setReport] = useState(''),
+    [checking, setChecking] = useState(false),
     [progress, tick] = useState(''),
     [error, warn] = useState('')
   const abort = useRef<AbortController | null>(null)
+  const mb = (n: number) => (n / 1e6).toLocaleString(lang, { maximumFractionDigits: 2 }) + ' MB'
   function refresh() {
+    navigator.storage
+      ?.estimate?.()
+      .then(({ quota, usage }) => {
+        if (quota !== undefined && usage !== undefined) setFree(Math.max(0, quota - usage))
+      })
+      .catch(() => {})
     savedMaps()
       .then(set)
       .catch(() => warn(t('Ukládání v tomto prohlížeči není dostupné.', 'Local storage is unavailable.')))
@@ -292,10 +303,45 @@ export function Library({
       .catch(() => {})
   }
   useEffect(() => {
+    if (import.meta.env.PROD && 'serviceWorker' in navigator)
+      packageDetails()
+        .then(setPackages)
+        .catch(() => {})
     refresh()
     return () => abort.current?.abort()
   }, [])
+  async function checkPacks() {
+    setChecking(true)
+    setReport('')
+    try {
+      const changed = await checkRegionUpdates()
+      const complete = await offlineRegions()
+      offline(complete)
+      setReport(
+        t('Úplné balíčky v zařízení', 'Complete packages on device') +
+          ' · ' +
+          complete.length +
+          '. ' +
+          (changed
+            ? t(
+                'Aktualizace se připravuje. Po stažení zavřete všechny karty TerraGuide a znovu otevřete aplikaci.',
+                'Update pending. Once downloaded, close all TerraGuide tabs and reopen the app.',
+              )
+            : t('Aplikace je aktuální.', 'The app is up to date.')),
+      )
+    } catch {
+      setReport(
+        t(
+          'Aktualizace se nepodařilo ověřit. Zkontrolujte připojení.',
+          'Could not check for updates. Check your connection.',
+        ),
+      )
+    } finally {
+      setChecking(false)
+    }
+  }
   async function update(r: Region) {
+    setReport('')
     warn('')
     tick(r.name + '…')
     const ctl = (abort.current = new AbortController())
@@ -370,33 +416,58 @@ export function Library({
             <h3>{t('Oblasti pro použití offline', 'Areas for offline use')}</h3>
             <p>
               {t(
-                'Stáhněte si mapové podklady pro vybranou oblast. Nastavení mapy si uložte samostatně.',
-                'Download map data for a region. Save your personal settings separately.',
+                'Balíček obsahuje výřez mapy, zajímavosti, služby a pěší síť. Pokrytí je částečné. Nastavení výletu uložte zvlášť.',
+                'Each area includes a map, sights, services and a walking network. Coverage is partial. Save trip settings separately.',
               )}
             </p>
+            {free !== undefined && (
+              <small>
+                {t('Odhad volného místa pro web', 'Estimated free site storage')} · {mb(free)}
+              </small>
+            )}
+            <button class="secondary" onClick={checkPacks} disabled={checking || !!progress}>
+              {checking
+                ? t('Ověřuji…', 'Checking…')
+                : t('Ověřit balíčky a aktualizace', 'Check packages and updates')}
+            </button>
+            {report && <p role="status">{report}</p>}
             {progress && (
               <button class="secondary" onClick={() => abort.current?.abort()}>
                 {progress} · {t('Zrušit', 'Cancel')}
               </button>
             )}
-            {regions.map((r) => (
-              <div class="record">
-                <span>{local(bundledPlaces().find((p) => p.id === r.id)!, lang)}</span>
-                <button disabled={!!progress} onClick={() => update(r)}>
-                  {available.includes(r.id) ? (
-                    <>
-                      <Icon i={Trash2} s={15} />
-                      {t('Odebrat', 'Remove')}
-                    </>
-                  ) : (
-                    <>
-                      <Icon i={CloudDownload} />
-                      {t('Stáhnout', 'Download')}
-                    </>
-                  )}
-                </button>
-              </div>
-            ))}
+            {regions.map((r) => {
+              const info = packages[r.id]
+              return (
+                <div class="record">
+                  <span>
+                    {local(bundledPlaces().find((p) => p.id === r.id)!, lang)}
+                    {info && (
+                      <small>
+                        {mb(info.bytes)} · {t('Mapa', 'Map')} {r.source_updated_at}
+                        <br />
+                        {t('Služby a cesty', 'Services and paths')} {info.date}
+                        {info.layers.includes('transport') && ' · PID'}
+                        {info.layers.includes('hiking') && t(' · turistika', ' · hiking')}
+                      </small>
+                    )}
+                  </span>
+                  <button disabled={!!progress || checking} onClick={() => update(r)}>
+                    {available.includes(r.id) ? (
+                      <>
+                        <Icon i={Trash2} s={15} />
+                        {t('Odebrat', 'Remove')}
+                      </>
+                    ) : (
+                      <>
+                        <Icon i={CloudDownload} />
+                        {t('Stáhnout', 'Download')}
+                      </>
+                    )}
+                  </button>
+                </div>
+              )
+            })}
           </>
         )}
       </div>

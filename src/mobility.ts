@@ -1,6 +1,15 @@
 import type { ServicePack } from './services'
 
-type Index = Record<string, { date: string; services: number; nodes: number; edges: number }>
+type Index = Record<
+  string,
+  {
+    date: string
+    services: number
+    nodes: number
+    edges: number
+    files: Record<'services' | 'graph', { bytes: number }>
+  }
+>
 let index: Promise<Index> | undefined
 const packs = new Map<string, Promise<ServicePack>>()
 async function load<T>(name: string): Promise<T> {
