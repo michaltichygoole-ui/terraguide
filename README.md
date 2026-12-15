@@ -49,6 +49,7 @@ npm run dev
 
 Open the address printed by Vite. To test offline behavior, run `npm run build` and `npm run preview` on localhost. Run `npm test` for the application unit tests. The full checks also use Python 3.12 and Playwright.
 
+- [Architecture and extension points](docs/architecture.md) · [Measured performance](docs/operations.md#measured-performance)
 - [Build, test, deploy to GitHub Pages and roll back](docs/operations.md)
 - [Render maps from the command line or GitHub Actions](docs/batch.md)
 - [Add a region](docs/data.md) · [Process GTFS and hiking routes](docs/transport.md) · [Check attraction sources](docs/attractions.md)

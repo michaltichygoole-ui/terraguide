@@ -23,3 +23,11 @@
 ### Known limits
 
 Regional packages cover selected rectangles. Additional interactive map views depend on online tile availability. PDF maps embed raster cartography. Live departures, pedestrian routing, elevation contours and multi-sheet atlases remain outside this version.
+
+### Next tasks
+
+1. Review the [scheduled data updates](docs/data.md) before the PID snapshot expires. Compare a known stop and line in both covered areas, refresh the dated sample maps and validate the new catalog.
+2. Expand [offline coverage](docs/offline.md) with a Brno package and check a wide print view offline. Measure the storage and bandwidth costs before adding larger Czech areas. Test downloads and 300 DPI export on physical Android and iOS devices.
+3. Extract the Czech and English string pairs into locale catalogs. Check missing keys, supported fonts and long labels in the editor and guide before accepting further translations.
+4. Add licensed elevation data and test contours against known elevations in Krkonoše. Build route-based itineraries from a walkable network, including tests for disconnected paths and access restrictions.
+5. Add a vector output mode and a shared scale across overlapping atlas sheets. Verify the sheet index, edge labels, credits and memory use with large-format print fixtures.

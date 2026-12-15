@@ -49,6 +49,7 @@ npm run dev
 
 Otevřete adresu, kterou vypíše Vite. Pro ověření režimu offline spusťte `npm run build` a poté `npm run preview` na localhostu. Příkaz `npm test` spustí jednotkové testy aplikace. Úplná kontrola využívá také Python 3.12 a Playwright.
 
+- [Architektura aplikace](docs/architecture.md) · [Naměřený výkon](docs/operations.md#measured-performance)
 - [Sestavení, testování, publikace na GitHub Pages a návrat k předchozí verzi](docs/operations.md)
 - [Dávkové generování z příkazové řádky nebo přes GitHub Actions](docs/batch.md)
 - [Přidání oblasti](docs/data.md) · [Zpracování GTFS a turistických tras](docs/transport.md) · [Zdroje popisů památek](docs/attractions.md)

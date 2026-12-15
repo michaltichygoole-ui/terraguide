@@ -72,6 +72,23 @@ gh pr create --base main --head restore-terraguide --fill
 
 Verify the new deployment SHA on a fresh browser session. Existing tabs can still use the previous service worker. Open the app online, close all tabs for the site and reopen it to let the new worker take control. Updates include the current versions of previously downloaded regional packs.
 
+## Measured performance
+
+The [first public build](https://github.com/michaltichygoole-ui/terraguide/commit/e4597946b80185fafd9df1d92e52603eb450a1c7) was measured on GitHub Pages using headless Chromium 156 on Linux, Czech locale and an unthrottled network. Three new Playwright browser contexts opened the default Prague map at 1270 × 802 CSS pixels. Each context started with empty site storage. DNS, connection and CDN caches may have been warm. These wall-clock times include browser automation overhead.
+
+| Action | Median | Range |
+| --- | ---: | ---: |
+| Start navigation to visible destination field | 0.83 s | 0.82–1.55 s |
+| Start navigation to ready Prague map | 1.78 s | 1.76–2.84 s |
+| Open export dialog to visible preview | 0.94 s | 0.75–1.12 s |
+| Request A4 PDF at 300 DPI to completed download | 1.45 s | 1.22–1.47 s |
+
+One additional run used Chromium touch emulation at 390 × 844 CSS pixels and a device scale factor of 2. The map took 2.41 s and the PDF took 1.42 s. This checks the mobile layout on the same host. Physical phones can have different memory limits and CPU speeds. In a separate offline check, Český Krumlov opened in a new tab in 1.42 s after downloading the region and disabling network access.
+
+To repeat the measurements, use the selectors in the [editor tests](../tests/browser/app.spec.ts) and [export tests](../tests/browser/export.spec.ts). Start a monotonic timer before navigation. Record the first visible destination field and the first visible element matching `[data-ready=true]` relative to that start. Time the export click until the dialog canvas appears, then the download click until the file is available on disk. Keep the 1.5 km radius, ten sights and default print settings. Report the browser, viewport, connection, revision and sample count alongside results. Repeated local tests can run against the production preview without contacting remote map providers.
+
+The initial build contains 110.85 MB of static files. The service worker installs 39 shared files totaling 3.84 MB before compression. Regional map files load on demand. Downloading all regional packages is optional. The sample PDFs and images stay outside the installation cache.
+
 ## Capacity and cost
 
 [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) checked on 14 December 2026 specify the following.
