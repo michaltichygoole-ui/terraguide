@@ -56,3 +56,18 @@ python -m scripts.mobility.validate "$stage"
 ```
 
 With `--base`, the builder validates the previous release, checks selected source hashes, rejects older dates, reuses unchanged areas and verifies the full staged index. Add `--force` when extraction logic changes. To build all regions from scratch, supply every input archive and omit `--regions` and `--base`. Run the validator on the complete result. Review differences in counts, sample locations, access, routing and attribution before replacing files on a development branch. Keep the previous deployment during review and on any failure. A failed stage can be discarded. Validate the built site with `python -m scripts.mobility.validate dist/mobility` before deployment. No upstream PBF or personal route belongs in the published files.
+
+## Automatic refresh and review
+
+The [supplement workflow](../.github/workflows/refresh-supplements.yml) prepares fresh service records and walking graphs on the 6th and 20th of each month at 03:37 UTC. The [refresh script](../scripts/refresh.py) fetches each official PBF once per run, including archives shared by multiple areas. It caps downloads at 384 MiB per archive and requires 4 GiB of staging space for all regions. The builder reuses validated packs with unchanged inputs. A source change for one region rebuilds both services and paths against the same snapshot.
+
+Use **Actions → Review walking networks, services, ranking and contours → Run workflow** to choose a layer.
+
+- **check** validates the committed packs and application without fetching geographic sources.
+- **mobility** accepts a single region ID such as `prague` or `all`. Enable **force** to rebuild unchanged inputs after an extraction change.
+- **ranking** refreshes [Wikidata and English Wikipedia page views](ranking.md#scheduled-evidence-updates) for the full catalogue.
+- **contours** rebuilds the Krkonoše lines using the [pinned elevation tile](../scripts/contours.py). This also runs quarterly on January, April, July and October 8 at 03:43 UTC. A changed source digest stops the build until a maintainer reviews the new tile and updates its provenance.
+
+For a local network refresh, run `python -m scripts.refresh mobility --region prague` at the repository root with the tools above. Output goes to `generated/supplement-review/`. Move a previous review folder before creating a new one. The local command leaves the current map data untouched. For Rome, Barcelona, Paris, Vienna, London, Tokyo and Sal, the same source archive also supplies walking routes and guideposts. The updater clips complete ways with osmium, filters route relations and guideposts and refuses empty route collections. If the review includes files under `public/data/v1/hiking/`, apply them on the review branch and run `python scripts/build_data/update.py --index` and `python scripts/build_data/validate.py` before committing the data and catalog together.
+
+Actions applies the candidate in a temporary checkout, validates the packs, tests and builds the app and reports service counts. Only successful runs with changed files upload a seven-day review artifact. Its `review.json` lists the base commit and SHA-256 digest of each changed file. Review the delta against that commit on a development branch. Verify dates, counts and example routes, refresh the [coverage table](data-coverage.md) if needed and follow the [normal publication checks](operations.md). The workflow has read-only repository access. Failures leave the deployed snapshot in place. Interactive tile providers are outside this refresh.

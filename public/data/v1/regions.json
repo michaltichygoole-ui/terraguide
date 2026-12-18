@@ -149,7 +149,8 @@
       "coverage_status": "partial",
       "layers": [
         "tiles",
-        "attractions"
+        "attractions",
+        "hiking"
       ]
     },
     {
@@ -178,7 +179,8 @@
       "coverage_status": "partial",
       "layers": [
         "tiles",
-        "attractions"
+        "attractions",
+        "hiking"
       ]
     },
     {
@@ -207,7 +209,8 @@
       "coverage_status": "partial",
       "layers": [
         "tiles",
-        "attractions"
+        "attractions",
+        "hiking"
       ]
     },
     {
@@ -236,7 +239,8 @@
       "coverage_status": "partial",
       "layers": [
         "tiles",
-        "attractions"
+        "attractions",
+        "hiking"
       ]
     },
     {
@@ -265,7 +269,8 @@
       "coverage_status": "partial",
       "layers": [
         "tiles",
-        "attractions"
+        "attractions",
+        "hiking"
       ]
     },
     {
@@ -323,7 +328,8 @@
       "coverage_status": "partial",
       "layers": [
         "tiles",
-        "attractions"
+        "attractions",
+        "hiking"
       ]
     },
     {
@@ -352,7 +358,8 @@
       "coverage_status": "partial",
       "layers": [
         "tiles",
-        "attractions"
+        "attractions",
+        "hiking"
       ]
     },
     {

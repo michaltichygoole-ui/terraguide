@@ -4,12 +4,16 @@ The app loads individual GeoJSON files from `public/data/v1/transport` and `publ
 
 ## Sources and interpretation
 
-| Layer | Areas in the first release | Source and provenance |
+| Layer | Map windows | Source and provenance |
 | --- | --- | --- |
 | Public transport | Prague and Karlštejn | [ROPID’s PID GTFS feed](https://data.pid.cz/PID_GTFS.zip), [published terms](https://pid.cz/o-systemu/opendata/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The map uses filtered and grouped stop points, line lists and local segments of selected shapes. Credit **ROPID · PID GTFS (modified) · CC BY 4.0**. |
 | Walking routes | Prague, Karlštejn, Český Krumlov and the Czech side of the Krkonoše area | [Geofabrik regional PBFs](https://download.geofabrik.de/europe/czech-republic/), **© OpenStreetMap contributors**, [ODbL 1.0](https://www.openstreetmap.org/copyright). The extracted databases in `hiking/` retain ODbL 1.0. |
+| Walking routes | Rome, Barcelona, Vienna, Paris, Tokyo, London and Sal | [OpenStreetMap extracts](mobility.md) via OpenStreetMap Italia, BBBike and Geofabrik. ODbL 1.0. |
+| Online hiking tiles | Worldwide, subject to OSM coverage and provider availability | [Waymarked Trails](https://hiking.waymarkedtrails.org/) · [CC BY-SA 3.0 DE](https://creativecommons.org/licenses/by-sa/3.0/de/). |
 
-Keep both attributions when both sources appear. The databases are distributed as separate files. The application code license does not relicense these data.
+The interactive map requests transparent XYZ tiles from `https://tile.waymarkedtrails.org/hiking/{z}/{x}/{y}.png`. It draws the tiles above the basemap and below place symbols and labels. It limits concurrency to four requests, drops superseded requests and reuses recent images. Local OSM extracts fill gaps on failures and provide the printable hiking layer. See [terms](../DATA_LICENSES.md) and [privacy](../PRIVACY.md).
+
+Keep the credits for each displayed source. The databases are distributed as separate files. The application code license does not relicense these data.
 
 **Transit.** The original bundled PID feed covers service days **14–27 December 2026** in Europe/Prague. Check the current `metadata.valid_from` and `metadata.valid_until` after refreshing. The line list is the union across that interval, including exceptions and temporary services. For departure times, diversions and up-to-date connections use [PID](https://pid.cz/). After expiration read the snapshot as historical coverage.
 
@@ -56,7 +60,7 @@ Inspect the staged GeoJSON, service dates and a known stop. If correct, place it
 
 ## Processing an existing local PBF
 
-For Czech Geofabrik extracts, name input files after the source slug. The extractor reads the actual OSM replication timestamp from each header. For a merged window it records every input hash and uses the oldest timestamp. Extend `GROUPS` in `scripts/transport/refresh.py` when adding an automated Czech region. For international sources, replace the Czech URL construction and provider metadata before running.
+For Czech Geofabrik extracts, name input files after the source slug. The extractor reads the actual OSM replication timestamp from each header. For a merged window it records every input hash and uses the oldest timestamp. Extend `GROUPS` in `scripts/transport/refresh.py` when adding an automated Czech region. The seven international extracts use the [mobility refresh](mobility.md) and its verified source metadata. The commands below apply to the Czech extracts.
 
 ```sh
 python -m scripts.transport.hiking --regions prague karlstejn --pbf /tmp/stredocesky.osm.pbf

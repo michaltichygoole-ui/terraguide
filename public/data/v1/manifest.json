@@ -1036,6 +1036,31 @@
     },
     {
       "schema_version": "1.0",
+      "dataset_version": "1041f407905dbb16",
+      "layer": "hiking",
+      "region_id": "rome",
+      "bounding_box": [
+        12.43652344,
+        41.86956083,
+        12.52441406,
+        41.9349765
+      ],
+      "source": "https://osmit-estratti.wmcloud.org/output/pbf/province/058_Roma_Capitale.osm.pbf",
+      "license": "ODbL 1.0",
+      "attribution": "© OpenStreetMap contributors · OpenStreetMap Italia · ODbL 1.0",
+      "generated_at": "2026-12-18T15:20:49Z",
+      "source_updated_at": "2026-12-13T18:56:26Z",
+      "published_at": null,
+      "feature_count": 1241,
+      "file_size": 633696,
+      "checksum": "1041f407905dbb1635e326a5915ec0713e8dd9d80dad35e24275ea10f5bbb7d7",
+      "coverage_status": "partial",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "path": "hiking/rome.geojson"
+    },
+    {
+      "schema_version": "1.0",
       "dataset_version": "20261122_124456_pt",
       "layer": "tiles",
       "region_id": "paris",
@@ -1230,6 +1255,31 @@
     },
     {
       "schema_version": "1.0",
+      "dataset_version": "7503c54ccc9362e1",
+      "layer": "hiking",
+      "region_id": "paris",
+      "bounding_box": [
+        2.28515625,
+        48.82133255,
+        2.39501953,
+        48.89361536
+      ],
+      "source": "https://download.bbbike.org/osm/bbbike/Paris/Paris.osm.pbf",
+      "license": "ODbL 1.0",
+      "attribution": "© OpenStreetMap contributors · BBBike · ODbL 1.0",
+      "generated_at": "2026-12-18T15:21:08Z",
+      "source_updated_at": "2026-12-12T00:00:00Z",
+      "published_at": null,
+      "feature_count": 3066,
+      "file_size": 1314020,
+      "checksum": "7503c54ccc9362e18e3e22eb963988584dd08554ea37ce7b8ec47512f574ee70",
+      "coverage_status": "partial",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "path": "hiking/paris.geojson"
+    },
+    {
+      "schema_version": "1.0",
       "dataset_version": "20261122_124456_pt",
       "layer": "tiles",
       "region_id": "barcelona",
@@ -1379,6 +1429,31 @@
     },
     {
       "schema_version": "1.0",
+      "dataset_version": "55fc0771b4845c72",
+      "layer": "hiking",
+      "region_id": "barcelona",
+      "bounding_box": [
+        2.13134766,
+        41.36031866,
+        2.21923828,
+        41.4262532
+      ],
+      "source": "https://download.bbbike.org/osm/bbbike/Barcelona/Barcelona.osm.pbf",
+      "license": "ODbL 1.0",
+      "attribution": "© OpenStreetMap contributors · BBBike · ODbL 1.0",
+      "generated_at": "2026-12-18T15:20:55Z",
+      "source_updated_at": "2026-12-12T00:00:00Z",
+      "published_at": null,
+      "feature_count": 1106,
+      "file_size": 497810,
+      "checksum": "55fc0771b4845c72da99057e6914bcfa187572b3a1d52cf907b492253486777b",
+      "coverage_status": "partial",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "path": "hiking/barcelona.geojson"
+    },
+    {
+      "schema_version": "1.0",
       "dataset_version": "20261122_124456_pt",
       "layer": "tiles",
       "region_id": "vienna",
@@ -1525,6 +1600,31 @@
       "maxzoom": 24,
       "path": "attractions/vienna.json",
       "retrieved_at": "2026-12-14"
+    },
+    {
+      "schema_version": "1.0",
+      "dataset_version": "4facf342a8ee4c56",
+      "layer": "hiking",
+      "region_id": "vienna",
+      "bounding_box": [
+        16.32568359,
+        48.18073851,
+        16.41357422,
+        48.23930899
+      ],
+      "source": "https://download.bbbike.org/osm/bbbike/Wien/Wien.osm.pbf",
+      "license": "ODbL 1.0",
+      "attribution": "© OpenStreetMap contributors · BBBike · ODbL 1.0",
+      "generated_at": "2026-12-18T15:21:14Z",
+      "source_updated_at": "2026-12-12T00:00:00Z",
+      "published_at": null,
+      "feature_count": 962,
+      "file_size": 388615,
+      "checksum": "4facf342a8ee4c56831bab39aec181bc07359e3d6fd8fca44774c112a8f2f844",
+      "coverage_status": "partial",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "path": "hiking/vienna.geojson"
     },
     {
       "schema_version": "1.0",
@@ -1719,6 +1819,31 @@
       "maxzoom": 24,
       "path": "attractions/london.json",
       "retrieved_at": "2026-12-14"
+    },
+    {
+      "schema_version": "1.0",
+      "dataset_version": "9eedc35c2e455205",
+      "layer": "hiking",
+      "region_id": "london",
+      "bounding_box": [
+        -0.17578125,
+        51.46769696,
+        -0.06591797,
+        51.5360856
+      ],
+      "source": "https://download.bbbike.org/osm/bbbike/London/London.osm.pbf",
+      "license": "ODbL 1.0",
+      "attribution": "© OpenStreetMap contributors · BBBike · ODbL 1.0",
+      "generated_at": "2026-12-18T15:21:32Z",
+      "source_updated_at": "2026-12-12T00:00:00Z",
+      "published_at": null,
+      "feature_count": 3055,
+      "file_size": 1283398,
+      "checksum": "9eedc35c2e455205409a57b5fd0e67cae174b1e311dd50f5dc7b5c1c88de7005",
+      "coverage_status": "partial",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "path": "hiking/london.geojson"
     },
     {
       "schema_version": "1.0",
@@ -1945,6 +2070,31 @@
     },
     {
       "schema_version": "1.0",
+      "dataset_version": "dae9adb9172ceecd",
+      "layer": "hiking",
+      "region_id": "sal",
+      "bounding_box": [
+        -23.203125,
+        16.46769475,
+        -22.67578125,
+        16.97274102
+      ],
+      "source": "https://download.geofabrik.de/africa/cape-verde/cape-verde-latest.osm.pbf",
+      "license": "ODbL 1.0",
+      "attribution": "© OpenStreetMap contributors · Geofabrik · ODbL 1.0",
+      "generated_at": "2026-12-18T15:20:50Z",
+      "source_updated_at": "2026-12-14T21:21:21Z",
+      "published_at": null,
+      "feature_count": 3,
+      "file_size": 2322,
+      "checksum": "dae9adb9172ceecd040eb3b72783056014285ab1c36da3f88686cf2e7c0f06cf",
+      "coverage_status": "partial",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "path": "hiking/sal.geojson"
+    },
+    {
+      "schema_version": "1.0",
       "dataset_version": "20261122_124456_pt",
       "layer": "tiles",
       "region_id": "tokyo",
@@ -2111,6 +2261,31 @@
       "maxzoom": 24,
       "path": "attractions/tokyo.json",
       "retrieved_at": "2026-12-14"
+    },
+    {
+      "schema_version": "1.0",
+      "dataset_version": "bc212b0afbc0071f",
+      "layer": "hiking",
+      "region_id": "tokyo",
+      "bounding_box": [
+        139.72412109,
+        35.63944107,
+        139.81201172,
+        35.72867704
+      ],
+      "source": "https://download.bbbike.org/osm/bbbike/Tokyo/Tokyo.osm.pbf",
+      "license": "ODbL 1.0",
+      "attribution": "© OpenStreetMap contributors · BBBike · ODbL 1.0",
+      "generated_at": "2026-12-18T15:21:22Z",
+      "source_updated_at": "2026-12-12T00:00:00Z",
+      "published_at": null,
+      "feature_count": 1143,
+      "file_size": 439288,
+      "checksum": "bc212b0afbc0071f5931e216dc00a6653a08741eee84e008aadb9f58e340f6a3",
+      "coverage_status": "partial",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "path": "hiking/tokyo.geojson"
     },
     {
       "schema_version": "1.0",

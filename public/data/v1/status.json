@@ -114,6 +114,13 @@
       "valid_until": null
     },
     {
+      "region_id": "rome",
+      "layer": "hiking",
+      "coverage_status": "partial",
+      "source_updated_at": "2026-12-13T18:56:26Z",
+      "valid_until": null
+    },
+    {
       "region_id": "paris",
       "layer": "tiles",
       "coverage_status": "partial",
@@ -125,6 +132,13 @@
       "layer": "attractions",
       "coverage_status": "partial",
       "source_updated_at": null,
+      "valid_until": null
+    },
+    {
+      "region_id": "paris",
+      "layer": "hiking",
+      "coverage_status": "partial",
+      "source_updated_at": "2026-12-12T00:00:00Z",
       "valid_until": null
     },
     {
@@ -142,6 +156,13 @@
       "valid_until": null
     },
     {
+      "region_id": "barcelona",
+      "layer": "hiking",
+      "coverage_status": "partial",
+      "source_updated_at": "2026-12-12T00:00:00Z",
+      "valid_until": null
+    },
+    {
       "region_id": "vienna",
       "layer": "tiles",
       "coverage_status": "partial",
@@ -156,6 +177,13 @@
       "valid_until": null
     },
     {
+      "region_id": "vienna",
+      "layer": "hiking",
+      "coverage_status": "partial",
+      "source_updated_at": "2026-12-12T00:00:00Z",
+      "valid_until": null
+    },
+    {
       "region_id": "london",
       "layer": "tiles",
       "coverage_status": "partial",
@@ -167,6 +195,13 @@
       "layer": "attractions",
       "coverage_status": "partial",
       "source_updated_at": null,
+      "valid_until": null
+    },
+    {
+      "region_id": "london",
+      "layer": "hiking",
+      "coverage_status": "partial",
+      "source_updated_at": "2026-12-12T00:00:00Z",
       "valid_until": null
     },
     {
@@ -198,6 +233,13 @@
       "valid_until": null
     },
     {
+      "region_id": "sal",
+      "layer": "hiking",
+      "coverage_status": "partial",
+      "source_updated_at": "2026-12-14T21:21:21Z",
+      "valid_until": null
+    },
+    {
       "region_id": "tokyo",
       "layer": "tiles",
       "coverage_status": "partial",
@@ -209,6 +251,13 @@
       "layer": "attractions",
       "coverage_status": "partial",
       "source_updated_at": null,
+      "valid_until": null
+    },
+    {
+      "region_id": "tokyo",
+      "layer": "hiking",
+      "coverage_status": "partial",
+      "source_updated_at": "2026-12-12T00:00:00Z",
       "valid_until": null
     },
     {

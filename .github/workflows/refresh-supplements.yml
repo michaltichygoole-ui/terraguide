@@ -1,0 +1,99 @@
+name: Review walking networks, services, ranking and contours
+
+on:
+  schedule:
+    - cron: '37 3 6,20 * *'
+    - cron: '41 3 7 * *'
+    - cron: '43 3 8 1,4,7,10 *'
+  workflow_dispatch:
+    inputs:
+      layer:
+        description: Select the data source
+        type: choice
+        required: true
+        default: check
+        options: [check, mobility, ranking, contours]
+      region:
+        description: Mobility region ID or all
+        type: string
+        default: all
+      force:
+        description: Rebuild mobility even when the source hashes match
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: terraguide-supplement-refresh
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      LAYER: >-
+        ${{ inputs.layer || (github.event.schedule == '41 3 7 * *' && 'ranking')
+          || (github.event.schedule == '43 3 8 1,4,7,10 *' && 'contours') || 'mobility' }}
+      REGION: ${{ inputs.region || 'all' }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install OSM extraction tools
+        if: env.LAYER == 'mobility'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends osmium-tool
+          python -m pip install -r scripts/transport/requirements.txt -r scripts/build_data/requirements.txt
+      - name: Install contour tools
+        if: env.LAYER == 'contours'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends gdal-bin
+      - name: Prepare candidate files outside the published tree
+        id: stage
+        if: env.LAYER != 'check'
+        env:
+          FORCE: ${{ inputs.force }}
+        run: |
+          set -euo pipefail
+          args=("$LAYER" --region "$REGION")
+          if [[ "$FORCE" == true ]]; then args+=(--force); fi
+          python -m scripts.refresh "${args[@]}"
+      - name: Apply proposed changes in the disposable checkout only
+        if: steps.stage.outputs.changed == 'true'
+        run: |
+          if [[ "$LAYER" == mobility ]]; then
+            cp -R generated/supplement-review/public/. public/
+            python scripts/build_data/update.py --index
+            python scripts/build_data/validate.py
+            python -m unittest discover -s tests/transport
+          else
+            cp generated/supplement-review/src/*.json src/
+          fi
+      - name: Verify the full snapshot and application
+        run: |
+          python -m scripts.mobility.validate
+          python -m unittest discover -s tests/data -p test_mobility.py
+          npm ci
+          npm test
+          npm run build
+          node scripts/count-services.mjs >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload validated changes for review
+        if: steps.stage.outputs.changed == 'true'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: terraguide-${{ env.LAYER }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: generated/supplement-review/
+          if-no-files-found: error
+          retention-days: 7

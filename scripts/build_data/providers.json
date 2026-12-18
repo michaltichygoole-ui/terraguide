@@ -25,15 +25,51 @@
   },
   {
     "name": "Geofabrik",
-    "url": "https://download.geofabrik.de/europe/czech-republic.html",
+    "url": "https://download.geofabrik.de/",
     "layers": ["hiking"],
     "type": "OpenStreetMap regional extracts",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors via Geofabrik",
     "redistribution": "Credit contributors and share adapted databases under ODbL.",
-    "coverage": "Selected regions in Czechia",
+    "coverage": "Selected regions in Czechia and Sal island",
     "limits": "Download once per source update and reuse the extract for each regional build.",
     "status": "snapshot"
+  },
+  {
+    "name": "BBBike",
+    "url": "https://download.bbbike.org/osm/bbbike/",
+    "layers": ["hiking"],
+    "type": "Regional OpenStreetMap extracts",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors via BBBike",
+    "redistribution": "Credit contributors and share adapted databases under ODbL.",
+    "coverage": "Barcelona, London, Paris, Tokyo and Vienna map windows",
+    "limits": "Reuse the mobility archives for the regional trail extracts.",
+    "status": "snapshot"
+  },
+  {
+    "name": "OpenStreetMap Italia",
+    "url": "https://osmit-estratti.wmcloud.org/",
+    "layers": ["hiking"],
+    "type": "Regional OpenStreetMap extract",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors via OpenStreetMap Italia",
+    "redistribution": "Credit contributors and share adapted databases under ODbL.",
+    "coverage": "Rome map window",
+    "limits": "Reuse the mobility archive for the regional trail extract.",
+    "status": "snapshot"
+  },
+  {
+    "name": "Waymarked Trails",
+    "url": "https://hiking.waymarkedtrails.org/",
+    "layers": ["online-hiking"],
+    "type": "Transparent XYZ tiles for the interactive map",
+    "license": "CC-BY-SA-3.0-DE",
+    "attribution": "Map data: © OpenStreetMap contributors | Trails: © Waymarked Trails (CC BY-SA 3.0)",
+    "redistribution": "Credit the authors and retain the applicable share-alike license.",
+    "coverage": "Worldwide where hiking routes are mapped in OpenStreetMap",
+    "limits": "Noncommercial open-source sites, moderate traffic, HTTP caching, correct referrer. No batch or offline downloads in TerraGuide.",
+    "status": "online"
   },
   {
     "name": "ROPID",

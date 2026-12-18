@@ -162,7 +162,8 @@ def build(base, areas, mirrored):
     for provider in sources:
         provider['source_updated_at'] = min(
             (d['source_updated_at'] for d in datasets
-             if d['layer'] in provider['layers'] and d['source_updated_at']), default=None)
+             if d['layer'] in provider['layers'] and d['source_updated_at']
+             and (provider['layers'] != ['hiking'] or d['source'].startswith(provider['url']))), default=None)
     return {
         'manifest.json': dict(schema_version=SCHEMA, checksum_algorithm='SHA-256', datasets=datasets),
         'regions.json': dict(schema_version=SCHEMA, regions=regions),

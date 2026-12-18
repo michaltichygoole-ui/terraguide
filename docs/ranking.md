@@ -33,3 +33,9 @@ node scripts/ranking.mjs "$ENTITIES" "$PAGEVIEWS" 2026-12-15 > ranking-candidate
 ```
 
 After updating the snapshot, run `npm test -- tests/ranking.test.ts tests/sights.test.ts`. Normal builds and map views issue no requests to Wikimedia.
+
+## Scheduled evidence updates
+
+On the 7th of each month at 03:41 UTC the [supplement workflow](../.github/workflows/refresh-supplements.yml) fetches each referenced Wikidata item once, then requests the preceding twelve complete months for eligible English Wikipedia titles. Requests run sequentially with a one-second pause. A rate-limit response stops the job. A missing article or incomplete series leaves readership unknown. A regressing Wikidata revision, malformed retained series or absence of all annual series stops packaging.
+
+Run `python -m scripts.refresh ranking` from the repository root with Python 3.12 and Node.js 24 to prepare the same update locally. The script runs the existing offline compiler. Compare the candidate and the published snapshot, including article identities, designation changes, coverage and score effects. Use the [review process](mobility.md#automatic-refresh-and-review) to promote a checked update. Raw source responses remain in temporary storage. Recalculation of individual scores stays in the browser.
