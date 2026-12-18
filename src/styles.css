@@ -488,6 +488,12 @@ select {
   grid-template-columns: minmax(0, 1.93fr) minmax(0, 1fr);
   gap: 12px;
 }
+.editor .fields > .twofields {
+  grid-template-columns: minmax(0, 1fr) 108px;
+}
+.editor .fields > .twofields > :last-child select {
+  padding-inline: 10px 26px;
+}
 .twofields > * {
   min-width: 0;
 }

@@ -13,7 +13,7 @@ import {
   getRegions,
   templateSettings,
 } from './data'
-import { draw, artworks, palettes } from './draw'
+import { draw, artworks, mapPalette } from './draw'
 import { distance, projection, wrap, type View, type Coord } from './geo'
 import { defaultSelection, parseSelection, type Selection } from './ranking'
 import evidence from './ranking-evidence.json'
@@ -310,7 +310,7 @@ export async function makeDocument(
     if (day.routed && day.tracks.length && (guide || !c.activeDay || c.activeDay === i + 1))
       key.push({ label: (cs ? 'Den ' : 'Day ') + (i + 1), color: dayColor(i + 1) })
   })
-  const cols = palettes[c.theme]
+  const cols = mapPalette(c)
   if (list.length) key.push({ label: layerName(c.lang, 'sights'), color: c.accent, symbol: 'point' })
   key.push(
     { label: cs ? 'Vodní plochy' : 'Water', color: cols[4], visible: () => seen.has('water') },

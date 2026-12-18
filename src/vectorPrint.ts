@@ -19,7 +19,7 @@ import {
 import { Layout } from './cartography'
 import { contourLines, contourInterval, contourCredit } from './contours'
 import { type Config, type Item, type Scene } from './data'
-import { palettes } from './draw'
+import { mapPalette } from './draw'
 import { clamp, niceUnit, projection, type Coord, type Projection } from './geo'
 import { paperSize, type PrintOptions } from './print'
 import { dayColor, glyphInk } from './symbols'
@@ -89,7 +89,7 @@ function pathCommands(d: string) {
 
 type Label = { name: string; alternate?: string; x: number; y: number; rank: number }
 async function geography(doc: PDFDocument, p: Projection, { scene, c, signal }: Options) {
-  const [paper, building, grass, forest, water, street, arterial, edge] = palettes[c.theme]
+  const [paper, building, grass, forest, water, street, arterial, edge] = mapPalette(c)
   const ops = ['1 J 1 j', paint(paper), '0 0 ' + num(p.width) + ' ' + num(p.height) + ' re f']
   const names: Label[] = []
   const thin = clamp(2 / p.mpp, 0.28, 1.1)

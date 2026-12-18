@@ -76,6 +76,39 @@ test('global hiking switch composites tiles, keeps the map and remembers the cho
   await expect(hiking(page)).not.toBeChecked()
 })
 
+test('sharp desktop view paints available trails while a slow tile is still pending', async ({ page }) => {
+  await page.setViewportSize({ width: 1820, height: 965 })
+  const body = await stripe(page)
+  let resume!: () => void
+  const pending = new Promise<void>((resolve) => {
+    resume = resolve
+  })
+  let first = true
+  await page.route(tiles, async (route) => {
+    if (first) {
+      first = false
+      await pending
+    }
+    await route.fulfill({ contentType: 'image/png', headers: { 'Access-Control-Allow-Origin': '*' }, body })
+  })
+  await page.goto('./#rome')
+  await expect(page.locator('.shell')).toHaveAttribute('data-ready', 'true')
+  await hiking(page).click()
+  const credits = page.locator('.credits')
+  try {
+    await expect.poll(() => coverage(page)).toBeGreaterThan(0.02)
+    await expect(credits).toHaveAttribute('data-trails', 'loading')
+    await expect(page.locator('.trail-warning')).toBeHidden()
+    const ratio = await page
+      .locator('.surface canvas')
+      .evaluate((el: HTMLCanvasElement) => el.width / el.clientWidth)
+    expect(ratio).toBe(1)
+  } finally {
+    resume()
+  }
+  await expect(credits).toHaveAttribute('data-trails', 'ready')
+})
+
 test('phone offers local fallback, retry and an offline switch', async ({ page, context }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('./#krkonose')

@@ -3,7 +3,7 @@ import { clamp, niceUnit, type Coord, type Projection } from './geo'
 import { Layout, labelRows } from './cartography'
 import { dayColor, drawIcon, serviceGlyph, glyphInk } from './symbols'
 import type { Label } from './tile.worker'
-import type { TrailFrame } from './trails'
+import { maskSize, type TrailFrame } from './trails'
 import { drawContours } from './contours'
 export const pictures: Record<string, string> = {
   Q193369: 'castle',
@@ -81,17 +81,17 @@ export const palettes: Record<Theme, string[]> = {
     '#2e799d',
   ],
   outdoor: [
-    '#fff8e4',
-    '#ddd6c2',
-    '#d3e6ba',
-    '#96c187',
-    '#a1d6e8',
-    '#fff',
-    '#f9dc88',
-    '#a9a383',
-    '#303f28',
-    '#59563f',
-    '#20729e',
+    '#f7f4e9',
+    '#dfd9ca',
+    '#d5e6bf',
+    '#a9cfa8',
+    '#8ccbdc',
+    '#fffffb',
+    '#f8db95',
+    '#bdb396',
+    '#1e3e32',
+    '#485e4d',
+    '#126688',
   ],
   minimal: [
     '#fafafa',
@@ -159,10 +159,27 @@ export const palettes: Record<Theme, string[]> = {
     '#548497',
   ],
 }
+// Less contrast in the street grid keeps urban paths legible on a busy map.
+const hikingCity = [
+  '#f6f4ed',
+  '#e7e4da',
+  '#daebcd',
+  '#b4d7b4',
+  '#98d2df',
+  '#fffefa',
+  '#f9e3b2',
+  '#d2c9b6',
+  '#1b3c37',
+  '#4b5c59',
+  '#176886',
+]
+export function mapPalette(c: Config) {
+  return c.theme === 'classic' && c.layers.includes('hiking') ? hikingCity : palettes[c.theme]
+}
 type C = CanvasRenderingContext2D
 export type Hit = { x: number; y: number; w: number; h: number; item: Item }
 function drawBase(ctx: C, c: Config, s: Scene, p: Projection) {
-  const [paper, building, grass, forest, water, street, main, edge] = palettes[c.theme]
+  const [paper, building, grass, forest, water, street, main, edge] = mapPalette(c)
   const simple = ['minimal', 'transport'].includes(c.theme)
   const dark = c.theme === 'dark'
   const thin = clamp(3.35 / p.mpp, 0.48, 2.1)
@@ -344,17 +361,21 @@ export function draw(
   ctx.lineCap = 'round'
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
-  const [paper, , , , , , , , ink, streetText, riverText] = palettes[c.theme]
+  const [paper, , , , , , , , ink, streetText, riverText] = mapPalette(c)
   const dark = c.theme === 'dark'
+  const hiking = c.layers.includes('hiking')
   const labels = drawBase(ctx, c, s, p)
   const labelContours =
     c.layers.includes('contours') && s.reg?.id === 'krkonose' ? drawContours(ctx, p, c.theme) : undefined
   if (trails) {
+    ctx.save()
+    ctx.imageSmoothingQuality = 'high'
+    // Adjacent edges share device-pixel boundaries even at fractional zoom.
+    const snap = (n: number) => Math.round(n * dpr) / dpr
     for (const { image, x, y, size } of trails.tiles) {
-      // Adjacent edges share device-pixel boundaries even at fractional zoom.
-      const snap = (n: number) => Math.round(n * dpr) / dpr
       ctx.drawImage(image, snap(x), snap(y), snap(x + size) - snap(x), snap(y + size) - snap(y))
     }
+    ctx.restore()
   }
   lines(ctx, c, s, p, trails)
   const grid = new Layout([p.pad + 1, 1, p.width - 1, p.height - p.bottom - 1])
@@ -560,6 +581,15 @@ export function draw(
       }
     }
   }
+  // The user's numbered visits and pinned services have priority over
+  // waymarks. Keep incidental stops and automatic labels clear of them.
+  if (trails) {
+    for (const tile of trails.tiles) {
+      const unit = tile.size / maskSize
+      for (const { x, y, width } of tile.marks)
+        grid.block(tile.x + x * unit - 2, tile.y + y * unit - 2, width * unit + 4, unit + 4)
+    }
+  }
   const all = c.template === 'transit' || c.theme === 'transport'
   const extraGrid = new Layout(grid.frame)
   const used = new Set<string>()
@@ -590,15 +620,16 @@ export function draw(
       practical = it.group === 'practical'
     if (!all && transport && s.reg?.id === 'prague' && !metro) continue
     if (transport && used.has(it.name) && !all) continue
+    const secondary = hiking && !all && transport && !metro
     const wc = it.type === 'toilets'
     const r = Math.max(
       practical ? 9 : 6,
-      (wc ? 12 : practical ? 10 : metro ? 9.5 : post ? 7.5 : all ? 6.2 : 8.5) * factor,
+      (wc ? 12 : practical ? 10 : metro ? 9.5 : post ? 7.5 : all ? 6.2 : secondary ? 7.8 : 8.5) * factor,
     )
     if (!visible(x, y, r + 2)) continue
     // Wider spacing at overview scales automatically thins clusters of
     // benches, shops and stops. A zoomed-in map can reveal individual objects.
-    const baseGap = wc ? 30 : practical ? 38 : metro ? 24 : post ? 18 : all ? 14 : 31
+    const baseGap = wc ? 30 : practical ? 38 : metro ? 24 : post ? 26 : all ? 14 : secondary ? 53 : 31
     const scaleGap = p.mpp * (it.type === 'bench' ? 6 : practical ? 3.6 : 1.7)
     const space = Math.max(2 * r + 4, Math.min(68, baseGap + scaleGap) * separation)
     if (
@@ -608,7 +639,7 @@ export function draw(
       continue
     grid.block(x - r - 2, y - r - 2, 2 * r + 4, 2 * r + 4)
     used.add(it.name)
-    drawIcon(ctx, it, x, y, r, mono)
+    drawIcon(ctx, it, x, y, r, mono, secondary)
     hits.push({ x, y, w: 2 * r + 4, h: 2 * r + 4, item: it })
     if (!c.layers.includes('labels') || (!all && !post && p.mpp > 1.3) || (!all && transport)) continue
     if (!it.name || it.name.length >= 36 || (practical && !it.service?.name)) continue
@@ -639,7 +670,7 @@ export function draw(
       print ? 10.6 : 10,
       (area ? 14.1 : water ? 15.6 : priority(l) === 2 ? 10.9 : 10.1) * factor,
     )
-    const space = area ? 2.65 : water ? 2 : 0.05
+    const space = area ? (hiking ? 1.8 : 2.65) : water ? 2 : 0.05
     const angle = l.angle
     const txt = area ? name.toUpperCase() : name
     const len = textWidth(txt, size, area ? 660 : water ? 600 : 510, space, water) + 5
@@ -655,7 +686,7 @@ export function draw(
     )
       continue
     seen.add(name)
-    ctx.globalAlpha = area ? 0.81 : water ? 0.98 : 0.89
+    ctx.globalAlpha = hiking ? 0.96 : area ? 0.81 : water ? 0.98 : 0.89
     outlined(
       txt,
       x,

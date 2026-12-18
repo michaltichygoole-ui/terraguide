@@ -130,23 +130,24 @@ export function drawIcon(
   y: number,
   r: number,
   mono = false,
+  secondary = false,
 ) {
   ctx.save()
   ctx.translate(x, y)
   ctx.scale(r / 10, r / 10)
   ctx.lineCap = 'round'
   ctx.lineJoin = 'round'
-  const color = mono ? '#202020' : serviceColor(item)
-  ctx.fillStyle = color
-  ctx.strokeStyle = '#fff'
-  ctx.lineWidth = 1.65
+  const color = mono ? '#202020' : secondary ? '#39698b' : serviceColor(item)
+  ctx.fillStyle = secondary ? '#ffffff' : color
+  ctx.strokeStyle = secondary ? color : '#fff'
+  ctx.lineWidth = secondary ? 1.3 : 1.65
   ctx.beginPath()
   const sign = serviceGlyph(item)
   if (item.group === 'practical' || sign === 'wc') ctx.roundRect(-10, -10, 20, 20, 4)
   else ctx.arc(0, 0, 10, 0, Math.PI * 2)
   ctx.fill()
   ctx.stroke()
-  if (item.group === 'transit') ctx.strokeStyle = glyphInk(color)
+  if (item.group === 'transit' && !secondary) ctx.strokeStyle = glyphInk(color)
   function glyph(name: Glyph, width = 1.75) {
     if (!paths.has(name)) paths.set(name, new Path2D(signs[name]))
     ctx.lineWidth = width

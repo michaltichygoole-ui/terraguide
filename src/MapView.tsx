@@ -102,7 +102,9 @@ export function MapView({
     [c.view, width, height, panel, fullscreen, regions],
   )
   const hiking = c.layers.includes('hiking')
-  const { frame, online, retry } = useTrails(p, hiking && regions.length > 0)
+  // A fractional supersample on a 1× display resamples labels a second time.
+  const dpr = clamp(devicePixelRatio, 1, 2.6)
+  const { frame, online, retry } = useTrails(p, hiking && regions.length > 0, dpr)
   const showContours = c.layers.includes('contours') && scene.reg?.id === 'krkonose'
   const gesture = useRef<Gesture | null>(null),
     touch = useRef(new Map<number, Coord>())
@@ -139,14 +141,13 @@ export function MapView({
     }
   }, [regions, p])
   useEffect(() => {
-    const el = canvas.current!,
-      dpr = Math.max(1.35, Math.min(devicePixelRatio, 2.6))
+    const el = canvas.current!
     if (!width || !height) return
     el.width = Math.round(width * dpr)
     el.height = Math.round(height * dpr)
     hits.current = draw(el, dpr, c, scene, p, list, extras, false, item?.id, frame)
     if (!gesture.current) el.style.transform = ''
-  }, [c, scene, ready, p, item, list, extras, frame, online])
+  }, [c, scene, ready, p, item, list, extras, frame, online, dpr])
   const zoom = (factor: number, x = p.cx, y = p.cy) => {
     const radius = clamp(c.view.radius * factor, 100, 100000)
     const [lon, lat] = p.unproject(
@@ -378,7 +379,7 @@ export function MapView({
           )}
         </div>
       )}
-      {hiking && (!online || !!frame?.missing.length) && (
+      {hiking && (!online || (!frame?.loading && !!frame?.missing.length)) && (
         <div class="trail-warning glass" aria-live="polite">
           {frame?.tiles.length
             ? t('Část turistických tras chybí.', 'Some trail tiles are missing.')
@@ -395,7 +396,7 @@ export function MapView({
             ? 'off'
             : !online
               ? 'offline'
-              : !frame
+              : !frame || frame.loading
                 ? 'loading'
                 : frame.missing.length
                   ? 'partial'
