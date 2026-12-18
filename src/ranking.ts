@@ -231,18 +231,19 @@ const interests: Record<Profile, string[]> = {
   cycling: ['nature', 'garden', 'technical'],
   technical: ['technical', 'architecture'],
 }
-function matchProfiles(p: Item, selection: Selection, c: Config) {
-  const chosen = [...new Set(selection.profiles)].filter((profile) => profile !== 'universal')
+function matchProfiles(p: Item, chosen: Profile[], c: Config, category: string) {
   if (!chosen.length) return undefined
-  const preferences = chosen.map((profile) => {
-    const near = 100 * (1 - clamp(distance(c.view, p) / c.view.radius, 0, 1))
-    // Proximity is a convenience preference. There is no inference about
-    // wheelchair access, elevation or ticket prices from an amenity type.
-    if (profile === 'accessible') return near
-    const match = interests[profile].includes(group(p)) ? 100 : 10
-    return profile === 'senior' ? (near + match) / 2 : match
-  })
-  return percent(preferences.reduce((sum, n) => sum + n, 0) / preferences.length)
+  let sum = 0,
+    near: number | undefined
+  for (const profile of chosen) {
+    // Proximity is a convenience preference, never evidence of accessibility.
+    const match = interests[profile].includes(category) ? 100 : 10
+    if (profile === 'accessible' || profile === 'senior') {
+      near ??= 100 * (1 - clamp(distance(c.view, p) / c.view.radius, 0, 1))
+      sum += profile === 'senior' ? (near + match) / 2 : near
+    } else sum += match
+  }
+  return percent(sum / chosen.length)
 }
 
 type Input = { item: Item; rank: number; aliases: string[] }
@@ -251,6 +252,7 @@ type Candidate = {
   rank?: number
   editorial?: number
   generic: boolean
+  category: string
 }
 function norm(name: string) {
   return name
@@ -268,35 +270,42 @@ function dedupe(authored: Item[], possible: Input[]) {
   const byName = new Map<string, Candidate[]>()
   function insert(item: Item, names: string[], editorial?: number, rank?: number) {
     if (!item.name.trim()) return
-    const aliases = [...new Set(names.filter(Boolean).map(norm).filter(Boolean))]
-    const generic = aliases.every((n) => genericName.test(n))
-    const duplicate =
-      byId.get(item.id) ??
-      (!generic &&
-        aliases
-          .flatMap((n) => byName.get(n) || [])
-          .find((other) => {
-            if (editorial !== undefined && other.editorial !== undefined) return false
-            const a = other.item
-            if (
-              group(a) !== group(item) &&
-              a.type !== 'attraction' &&
-              item.type !== 'attraction' &&
-              other.editorial === undefined
-            )
-              return false
-            return distance(item, a) <= (other.editorial === undefined ? 50 : 200)
-          }))
+    const category = group(item)
+    const aliases: string[] = []
+    let duplicate = byId.get(item.id)
+    if (!duplicate) {
+      // Preserve alias and insertion order when more than one place matches.
+      for (const name of names) {
+        if (!name) continue
+        const alias = norm(name)
+        if (!alias || genericName.test(alias) || aliases.includes(alias)) continue
+        aliases.push(alias)
+        const matches = byName.get(alias)
+        if (!matches) continue
+        duplicate = matches.find((other) => {
+          if (editorial !== undefined && other.editorial !== undefined) return false
+          const a = other.item
+          if (
+            other.category !== category &&
+            a.type !== 'attraction' &&
+            item.type !== 'attraction' &&
+            other.editorial === undefined
+          )
+            return false
+          return distance(item, a) <= (other.editorial === undefined ? 50 : 200)
+        })
+        if (duplicate) break
+      }
+    }
     if (duplicate) {
       if (rank !== undefined) duplicate.rank = Math.min(duplicate.rank ?? Infinity, rank)
       byId.set(item.id, duplicate)
       return
     }
-    const candidate = { item, rank, editorial, generic }
+    const candidate = { item, rank, editorial, category, generic: !aliases.length }
     found.push(candidate)
     byId.set(item.id, candidate)
     for (const alias of aliases) {
-      if (genericName.test(alias)) continue
       const bucket = byName.get(alias) || []
       bucket.push(candidate)
       byName.set(alias, bucket)
@@ -333,7 +342,14 @@ const cultural = new Set([
   'Q56637937',
 ])
 
-function rate(candidate: Candidate, c: Config, s: Selection, count: number, size: number): Rating {
+function rate(
+  candidate: Candidate,
+  c: Config,
+  s: Selection,
+  count: number,
+  size: number,
+  chosen: Profile[],
+): Rating {
   const { item, rank, editorial } = candidate
   const facts = Object.hasOwn(evidence, item.id) ? evidence[item.id] : undefined
   const claims = facts?.designations || []
@@ -388,7 +404,7 @@ function rate(candidate: Candidate, c: Config, s: Selection, count: number, size
         : `In this category locally – ${count} of ${size}`,
     )
   }
-  const match = matchProfiles(item, s, c)
+  const match = matchProfiles(item, chosen, c, candidate.category)
   if (match !== undefined) {
     signals.interests = match
     const locationBased = s.profiles.includes('accessible') || s.profiles.includes('senior')
@@ -441,8 +457,7 @@ export function selectionCapacity(c: Config, items: Item[], width = 864, height 
   return Math.min(c.count, Math.max(1, Math.round(levelCounts[s.level] * density)), Math.max(1, capacity))
 }
 
-function templateBonus(c: Config, p: Item) {
-  const category = group(p)
+function templateBonus(c: Config, category: string) {
   if (
     ['nature', 'hiking', 'cycling'].includes(c.template) &&
     ['viewpoint', 'nature', 'garden'].includes(category)
@@ -469,63 +484,82 @@ export function selectPlaces(
     frame?.width,
     frame?.height,
   )
-  const scarcityType = (p: Item) => (p.type === 'castle' ? 'castle' : group(p))
+  const chosen = [...new Set(s.profiles)].filter((profile) => profile !== 'universal')
+  const scarcityType = (p: Candidate) => (p.item.type === 'castle' ? 'castle' : p.category)
   const frequencies = new Map<string, number>()
-  for (const { item } of candidates) {
-    const key = scarcityType(item)
+  for (const candidate of candidates) {
+    const key = scarcityType(candidate)
     frequencies.set(key, (frequencies.get(key) || 0) + 1)
   }
   const hidden = new Set(c.hidden)
   const manual = new Map(c.order.map((id, i) => [id, i]))
   const pins = new Set(s.pinned)
   const cellSize = Math.max(15, (c.view.radius * 1.15) / Math.sqrt(quota))
+  const cells = (world * Math.cos(Math.round(c.view.lat) * rad)) / cellSize
   const rows = candidates.map((candidate) => {
     const p = candidate.item
-    const key = group(p)
-    const rating = rate(candidate, c, s, frequencies.get(scarcityType(p))!, candidates.length)
+    const key = candidate.category
+    const rating = rate(candidate, c, s, frequencies.get(scarcityType(candidate))!, candidates.length, chosen)
     const item = { ...p, rating }
     const [x, y] = merc(p.lon, p.lat)
-    const cells = (world * Math.cos(Math.round(c.view.lat) * rad)) / cellSize
     const bucket = Math.floor(x * cells) + ',' + Math.floor(y * cells)
     const pos = candidate.editorial
     const editorial = pos === undefined ? 0 : 6 + 22 / (1 + pos)
     const pinned = pins.has(item.id)
-    const priority = rating.score + editorial + templateBonus(c, item) - (candidate.generic ? 25 : 0)
+    const priority = rating.score + editorial + templateBonus(c, key) - (candidate.generic ? 25 : 0)
     return { item, priority, pinned, bucket, key }
   })
   rows.sort((a, b) => b.priority - a.priority || (a.item.id < b.item.id ? -1 : a.item.id > b.item.id ? 1 : 0))
   const catalog: Item[] = rows.map((r) => r.item)
-  const pool = rows.filter((r) => !hidden.has(r.item.id) && (r.pinned || !s.strict || !r.item.rating.local))
   const zones = new Map<string, number>()
   const categories = new Map<string, number>()
   const selected: Item[] = []
-  const add = (i: number) => {
-    const [row] = pool.splice(i, 1)
+  function add(row: (typeof rows)[number]) {
     selected.push(row.item)
     zones.set(row.bucket, (zones.get(row.bucket) || 0) + 1)
     categories.set(row.key, (categories.get(row.key) || 0) + 1)
   }
-  for (let i = 0; i < pool.length; ) {
-    if (pool[i].pinned) add(i)
-    else i++
+
+  // With identical penalties, a lower-priority row can never beat the first
+  // remaining row of its group. Only the first quota entries can be selected.
+  type Group = { queue: number[]; categoryPenalty: number; zonePenalty: number; order?: number }
+  const groups = new Map<string, Group>()
+  for (let i = 0; i < rows.length; i++) {
+    const { item, pinned, bucket, key } = rows[i]
+    if (hidden.has(item.id)) continue
+    if (pinned) {
+      add(rows[i])
+      continue
+    }
+    const { signals, local, score } = item.rating
+    if (s.strict && local) continue
+    const order = manual.get(item.id)
+    const categoryPenalty = (signals.interests ?? 0) >= 70 ? 2 : 6
+    const zonePenalty = score >= 85 ? 2 : 8
+    const id =
+      order === undefined ? `${bucket}/${categoryPenalty}/${zonePenalty}/${local}/${key}` : 'manual' + order
+    const group = groups.get(id)
+    if (!group) groups.set(id, { queue: [i], categoryPenalty, zonePenalty, order })
+    else if (group.queue.length < quota) group.queue.push(i)
   }
+  const pool = [...groups.values()]
   while (selected.length < quota && pool.length) {
     let best = -Infinity,
       index = 0
     for (let i = 0; i < pool.length; i++) {
-      const { item, bucket, key, priority } = pool[i]
-      const order = manual.get(item.id)
-      const focus = (item.rating.signals.interests ?? 0) >= 70
-      const repetition = s.diversity ? Math.log2(1 + (categories.get(key) || 0)) * (focus ? 2 : 6) : 0
-      const crowding = Math.log2(1 + (zones.get(bucket) || 0)) * (item.rating.score >= 85 ? 2 : 8)
+      const { queue, categoryPenalty, zonePenalty, order } = pool[i]
+      const { item, bucket, key, priority } = rows[queue[0]]
+      const repetition = s.diversity ? Math.log2(1 + (categories.get(key) || 0)) * categoryPenalty : 0
+      const crowding = Math.log2(1 + (zones.get(bucket) || 0)) * zonePenalty
       const fallback = item.rating.local ? 20 : 0
       const merit = order !== undefined ? 2000 - order : priority - repetition - crowding - fallback
-      if (merit > best) {
+      if (merit > best || (merit === best && queue[0] < pool[index].queue[0])) {
         best = merit
         index = i
       }
     }
-    add(index)
+    add(rows[pool[index].queue.shift()!])
+    if (!pool[index].queue.length) pool.splice(index, 1)
   }
   return { selected, catalog }
 }

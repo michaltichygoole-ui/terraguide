@@ -124,6 +124,46 @@ describe('Balanced selection', () => {
     expect(ids(rows.catalog).sort()).toEqual(['Q1', 'n10', 'n8', 'n9'])
   })
 
+  it('checks aliases in order and keeps the best rank when several sites could match', () => {
+    const first = poi('a', 'church', 14.41, 'Kostel sv. Jana')
+    const second = poi('b', 'church', 14.41, 'Kostel sv. Petra')
+    const duplicate = { ...poi('c'), rank: 1, aliases: ['Kostel', 'Kostel sv. Petra', 'Kostel sv. Jana'] }
+    const result = selectPlaces(config(), [], [duplicate, second, first])
+    expect(ids(result.catalog)).toEqual(['b', 'a'])
+    expect(result.catalog[0].rating?.signals.osm).toBe(100)
+  })
+
+  it('preserves the ungrouped 0.2.0 order and scores across 12,000 tied and competing candidates', () => {
+    const types = ['museum', 'bridge', 'church', 'castle', 'viewpoint', 'garden']
+    const candidates = Array.from({ length: 12000 }, (_, i) => ({
+      ...poi('p' + i, types[i % types.length], 14.4 + (i % 11) / 500),
+      rank: 1 + (i % 23),
+    }))
+    const c = config(
+      {
+        profiles: ['history', 'senior', 'accessible'],
+        pinned: ['p79', 'p8', 'p3'],
+        threshold: 58,
+        density: 'custom',
+      },
+      18,
+    )
+    const result = selectPlaces(
+      { ...c, hidden: ['p8', 'p0', 'p138'], order: ['p5181', 'p6847'] },
+      [],
+      candidates,
+    )
+    expect(result.catalog).toHaveLength(candidates.length)
+    const positions = [
+      3, 79, 5181, 6847, 10074, 11040, 10212, 10350, 10028, 10810, 1104, 11178, 10005, 10557, 11730, 2070,
+      11546, 11063,
+    ]
+    expect(ids(result.selected)).toEqual(positions.map((i) => 'p' + i))
+    expect(result.selected.map((p) => p.rating?.score)).toEqual([
+      59, 51, 56, 51, 64, 65, 64, 64, 61, 60, 64, 63, 63, 63, 64, 63, 61, 59,
+    ])
+  })
+
   it('demotes context-free names without deleting them', () => {
     const generic = poi('n1', 'church', 14.41, 'church')
     const named = poi('n2', 'church', 14.41, 'St Mary')
