@@ -84,6 +84,85 @@ describe('Regional walking graph', () => {
 })
 
 describe('Visit planner', () => {
+  it('counts waiting, walking, visits, breaks and the return with a visit ending exactly at closing', () => {
+    const network = new WalkNetwork(graph)
+    const settings = {
+      ...defaults,
+      reserveMinutes: 5,
+      start: graph.nodes[0],
+      roundTrip: true,
+      dayMinutes: 67,
+      openingHours: { key1: { open: '09:15', close: '09:30' } },
+    }
+    const day = planTrip([sight(1)], settings, network).days[0]
+    expect(day).toMatchObject({ arrivals: [15], waits: [13], minutes: 67, metres: 240 })
+    expect(planTrip([sight(1)], { ...settings, dayMinutes: 66 }, network).reasons.key1).toBe('time')
+    expect(planTrip([sight(1)], { ...settings, photoMinutes: 1 }, network).reasons.key1).toBe('hours')
+  })
+  it('tries earlier insertions and rechecks every visit after the daily break moves', () => {
+    const result = planTrip([sight(1), sight(0), sight(2)], {
+      ...defaults,
+      openingHours: {
+        key1: { open: '10:00', close: '10:15' },
+        key0: { open: '09:00', close: '09:20' },
+        key2: { open: '10:00', close: '10:15' },
+      },
+    })
+    const day = result.days[0]
+    expect(day.items.map((p) => p.id)).toEqual(['key0', 'key1'])
+    expect(day).toMatchObject({ arrivals: [0, 60], waits: [0, 13], minutes: 75 })
+    expect(result.reasons.key2).toBe('hours')
+    expect(omissionReason('hours', 'cs')).toContain('otevírací')
+  })
+  it('uses the destination calendar across New Year and respects explicit day locks', () => {
+    const wednesday = { open: '09:00', close: '11:00', weekdays: [3] }
+    const settings = {
+      ...defaults,
+      startDate: '2024-12-30',
+      days: 3,
+      openingHours: { key1: wednesday, key2: wednesday },
+    }
+    const result = planTrip([sight(1), sight(2, { required: true, day: 2 })], settings)
+    expect(result.days.map((d) => d.items.map((p) => p.id))).toEqual([[], [], ['key1']])
+    expect(result.reasons.key2).toBe('hours')
+  })
+  it('uses the weekday of opening for overnight hours and supports late trip starts', () => {
+    const settings = {
+      ...defaults,
+      startDate: '2024-12-31',
+      startTime: '00:45',
+      openingHours: { key0: { open: '18:00', close: '01:00', weekdays: [1] } },
+    }
+    expect(planTrip([sight(0)], settings).days[0].arrivals).toEqual([0])
+    expect(planTrip([sight(0)], { ...settings, startTime: '00:46' }).reasons.key0).toBe('hours')
+    const overnight = planTrip([sight(0)], {
+      ...settings,
+      startTime: '23:30',
+      openingHours: { key0: { open: '00:15', close: '02:00', weekdays: [3] } },
+    })
+    expect(overnight.days[0].arrivals).toEqual([45])
+  })
+  it('validates saved visit windows and requires a date for weekday restrictions', () => {
+    const hours = { open: '11:30', close: '14:00' }
+    const settings = {
+      ...defaults,
+      startDate: '2024-12-31',
+      openingHours: { key0: { ...hours, weekdays: [1, 2] } },
+    }
+    expect(parseTrip(settings)).toEqual(settings)
+    expect(() => parseTrip({ ...settings, startDate: undefined })).toThrow()
+    for (const openingHours of [
+      { key0: { ...hours, open: '24:00' } },
+      { key0: { ...hours, close: '11:30' } },
+      { key0: { ...hours, close: '15:60' } },
+      { key0: { ...hours, weekdays: [0, 1] } },
+      { key0: { ...hours, weekdays: [] } },
+      { key0: { ...hours, weekdays: [4, 4] } },
+      { constructor: hours },
+      { ['__proto__']: hours },
+    ])
+      expect(() => parseTrip({ ...settings, openingHours })).toThrow()
+  })
   it('honours time, distance, round-trip access and continuous visit numbering', () => {
     const w = new WalkNetwork(graph)
     const stops = [sight(1, { required: true }), sight(2), sight(3), sight(4)]

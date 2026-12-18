@@ -3,6 +3,8 @@ import type { Coord } from './geo'
 import { getMobilityIndex } from './mobility'
 export { visitDuration } from './route'
 
+// Wall-clock times at the destination. Weekdays use ISO numbering (Monday = 1).
+export type OpeningHours = { open: string; close: string; weekdays?: number[] }
 export type TripSettings = {
   days: number
   dayMinutes: number
@@ -18,6 +20,7 @@ export type TripSettings = {
   photoMinutes?: number
   reserveMinutes?: number
   visitMinutes?: Record<string, number>
+  openingHours?: Record<string, OpeningHours>
 }
 export const defaultTripSettings: TripSettings = {
   days: 1,
@@ -34,10 +37,11 @@ export type Day = {
   minutes: number
   routed: boolean
   arrivals: number[]
+  waits?: number[]
   visits: number[]
   offsetMetres: number
 }
-export type Omission = 'day' | 'network' | 'time' | 'distance'
+export type Omission = 'day' | 'network' | 'time' | 'distance' | 'hours'
 export type Trip = {
   selection?: Item[]
   view?: import('./geo').View
@@ -53,6 +57,7 @@ export function omissionReason(reason: Omission, lang: Lang) {
     network: ['Chybí pěší spojení v datech', 'No walking connection in the data'],
     distance: ['Překročen denní limit vzdálenosti', 'Over the daily distance limit'],
     time: ['Nedostatek času v programu', 'Not enough time in the day'],
+    hours: ['Návštěva se nevejde do zadané otevírací doby', 'Visit does not fit the specified opening hours'],
   }
   return messages[reason][lang === 'cs' ? 0 : 1]
 }
@@ -88,6 +93,10 @@ export function parseTrip(value: unknown): TripSettings {
     check(v && typeof v === 'object' && !Array.isArray(v))
     return v as Record<string, unknown>
   }
+  function time(v: unknown) {
+    check(typeof v === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(v))
+    return v
+  }
   const p = object(value)
   const result: TripSettings = {
     days: num(p.days, 1, 14),
@@ -102,10 +111,7 @@ export function parseTrip(value: unknown): TripSettings {
     check(Array.isArray(point) && point.length === 2)
     result[key] = [num(point[0], -180, 180, false), num(point[1], -85.051129, 85.051129, false)]
   }
-  if (p.startTime !== undefined) {
-    check(typeof p.startTime === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(p.startTime))
-    result.startTime = p.startTime
-  }
+  if (p.startTime !== undefined) result.startTime = time(p.startTime)
   if (p.startDate !== undefined) {
     check(typeof p.startDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(p.startDate))
     const date = new Date(p.startDate)
@@ -127,6 +133,24 @@ export function parseTrip(value: unknown): TripSettings {
     for (const [k, v] of pairs) {
       check(/^[a-z][a-z0-9_-]{0,40}$/.test(k) && !Object.hasOwn(Object.prototype, k) && k !== 'prototype')
       result.visitMinutes[k] = num(v, 1, 1440)
+    }
+  }
+  if (p.openingHours !== undefined) {
+    const pairs = Object.entries(object(p.openingHours))
+    check(pairs.length <= 1000)
+    result.openingHours = {}
+    for (const [id, value] of pairs) {
+      check(/^[a-z0-9+_.-]{1,128}$/i.test(id) && !Object.hasOwn(Object.prototype, id) && id !== 'prototype')
+      const input = object(value)
+      const hours: OpeningHours = { open: time(input.open), close: time(input.close) }
+      check(hours.open !== hours.close)
+      if (input.weekdays !== undefined) {
+        const days = input.weekdays
+        check(result.startDate && Array.isArray(days) && days.length > 0 && days.length <= 7)
+        hours.weekdays = days.map((d) => num(d, 1, 7))
+        check(new Set(hours.weekdays).size === days.length)
+      }
+      result.openingHours[id] = hours
     }
   }
   return result

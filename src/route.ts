@@ -235,6 +235,31 @@ export function visitDuration(item: Item, settings?: TripSettings): number {
 }
 
 type Sequence = { ids: number[]; metres: number; minutes: number }
+const wallMinutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3))
+
+/** A trip day lasts at most 24 h. Include the previous opening for overnight
+ * visits and the next date when a late start crosses midnight. */
+function openingSlots(items: Item[], settings: TripSettings) {
+  const start = wallMinutes(settings.startTime ?? '09:00')
+  const weekday = settings.startDate ? (new Date(settings.startDate).getUTCDay() + 6) % 7 : 0
+  return items.map(({ id }) => {
+    const hours = settings.openingHours?.[id]
+    if (!hours) return
+    const from = wallMinutes(hours.open) - start
+    const to = wallMinutes(hours.close) - start + (hours.close < hours.open ? 1440 : 0)
+    return Array.from({ length: settings.days }, (_, d) => {
+      const slots: { from: number; to: number }[] = []
+      for (let offset = -1; offset <= 1; offset++) {
+        const day = ((weekday + d + offset + 7) % 7) + 1
+        if (hours.weekdays && !hours.weekdays.includes(day)) continue
+        const first = Math.max(0, from + offset * 1440)
+        const last = Math.min(settings.dayMinutes, to + offset * 1440)
+        if (last > first) slots.push({ from: first, to: last })
+      }
+      return slots
+    })
+  })
+}
 
 /** Reuse one directed distance matrix across all candidate insertions. */
 export function planTrip(
@@ -268,6 +293,7 @@ export function planTrip(
     return row
   })
   const durations = items.map((i) => visitDuration(i, settings))
+  const slots = openingSlots(items, settings)
   const omitted: Item[] = []
   const reasons: Record<string, Omission> = {}
   const days: Sequence[] = Array.from({ length: settings.days }, () => ({ ids: [], metres: 0, minutes: 0 }))
@@ -275,18 +301,29 @@ export function planTrip(
   const pace = 60 / (settings.speed * 1000)
   const buffer = settings.breakMinutes + (settings.reserveMinutes ?? 0)
   const finish = (ids: number[]) => (settings.roundTrip ? (start ?? ids[0]) : end)
-  function evaluate(ids: number[]): Sequence {
+  function evaluate(ids: number[], day: number, times?: { arrivals: number[]; waits: number[] }): Sequence {
     let last = start,
       m = 0,
-      minutes = buffer
-    for (const i of ids) {
+      spent = 0
+    const pauseAt = Math.ceil(ids.length / 2)
+    for (let j = 0; j < ids.length; j++) {
+      const i = ids[j]
       if (last !== undefined) m += matrix[last][i]
-      minutes += durations[i]
+      const arrival = spent + Math.ceil(m * pace) + (j >= pauseAt ? settings.breakMinutes : 0)
+      const windows = slots[i]?.[day]
+      let wait = 0
+      if (windows) {
+        const slot = windows.find((s) => Math.max(s.from, arrival) + durations[i] <= s.to)
+        wait = slot ? Math.max(0, slot.from - arrival) : Infinity
+      }
+      times?.arrivals.push(arrival + wait)
+      times?.waits.push(wait)
+      spent += wait + durations[i]
       last = i
     }
     const to = finish(ids)
     if (last !== undefined && to !== undefined) m += matrix[last][to]
-    return { ids, metres: Math.ceil(m), minutes: minutes + Math.ceil(m * pace) }
+    return { ids, metres: Math.ceil(m), minutes: spent + buffer + Math.ceil(m * pace) }
   }
 
   // Seed separate days with far-apart sights. Prioritize required or fixed-day
@@ -313,6 +350,7 @@ export function planTrip(
         (item.required ? 1000 : 0) +
         (item.day ? 400 : 0) +
         (reachable[j] ? 180 : 0) +
+        (slots[j] ? 100 : 0) +
         (item.rating?.score ?? 50) +
         spread
       if (priority > best) {
@@ -333,13 +371,17 @@ export function planTrip(
       for (let pos = current.ids.length; pos >= 0; pos--) {
         const ids = current.ids.slice()
         ids.splice(pos, 0, i)
-        const candidate = evaluate(ids)
+        const candidate = evaluate(ids, d)
         if (!Number.isFinite(candidate.metres)) {
           if (reason === 'day') reason = 'network'
           continue
         }
         if (candidate.metres > maxMetres) {
-          if (reason !== 'time') reason = 'distance'
+          if (reason !== 'time' && reason !== 'hours') reason = 'distance'
+          continue
+        }
+        if (!Number.isFinite(candidate.minutes)) {
+          if (reason !== 'time') reason = 'hours'
           continue
         }
         if (candidate.minutes > settings.dayMinutes) {
@@ -375,26 +417,21 @@ export function planTrip(
 
   function buildDay(day: Sequence, d: number): Day {
     const tracks: Coord[][] = [],
-      arrivals: number[] = []
-    let m = 0,
-      gaps = 0,
-      spent = 0
+      arrivals: number[] = [],
+      waits: number[] = []
+    // Use the same timetable for the displayed visit starts and the budget check.
+    evaluate(day.ids, d, { arrivals, waits })
+    let gaps = 0
     let last = start
     function leg(i: number) {
       if (last !== undefined && last !== i) {
-        m += matrix[last][i]
         const path = network?.path(snaps[last], snaps[i])
         if (path) tracks.push(path)
         if (network) gaps += snaps[last]!.gap + snaps[i]!.gap
       }
       last = i
     }
-    day.ids.forEach((i, j) => {
-      leg(i)
-      if (j === Math.ceil(day.ids.length / 2)) spent += settings.breakMinutes
-      arrivals.push(spent + Math.ceil(m * pace))
-      spent += durations[i]
-    })
+    day.ids.forEach(leg)
     const to = finish(day.ids)
     if (day.ids.length && to !== undefined) leg(to)
     progress?.(loc.length + items.length + d + 1, total)
@@ -406,6 +443,7 @@ export function planTrip(
       routed: !!tracks.length,
       visits: day.ids.map((i) => durations[i]),
       arrivals,
+      ...(waits.some(Boolean) ? { waits } : {}),
       offsetMetres: Math.ceil(gaps),
     }
   }

@@ -4,6 +4,14 @@ Open **Plan a trip** after choosing the sights on the map. Edit a sight to chang
 
 Set the number of days (1–14), time and maximum walking distance per day, walking speed, daily break and buffer. The optional time for photographs applies at each stop. The start and end points apply to every non-empty day. To use a hotel, add its location as a map point and choose it as the start. **Return to start** ends at the starting point or, when unspecified, at that day's first sight. If the hotel is also in the selected sights it has a visit duration like any other stop.
 
+## Opening hours
+
+In **Plan a trip → Opening hours**, choose a stop and enter its opening and closing times in local time at the destination. An earlier closing time means the venue closes the next day. For weekly schedules, set a **Start date** under **Schedule, stops and accommodation**. The highlighted weekdays are the days on which the venue opens. Deselect days when it is closed. Remove the entry to clear the constraint. Places without entries have unknown hours and can be scheduled at any time.
+
+The planner checks every visit after each insertion. It can put another visit before a late opening, wait until the venue opens, or choose another eligible day. The displayed visit time in the itinerary and PDF is the start after waiting. Waiting counts against the daily limit alongside walking, the break, the buffer and the return. The visit, including any photo time, must finish by closing. Check **Unscheduled stops** if a visit does not fit.
+
+Each configured stop supports one recurring time interval, optionally limited to specific weekdays. The calculation uses local wall-clock minutes and does not model daylight-saving clock changes. Enter hours you have verified. TerraGuide does not fetch live admissions data, holidays, timed tickets or lunch closures. Keep the project to save these settings for the selected stops. Selecting another destination clears the entered hours.
+
 ## Interpreting the result
 
 - Walking lines show connected paths from a regional [OpenStreetMap network](mobility.md). The paths end at nearby network vertices. A sight's representative coordinate can be inside a building or on inaccessible ground. Check entrances, barriers, opening times and actual access before setting out.
@@ -30,4 +38,4 @@ The limit test includes all estimated transfers and the optional return. Transfe
 
 ## Checks
 
-Run `npm test -- tests/trip.test.ts` for fixture tests. They cover shortest paths, directed edges, disconnected crossings, detours, time and distance budgets, visit durations, unavailable networks, project validation and cancellation. To verify the browser integration, plan three days in Rome, inspect the daily map and PDF, open nearby services and compare network and geometric distances. Repeat offline with the region downloaded and try a destination outside the packaged areas to check the fallback.
+Run `npm test -- tests/trip.test.ts` for fixture tests. They cover shortest paths, directed edges, disconnected crossings, detours, time and distance budgets, visit durations, waiting, weekly restrictions, overnight hours, unavailable networks, project validation and cancellation. To verify the browser integration, plan three days in Rome, inspect the daily map and PDF, open nearby services and compare network and geometric distances. Repeat offline with the region downloaded and try a destination outside the packaged areas to check the fallback.

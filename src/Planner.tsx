@@ -4,7 +4,14 @@ import { Icon, Modal, Select, Toggle, uiText } from './ui'
 import { type Config, type Scene, type Lang, type Item } from './data'
 import { Interests, selectionOf, type Patch } from './Preferences'
 import { ServiceControls } from './Nearby'
-import { defaultTripSettings, runTrip, describeDay, omissionReason, type TripSettings } from './trip'
+import {
+  defaultTripSettings,
+  runTrip,
+  describeDay,
+  omissionReason,
+  type OpeningHours,
+  type TripSettings,
+} from './trip'
 import { SearchField } from './Editor'
 import { local } from './destinations'
 import type { Place } from './search'
@@ -40,6 +47,115 @@ function dateLabel(date: string | undefined, index: number, lang: Lang) {
   return (
     ' · ' +
     day.toLocaleDateString(lang, { day: 'numeric', month: 'short', weekday: 'short', timeZone: 'UTC' })
+  )
+}
+const everyDay = [1, 2, 3, 4, 5, 6, 7]
+
+function HoursEditor({
+  list,
+  lang,
+  trip,
+  edit,
+}: Pick<Props, 'list' | 'lang'> & {
+  trip: TripSettings
+  edit: (change: Partial<TripSettings>) => void
+}) {
+  const t = uiText(lang)
+  const hours = trip.openingHours ?? {}
+  const names = t('Po Út St Čt Pá So Ne', 'Mon Tue Wed Thu Fri Sat Sun').split(' ')
+  const known = list.filter((item) => hours[item.id])
+  const add = t('Vybrat místo', 'Choose a stop')
+  function update(id: string, value?: OpeningHours) {
+    const next = { ...hours }
+    if (value) next[id] = value
+    else delete next[id]
+    edit({ openingHours: next })
+  }
+  return (
+    <details class="planextras">
+      <summary>
+        {t('Otevírací doba míst', 'Opening hours')} · {known.length}/{list.length}
+      </summary>
+      <div class="prefcontent">
+        <small>
+          {t(
+            'Zadejte ověřené místní časy. U ostatních míst je otevírací doba neznámá a plán ji nezohlední.',
+            'Enter verified local times. Other stops have unknown hours and are scheduled without this constraint.',
+          )}
+        </small>
+        {!trip.startDate && (
+          <small>
+            {t(
+              'Pro výběr dnů v týdnu vyplňte první den výletu v části Čas, zastávky a ubytování.',
+              'To choose weekdays, enter a start date under Schedule, stops and accommodation.',
+            )}
+          </small>
+        )}
+        {known.map(({ id, name, number }) => {
+          const value = hours[id]
+          const days = value.weekdays ?? everyDay
+          const toggle = (day: number) => {
+            const selected = days.includes(day) ? days.filter((n) => n !== day) : [...days, day]
+            update(id, { ...value, weekdays: selected.length === 7 ? undefined : selected })
+          }
+          return (
+            <div class="prefcontent" key={id} role="group" aria-label={name}>
+              <div class="split">
+                <strong>
+                  {number} · {name}
+                </strong>
+                <button class="link" type="button" onClick={() => update(id)}>
+                  {t('Odebrat', 'Remove')}
+                </button>
+              </div>
+              <div class="twofields" style={{ gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }}>
+                {(['open', 'close'] as const).map((field) => (
+                  <label>
+                    {field === 'open' ? t('Otevírá', 'Opens') : t('Zavírá', 'Closes')}
+                    <input
+                      type="time"
+                      required
+                      value={value[field]}
+                      onChange={(e) => update(id, { ...value, [field]: e.currentTarget.value })}
+                    />
+                  </label>
+                ))}
+              </div>
+              {value.open && value.close && value.close < value.open && (
+                <small>{t('Zavírá následující den.', 'Closes the next day.')}</small>
+              )}
+              {(trip.startDate || value.weekdays) && (
+                <div class="interests" role="group" aria-label={t('Otevřeno ve dnech', 'Open on')}>
+                  {everyDay.map((day) => (
+                    <button type="button" aria-pressed={days.includes(day)} onClick={() => toggle(day)}>
+                      {names[day - 1]}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          )
+        })}
+        {known.length < list.length && (
+          <Select
+            value=""
+            label={add}
+            onChange={(id) => {
+              if (id) update(id, { open: '', close: '' })
+            }}
+          >
+            <option value="">{add}</option>
+            {list
+              .filter((item) => !hours[item.id])
+              .map((item) => (
+                <option value={item.id}>
+                  {item.number} · {item.name}
+                </option>
+              ))}
+          </Select>
+        )}
+      </div>
+    </details>
   )
 }
 function TripResults({ c, lang, patch, guide, close, nearby, revise }: Props & { revise: () => void }) {
@@ -95,7 +211,15 @@ function TripResults({ c, lang, patch, guide, close, nearby, revise }: Props & {
             <div class="trip-stop">
               <time>{clock(trip.startTime || '09:00', d.arrivals[n])}</time>
               <b>{it.number}</b>
-              <span>{it.name}</span>
+              <div>
+                {it.name}
+                {trip.openingHours?.[it.id] && (
+                  <div>
+                    {trip.openingHours[it.id].open}–{trip.openingHours[it.id].close}
+                    {!!d.waits?.[n] && ' · ' + t('čekání ', 'wait ') + d.waits[n] + ' min'}
+                  </div>
+                )}
+              </div>
               <small>{d.visits[n]} min</small>
             </div>
           ))}
@@ -169,6 +293,20 @@ export function Planner(props: Props) {
   const edit = (change: Partial<TripSettings>) => settings((prev) => ({ ...prev, ...change }))
   const title = t('Naplánovat výlet', 'Plan a trip')
   const list = props.list
+  const entered = list.flatMap(({ id }) =>
+    trip.openingHours?.[id] ? [[id, trip.openingHours[id]] as const] : [],
+  )
+  const hoursError = entered.some(([, h]) => h.weekdays && !trip.startDate)
+    ? t(
+        'Zadejte první den výletu nebo zvolte všechny dny v týdnu.',
+        'Enter a start date or select all weekdays.',
+      )
+    : entered.some(([, h]) => !h.open || !h.close || h.open === h.close || h.weekdays?.length === 0)
+      ? t(
+          'Doplňte různé časy otevření a zavření a alespoň jeden den.',
+          'Enter distinct opening and closing times and select at least one weekday.',
+        )
+      : ''
   const update: Patch = (v) => {
     patch(v)
     if (v.selection) {
@@ -233,11 +371,16 @@ export function Planner(props: Props) {
     abort.current = ctl
     setProgress(t('Připravuji výpočet…', 'Preparing…'))
     try {
-      const result = await runTrip(list, trip, scene.reg?.id, ctl.signal, (n, m) =>
+      const request = { ...trip, openingHours: entered.length ? Object.fromEntries(entered) : undefined }
+      const result = await runTrip(list, request, scene.reg?.id, ctl.signal, (n, m) =>
         setProgress(n + ' / ' + m),
       )
       if (!ctl.signal.aborted) {
-        patch({ trip, itinerary: { ...result, selection: list, view: c.view }, activeDay: undefined })
+        patch({
+          trip: request,
+          itinerary: { ...result, selection: list, view: c.view },
+          activeDay: undefined,
+        })
         form(false)
         document.querySelector('dialog[open]')?.scrollTo(0, 0)
       }
@@ -262,7 +405,7 @@ export function Planner(props: Props) {
           class="modbody planner"
           onSubmit={(e) => {
             e.preventDefault()
-            if (!busy && list.length && !progress) void calculate()
+            if (!busy && list.length && !progress && !hoursError) void calculate()
           }}
         >
           <fieldset disabled={!!progress}>
@@ -277,7 +420,7 @@ export function Planner(props: Props) {
                 {...{ c, lang, places }}
                 choose={(p) => {
                   choose(p)
-                  edit({ start: undefined, end: undefined })
+                  edit({ start: undefined, end: undefined, openingHours: undefined })
                 }}
               />
             </div>
@@ -379,6 +522,8 @@ export function Planner(props: Props) {
                 </small>
               </div>
             </details>
+            <HoursEditor {...{ list, lang, trip, edit }} />
+            {hoursError && <p role="alert">{hoursError}</p>}
             <div>
               <div class="fieldtitle">
                 {t('Co potřebujete cestou?', 'What will you need?')}
@@ -404,7 +549,7 @@ export function Planner(props: Props) {
               {progress} · {t('Zrušit', 'Cancel')}
             </button>
           ) : (
-            <button class="primary" type="submit" disabled={busy || !list.length}>
+            <button class="primary" type="submit" disabled={busy || !list.length || !!hoursError}>
               {t('Sestavit itinerář', 'Build itinerary')}
               <Icon i={ChevronRight} s={17} />
             </button>
