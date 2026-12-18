@@ -27,6 +27,8 @@ Otevřete památku a rozbalte **TerraGuide Score**. Hodnota od 0 do 100 zohledň
 3. Zvolte **Sestavit itinerář**. Plánovač rozdělí návštěvy do 1 až 14 dnů. U **Nezařazených míst** zkontrolujte důvody. I povinná zastávka může zůstat mimo plán, například kvůli nedostupné cestě nebo příliš krátkému dni. V takovém případě zvolte **Upravit plán**.
 4. Zvolte **Trasa dne**. Číslo odkazuje na stejné místo v mapě i průvodci, pořadí návštěv určuje čas. Vraťte se přes **Můj itinerář** a vyberte **Průvodce PDF**. Pro tisk se použije výřez z doby výpočtu. Po úpravě výběru nebo opětovném otevření projektu sestavte itinerář znovu.
 
+V části **Otevírací doba míst** zvolte památku a zadejte jeden interval v místním čase. Pro omezení na určité dny v týdnu nastavte první den výletu. Plán započítá čekání a hlídá, aby návštěva skončila nejpozději při zavření. Časy ověřte u provozovatele, mimořádné uzavírky a svátky se nenačítají.
+
 Délka trasy zahrnuje i odhad přístupu k síti cest vzdušnou čarou. Čáry na mapě zobrazují pouze úseky po známých cestách. Výpočet pracuje vždy s jednou oblastí. Bez její pěší sítě lze odhadnout pořadí návštěv podle vzdušných vzdáleností, skutečný limit chůze nelze ověřit. Před odchodem si ověřte vstupy, přístupnost a otevírací dobu. [Výpočet itineráře](itineraries.md) · [Ukázka průvodce Římem](https://michaltichygoole-ui.github.io/terraguide/examples/v2/rome-guide.pdf)
 
 ## Kde najdu WC nebo lavičku?
@@ -43,6 +45,8 @@ Délka trasy zahrnuje i odhad přístupu k síti cest vzdušnou čarou. Čáry n
 2. Mapu posouvejte tažením. Přiblížení upravíte tlačítky **+** a **−**, kolečkem nebo dvěma prsty. Pro přesnější výběr stiskněte **Vybrat oblast** a tažením vyznačte obdélník. Editor podle něj určí střed a poloměr. Tlačítkem se severkou se vrátíte k výchozímu výřezu destinace.
 3. Máte-li vlastní trasu, před importem si rozpracovanou mapu uložte. Volba **GPX** otevře novou mapu kolem trasy. Soubor může mít až 5 MB a 50 000 bodů. Musí obsahovat alespoň jeden úsek trasy se dvěma body. Dlouhé trasy rozdělte na menší části. Nespojené úseky zůstanou oddělené.
 4. Vyberte **Přidat bod**, klepněte na místo srazu a vyplňte název, poznámku a barvu. Pokud popisek překrývá cestu, otevřete detail bodu, zvolte **Přesunout popisek** a klepněte na nové místo. Souřadnice bodu zůstanou stejné.
+
+Přepínač **Nastavení → Vrstvy mapy → Turistické trasy** ovládá průhlednou vrstvu Waymarked Trails. Na mobilu se zavřeným panelem stačí klepnout na ikonu trasy vpravo. Volba se uloží v prohlížeči. Pro tisk a offline použití jsou dostupné [místní trasy v 11 oblastech](data-coverage.md). V [Krkonoších](https://michaltichygoole-ui.github.io/terraguide/#krkonose) lze zapnout i **Vrstevnice**. Rozestup 50, 100 nebo 200 metrů se mění s přiblížením.
 
 Seznam míst určuje pořadí návštěv. Skutečný průběh pěší cesty si před odchodem ověřte podle značení a aktuálních podmínek.
 
@@ -67,6 +71,8 @@ V nabídce **Exportovat** nebo na telefonu **Export** zvolte formát souboru.
 | Formát | Co získáte |
 | --- | --- |
 | PDF | Mapový list nebo vícestránkového průvodce |
+| Vektorová mapa v PDF | Vektorový podklad, místní trasy, čísla míst, popisky v latince a rejstřík. Bez ilustrací, QR kódu a značek služeb |
+| Vektorový atlas 2 × 2 v PDF | Přehled a čtyři stejně podrobné listy A1 až B2 s překryvem 10 %. Pro delší rejstřík přibudou další stránky |
 | PNG, JPEG | Obrázek mapového listu včetně zvolených tiskových prvků |
 | GeoJSON, GPX, KML | Vybrané body, importované úseky a vypočtené pěší cesty v souřadnicích WGS 84 |
 

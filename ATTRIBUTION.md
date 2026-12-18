@@ -7,7 +7,9 @@ Use the credits for the sources shown in your map. Keep each link or its printed
 - Basemap and OSM points — [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [© OpenMapTiles](https://openmaptiles.org/) · [OpenFreeMap](https://openfreemap.org/).
 - Services and pedestrian paths — [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) via Geofabrik, BBBike and OpenStreetMap Italia, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). [Derived files and dates](docs/mobility.md).
 - Ranking signals — Wikidata and Wikimedia Pageviews, [CC0](https://creativecommons.org/publicdomain/zero/1.0/). [Method and snapshot](docs/ranking.md).
-- Hiking routes and guideposts — [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) via [Geofabrik](https://download.geofabrik.de/).
+- Map data: [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) | Trails: [© Waymarked Trails](https://hiking.waymarkedtrails.org/) [(CC BY-SA 3.0)](https://creativecommons.org/licenses/by-sa/3.0/de/). Online overlay only.
+- Regional hiking routes and guideposts — [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) via Geofabrik, BBBike or OpenStreetMap Italia. [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+- [Krkonoše contours](docs/contours.md) — produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
 - Public transit from PID — [ROPID · PID GTFS (modified)](https://pid.cz/o-systemu/opendata/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - Destination search — [GeoNames](https://www.geonames.org/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), filtered and adapted by TerraGuide.
 - Selected facts and positions — [Wikidata](https://www.wikidata.org/) · [CC0](https://creativecommons.org/publicdomain/zero/1.0/), with source links attached to individual places. See [editorial provenance](docs/attractions.md) for OSM exceptions.

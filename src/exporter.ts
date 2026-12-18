@@ -29,10 +29,11 @@ import {
   type ServiceSettings,
 } from './services'
 import { exchange } from './exchange'
+import { contourCredit } from './contours'
 import { findPlaces, loadPlaces, bundledPlaces } from './search'
 import { shareLink } from './storage'
 import { destination, local, templateName, layerName } from './destinations'
-export type Format = 'pdf' | 'guide' | 'jpeg' | 'png' | 'gpx' | 'kml' | 'geojson'
+export type Format = 'pdf' | 'vector' | 'atlas' | 'guide' | 'jpeg' | 'png' | 'gpx' | 'kml' | 'geojson'
 export type Sheet = {
   format: Format
   paper: PrintOptions['paper']
@@ -61,7 +62,10 @@ export function credits(c: Config, s: Scene) {
     c.lang === 'cs' && c.itinerary ? 'Wikimedia · statistiky' : c.itinerary ? 'Wikimedia · statistics' : '',
     'GeoNames (adapted) · geonames.org · CC BY 4.0 · creativecommons.org/licenses/by/4.0',
     pid ? pid.attribution + ' (' + pid.valid_from + ' – ' + pid.valid_until + ')' : '',
-    c.layers.includes('hiking') && s.hiking ? 'Geofabrik · ODbL 1.0' : '',
+    c.layers.includes('hiking') && s.hiking
+      ? s.hiking.metadata.attribution.replace(/^© OpenStreetMap contributors · /, '')
+      : '',
+    c.layers.includes('contours') && s.reg?.id === 'krkonose' ? contourCredit : '',
     s.mobility && (serviceLayers(c).length || c.services?.pins?.length || c.itinerary?.network)
       ? 'OSM · ODbL 1.0 · ' + s.mobility.date
       : '',
@@ -328,6 +332,8 @@ export async function makeDocument(
       }
     }
   }
+  if (c.layers.includes('contours') && s.reg?.id === 'krkonose')
+    key.push({ label: layerName(c.lang, 'contours') + ' · 50–200 m', color: '#74431f' })
   if (c.layers.includes('hiking') && s.hiking) {
     const names = new Set<string>(),
       colors = new Set<string>()
@@ -536,6 +542,27 @@ export async function makeDocument(
           [...c.tracks, ...days.flatMap((day) => (day.routed ? day.tracks : []))],
           attribution,
         )
+      if (f === 'vector' || f === 'atlas') {
+        const { vectorProjection, vectorPrint } = await import('./vectorPrint')
+        const frame = await loadScene(c.view, base, vectorProjection(c, sheet), signal, undefined, true)
+        if (frame.missed || !frame.tiles.length)
+          throw Error(
+            cs
+              ? 'Chybí část podkladu pro tisk. Zmenšete výřez nebo ověřte připojení.'
+              : 'Missing print tiles. Reduce the area or check the connection.',
+          )
+        return vectorPrint({
+          c,
+          scene: frame,
+          list,
+          title,
+          attribution: credits(c, frame),
+          sheet,
+          atlas: f === 'atlas',
+          signal,
+          progress,
+        })
+      }
       return printMap(opts, f)
     },
   }

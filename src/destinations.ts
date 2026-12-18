@@ -65,6 +65,7 @@ export const layerName = names<Layer>(
   {
     sights: 'Památky a zajímavosti',
     hiking: 'Turistické trasy',
+    contours: 'Vrstevnice',
     transit: 'Veřejná doprava',
     food: 'Restaurace a kavárny',
     hotel: 'Ubytování',
@@ -76,6 +77,7 @@ export const layerName = names<Layer>(
   {
     sights: 'Sights & landmarks',
     hiking: 'Hiking trails',
+    contours: 'Contours',
     transit: 'Public transport',
     food: 'Food & cafés',
     hotel: 'Accommodation',

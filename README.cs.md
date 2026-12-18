@@ -1,6 +1,6 @@
 # TerraGuide
 
-**Turistické mapy a plánování výletů · 0.2.0** · [English](README.md) · [GitHub Pages](https://michaltichygoole-ui.github.io/terraguide/) · [Uživatelský návod](docs/guide.cs.md)
+**Turistické mapy a plánování výletů · 0.2.1** · [English](README.md) · [GitHub Pages](https://michaltichygoole-ui.github.io/terraguide/) · [Uživatelský návod](docs/guide.cs.md)
 
 Vyberte cíl výletu nebo načtěte trasu GPX. Seřaďte si místa, která chcete navštívit, a stáhněte si mapu s průvodcem. Čísla u jednotlivých míst se shodují v mapě i v textu. Editor funguje přímo v prohlížeči bez registrace, klíče k API nebo placené služby umělé inteligence.
 
@@ -39,14 +39,21 @@ Odkazy v tabulce vedou na jednotlivé mapy v PDF. Každý balíček pokrývá vy
 | Další evropská města | [Řím](public/examples/rome.pdf) · [Paříž](public/examples/paris.pdf) · [Barcelona](public/examples/barcelona.pdf) · [Vídeň](public/examples/vienna.pdf) · [Londýn](public/examples/london.pdf) | Zastávky podle dostupnosti v OSM |
 | Mimo Evropu | [Santa Maria na ostrově Sal](public/examples/santa-maria.pdf) · [Tokio](public/examples/tokyo.pdf) · [New York](public/examples/new-york.pdf) | Zastávky podle dostupnosti v OSM |
 
-V [místním indexu](docs/search.md) lze vyhledat 50 751 sídel. Mimo 13 připravených oblastí může editor načíst vektorové dlaždice online z OpenFreeMap. Podrobnost mapy i nabídka zajímavostí se liší podle místa. [Mapové podklady](docs/data.md) zabírají přibližně 90 MB. [Služby a pěší sítě](docs/mobility.md) přidávají 94 MB před kompresí. Síť pro výpočet trasy se načte až na vyžádání. Ve 13 balíčcích je dohromady 344 222 záznamů služeb včetně překryvu Santa Marie a ostrova Sal.
+V [místním indexu](docs/search.md) lze vyhledat 50 751 sídel. Mimo 13 připravených oblastí může editor načíst vektorové dlaždice online z OpenFreeMap. Podrobnost mapy i nabídka zajímavostí se liší podle místa. [Mapové podklady](docs/data.md) zabírají přibližně 95 MB. [Služby a pěší sítě](docs/mobility.md) přidávají 94 MB před kompresí. Síť pro výpočet trasy se načte až na vyžádání. Ve 13 balíčcích je dohromady 344 222 záznamů služeb včetně překryvu Santa Marie a ostrova Sal.
 
-### Omezení verze 0.2.0
+### Turistické trasy a tisk ve verzi 0.2.1
+
+- V části **Nastavení → Vrstvy mapy** zapněte **Turistické trasy**. Na telefonu je přepínač také vpravo na mapě. [Waymarked Trails](https://hiking.waymarkedtrails.org/) zobrazuje online pěší trasy po celém světě podle pokrytí v OpenStreetMap. Prohlížeč si ruční volbu pamatuje. Pro tisk a offline použití slouží [místní trasy v 11 oblastech](docs/data-coverage.md).
+- V [Krkonoších](https://michaltichygoole-ui.github.io/terraguide/#krkonose) zkuste [vrstevnice](docs/contours.md) a export **Vektorový atlas 2 × 2 v PDF**. Získáte přehled a čtyři podrobné listy s desetiprocentním překryvem. Pro jednu mapu zvolte **Vektorová mapa v PDF**. Oba výstupy mají rejstřík. Používají latinku a vynechávají ilustrace, značky služeb a QR kód.
+- Do [plánu výletu](docs/itineraries.md) lze zadat ověřenou otevírací dobu a dny v týdnu. Plán počítá s čekáním i návštěvami přes půlnoc. Mimořádné uzavírky ani svátky automaticky nezjišťuje.
+
+### Omezení
 
 - Výpočet pěších tras využívá dostupné cesty v jednom regionu. Přístupy k síti jsou odhady vzdušnou čarou. Bez pěší sítě nelze ověřit denní limit chůze. Před cestou ověřte vstupy, otevírací dobu a průchodnost.
 - Výchozí data PID platí od 14. do 27. prosince 2026. Mapa zobrazuje vybrané průběhy linek. Vzdálenosti k zastávkám jsou vzdušnou čarou. Aktuální spoje ověřte u [PID](https://pid.cz/). Živé odjezdy nejsou k dispozici.
-- Výchozí formát je A4 při 300 DPI. Mapu v PDF tvoří rastrový obraz vykreslený z vektorových dat ve zvoleném rozlišení. Kvůli limitu 42 megapixelů na stránku lze A0 vytvořit při 150 DPI. Pokud tiskový výřez přesahuje staženou oblast, připojte se k internetu nebo zmenšete poloměr.
-- Dalšími úkoly jsou rozšíření regionálních dat a jazyků, vrstevnice a vícelisté atlasy. [Přehled změn](CHANGELOG.md)
+- Výchozí formát je A4 při 300 DPI. Základní mapu v PDF tvoří rastrový obraz vykreslený z vektorových dat ve zvoleném rozlišení. Kvůli limitu 42 megapixelů na stránku lze A0 vytvořit při 150 DPI. Pokud tiskový výřez přesahuje staženou oblast, připojte se k internetu nebo zmenšete poloměr.
+
+[Měření rychlosti výběru](docs/performance.md) · [Aktualizace dat](docs/mobility.md) · [Přehled změn](CHANGELOG.md)
 
 ## Místní spuštění
 

@@ -48,6 +48,7 @@ import { findPlaces, bundledPlaces, type Place } from './search'
 const layerIcons = {
   sights: Landmark,
   hiking: Route,
+  contours: Mountain,
   transit: TramFront,
   food: Utensils,
   hotel: Hotel,
@@ -59,6 +60,7 @@ const layerIcons = {
 const colors = {
   sights: '#b66b35',
   hiking: '#358951',
+  contours: '#966d50',
   transit: '#3177b6',
   food: '#d76930',
   hotel: '#8557b7',
@@ -198,7 +200,8 @@ export function Editor(pr: Props) {
     options = [100, 250, 500, 1000, 1500, 2000, 5000, 10000, 25000, 50000, 100000]
   const radiusText = (n: number) =>
     n < 1000 ? Math.round(n) + ' m' : (n / 1000).toLocaleString(lang, { maximumFractionDigits: 2 }) + ' km'
-  const rows = more ? layers : layers.slice(0, 5)
+  const available = layers.filter((k) => k !== 'contours' || scene.reg?.id === 'krkonose')
+  const rows = more ? available : available.slice(0, 5)
   const swatches = styles.slice(0, 3)
   if (!swatches.includes(c.theme)) swatches[2] = c.theme
   const pins = selectionOf(c).pinned
@@ -354,11 +357,15 @@ export function Editor(pr: Props) {
                   color={colors[k]}
                 />
               ))}
-              {c.layers.includes('hiking') && !scene.hiking && (
+              {c.layers.includes('hiking') && (
                 <small>
                   {t(
-                    'Značené trasy jsou připravené ve čtyřech českých oblastech.',
-                    'Marked trails are available in the four Czech extracts.',
+                    scene.hiking
+                      ? 'Waymarked Trails online. Pro tisk a offline použití jsou zde k dispozici místní trasy.'
+                      : 'Waymarked Trails online. Pro tuto oblast nejsou k dispozici trasy k tisku ani offline.',
+                    scene.hiking
+                      ? 'Waymarked Trails online. Local trails are available here for print and offline use.'
+                      : 'Waymarked Trails online. No local trails are available here for print or offline use.',
                   )}
                 </small>
               )}

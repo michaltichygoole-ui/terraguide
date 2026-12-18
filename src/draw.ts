@@ -3,6 +3,8 @@ import { clamp, niceUnit, type Coord, type Projection } from './geo'
 import { Layout, labelRows } from './cartography'
 import { dayColor, drawIcon, serviceGlyph, glyphInk } from './symbols'
 import type { Label } from './tile.worker'
+import type { TrailFrame } from './trails'
+import { drawContours } from './contours'
 export const pictures: Record<string, string> = {
   Q193369: 'castle',
   Q204871: 'bridge',
@@ -248,16 +250,25 @@ function strokePath(ctx: C, p: Projection, points: Coord[], offset: number) {
     else ctx.lineTo(x - (offset * (d - b)) / len, y + (offset * (c - a)) / len)
   }
 }
-function lines(ctx: C, c: Config, s: Scene, p: Projection) {
+function lines(ctx: C, c: Config, s: Scene, p: Projection, trails?: TrailFrame) {
   const all = c.template === 'transit' || c.theme === 'transport'
   const routes = [
     ...(c.layers.includes('transit') ? s.transport?.features || [] : []),
-    ...(c.layers.includes('hiking') ? s.hiking?.features || [] : []),
+    ...(c.layers.includes('hiking') && (!trails || trails.missing.length) ? s.hiking?.features || [] : []),
   ]
   const seen = new Set<string>()
+  let clipped = false
   for (const { properties: r, geometry: g } of routes) {
     if (g.type !== 'LineString') continue
     const hiking = r.mode === 'hiking'
+    // Avoid painting the same route twice. Regional paths fill tile gaps only.
+    if (hiking && trails && !clipped) {
+      ctx.save()
+      ctx.beginPath()
+      for (const { x, y, size } of trails.missing) ctx.rect(x, y, size, size)
+      ctx.clip()
+      clipped = true
+    }
     if (!all && !hiking && r.mode !== 'metro' && s.reg?.id === 'prague') continue
     const key = r.ref + ':' + r.mode
     if (!hiking && seen.has(key) && !all) continue
@@ -275,6 +286,7 @@ function lines(ctx: C, c: Config, s: Scene, p: Projection) {
     ctx.setLineDash([])
     ctx.globalAlpha = 1
   }
+  if (clipped) ctx.restore()
   for (const [i, day] of (c.itinerary?.days ?? []).entries()) {
     if (!day.routed || (c.activeDay && c.activeDay !== i + 1)) continue
     for (const segment of day.tracks) {
@@ -323,6 +335,7 @@ export function draw(
   extras: Item[],
   print = false,
   selected?: string,
+  trails?: TrailFrame,
 ) {
   const ctx = canvas.getContext('2d')!,
     hits: Hit[] = []
@@ -334,7 +347,16 @@ export function draw(
   const [paper, , , , , , , , ink, streetText, riverText] = palettes[c.theme]
   const dark = c.theme === 'dark'
   const labels = drawBase(ctx, c, s, p)
-  lines(ctx, c, s, p)
+  const labelContours =
+    c.layers.includes('contours') && s.reg?.id === 'krkonose' ? drawContours(ctx, p, c.theme) : undefined
+  if (trails) {
+    for (const { image, x, y, size } of trails.tiles) {
+      // Adjacent edges share device-pixel boundaries even at fractional zoom.
+      const snap = (n: number) => Math.round(n * dpr) / dpr
+      ctx.drawImage(image, snap(x), snap(y), snap(x + size) - snap(x), snap(y + size) - snap(y))
+    }
+  }
+  lines(ctx, c, s, p, trails)
   const grid = new Layout([p.pad + 1, 1, p.width - 1, p.height - p.bottom - 1])
   const metres = niceUnit(p.mpp)
   const scaleWidth = metres / p.mpp
@@ -345,7 +367,9 @@ export function draw(
     // The parent remains fixed through a temporary gesture transform.
     const host = canvas.parentElement.getBoundingClientRect()
     const shell = canvas.closest('.shell') ?? canvas.parentElement
-    for (const el of shell.querySelectorAll('.mapcontrols,.tools,.mobileSearch,.credits,.expand')) {
+    for (const el of shell.querySelectorAll(
+      '.mapcontrols,.tools,.mobileSearch,.credits,.trail-warning,.expand',
+    )) {
       const box = el.getBoundingClientRect()
       if (box.width && box.height)
         grid.block(box.left - host.left - 2, box.top - host.top - 2, box.width + 4, box.height + 4)
@@ -645,6 +669,7 @@ export function draw(
     )
     ctx.globalAlpha = 1
   }
+  if (c.layers.includes('labels')) labelContours?.(grid)
   const w = scaleWidth,
     x = scaleX,
     y = scaleY

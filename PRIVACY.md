@@ -17,6 +17,8 @@ The hosting provider receives ordinary requests for application assets, indexes,
 
 When a view extends beyond local coverage or needs a different tile zoom, the browser can request the tile index and vector tiles from `tiles.openfreemap.org`. The provider and its infrastructure may receive your IP address, browser headers and the tile addresses requested. This can disclose an approximate location, including an area around a GPS fix or an imported track. The application does not add these remote tiles to its own offline packages. Normal browser HTTP caching may apply. See [OpenFreeMap’s terms](https://openfreemap.org/tos/).
 
+With **Hiking trails** enabled, the browser requests visible tiles from `tile.waymarkedtrails.org` even within a downloaded region when online. The provider can receive an IP address, the referring origin and tile coordinates that reveal the viewed area. Hiking and nature presets can enable this layer. Switch it off to stop requests. The browser remembers manual changes in localStorage under `tg-hiking`. Explicit project or link settings take precedence. Only local trail data is included in offline packages and map files. Entered opening times stay in the local project.
+
 Opening a source or navigation link contacts that provider. A navigation link can contain an explicit point or destination. Review the destination before following such links.
 
 ## Before sharing

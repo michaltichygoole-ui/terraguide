@@ -17,6 +17,8 @@ import { Button, Icon, uiText } from './ui'
 import { type Config, type Scene, type Region, type Lang, type Item, loadScene, regionFor } from './data'
 import { projection, clamp, boundsView, type Coord, type View } from './geo'
 import { type Hit, draw, artworks } from './draw'
+import { useTrails } from './trails'
+import { contourInterval } from './contours'
 type Mode = 'point' | 'bbox' | 'label' | ''
 type Gesture = {
   x: number
@@ -45,6 +47,7 @@ type Props = {
   fit: () => void
   gpx: () => void
   nearby: () => void
+  toggleHiking: () => void
   mode: Mode
   setMode: (m: Mode) => void
   add: (pt: Coord) => void
@@ -69,6 +72,7 @@ export function MapView({
   fit,
   gpx,
   nearby,
+  toggleHiking,
   mode,
   setMode,
   add,
@@ -97,6 +101,9 @@ export function MapView({
       ),
     [c.view, width, height, panel, fullscreen, regions],
   )
+  const hiking = c.layers.includes('hiking')
+  const { frame, online, retry } = useTrails(p, hiking && regions.length > 0)
+  const showContours = c.layers.includes('contours') && scene.reg?.id === 'krkonose'
   const gesture = useRef<Gesture | null>(null),
     touch = useRef(new Map<number, Coord>())
   useEffect(() => {
@@ -137,9 +144,9 @@ export function MapView({
     if (!width || !height) return
     el.width = Math.round(width * dpr)
     el.height = Math.round(height * dpr)
-    hits.current = draw(el, dpr, c, scene, p, list, extras, false, item?.id)
-    el.style.transform = ''
-  }, [c, scene, ready, p, item, list, extras])
+    hits.current = draw(el, dpr, c, scene, p, list, extras, false, item?.id, frame)
+    if (!gesture.current) el.style.transform = ''
+  }, [c, scene, ready, p, item, list, extras, frame, online])
   const zoom = (factor: number, x = p.cx, y = p.cy) => {
     const radius = clamp(c.view.radius * factor, 100, 100000)
     const [lon, lat] = p.unproject(
@@ -299,6 +306,19 @@ export function MapView({
           <Button i={LocateFixed} label={t('Moje poloha', 'My location')} action={gps} />
           <Button i={Focus} label={t('Vycentrovat', 'Recenter')} action={fit} />
         </div>
+        {(!panel || fullscreen) && (
+          <button
+            type="button"
+            class="glass icon trail-toggle"
+            role="switch"
+            aria-checked={hiking}
+            title={t('Turistické trasy', 'Hiking trails')}
+            aria-label={t('Turistické trasy', 'Hiking trails')}
+            onClick={toggleHiking}
+          >
+            <Icon i={Route} s={21} />
+          </button>
+        )}
         <Button
           cls="glass"
           i={fullscreen ? Minimize2 : Maximize2}
@@ -358,11 +378,60 @@ export function MapView({
           )}
         </div>
       )}
-      <div class="credits">
+      {hiking && (!online || !!frame?.missing.length) && (
+        <div class="trail-warning glass" aria-live="polite">
+          {frame?.tiles.length
+            ? t('Část turistických tras chybí.', 'Some trail tiles are missing.')
+            : scene.hiking
+              ? t('Zobrazuji místní turistické trasy.', 'Showing local trails.')
+              : t('Turistické trasy nejsou dostupné.', 'Hiking trails are unavailable.')}
+          {online && <button onClick={retry}>{t('Opakovat', 'Retry')}</button>}
+        </div>
+      )}
+      <div
+        class="credits"
+        data-trails={
+          !hiking
+            ? 'off'
+            : !online
+              ? 'offline'
+              : !frame
+                ? 'loading'
+                : frame.missing.length
+                  ? 'partial'
+                  : 'ready'
+        }
+      >
+        {hiking && 'Map data: '}
         <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">
           © OpenStreetMap contributors
-        </a>{' '}
-        ·{' '}
+        </a>
+        {hiking && (
+          <>
+            {' | Trails: '}
+            <a href="https://hiking.waymarkedtrails.org/" target="_blank" rel="noopener">
+              © Waymarked Trails
+            </a>{' '}
+            <a href="https://creativecommons.org/licenses/by-sa/3.0/de/" target="_blank" rel="noopener">
+              (CC BY-SA 3.0)
+            </a>
+          </>
+        )}
+        {showContours && (
+          <>
+            {' '}
+            ·{' '}
+            <a
+              href="https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM"
+              target="_blank"
+              rel="noopener"
+            >
+              Copernicus DEM GLO-30
+            </a>{' '}
+            · {contourInterval(p)} m
+          </>
+        )}
+        {' · '}
         <a href="https://openmaptiles.org/" target="_blank" rel="noopener">
           © OpenMapTiles
         </a>{' '}

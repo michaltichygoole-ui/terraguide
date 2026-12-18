@@ -29,6 +29,7 @@ import {
   placesFor,
   getRegions,
   type Config,
+  type Layer,
   type Region,
   type Lang,
   type Scene,
@@ -81,7 +82,20 @@ function remember(key: string, val: string) {
 }
 const firstLang: Lang =
   pref('language') === 'cs' || (!pref('language') && /^cs|^sk/.test(navigator.language)) ? 'cs' : 'en'
-const initial = readLink(location.hash) || { ...defaults, lang: firstLang }
+function hikingLayers(layers: Layer[], enabled: boolean): Layer[] {
+  return enabled ? [...layers.filter((k) => k !== 'hiking'), 'hiking'] : layers.filter((k) => k !== 'hiking')
+}
+// A project or a link with an explicit layer list takes precedence over local defaults.
+function withTrailPreference(c: Config) {
+  const saved = pref('hiking')
+  return saved === null ? c : { ...c, layers: hikingLayers(c.layers, saved === '1') }
+}
+function fromLocation() {
+  const shared = readLink(location.hash)
+  if (shared && new URLSearchParams(location.hash.slice(1)).has('m')) return shared
+  return withTrailPreference(shared ?? { ...defaults, lang: firstLang })
+}
+const initial = fromLocation()
 
 function App() {
   const [lang, setLang] = useState<Lang>(firstLang),
@@ -122,6 +136,8 @@ function App() {
     hist.past = [...hist.past.slice(-24), c]
     hist.future = []
     const next = { ...c, ...v }
+    if (v.layers && !v.template && v.layers.includes('hiking') !== c.layers.includes('hiking'))
+      remember('hiking', v.layers.includes('hiking') ? '1' : '0')
     if (
       !('itinerary' in v) &&
       ([
@@ -157,6 +173,8 @@ function App() {
     const saved = (back ? hist.past : hist.future).pop()
     if (saved) {
       dest.push(c)
+      if (saved.layers.includes('hiking') !== c.layers.includes('hiking'))
+        remember('hiking', saved.layers.includes('hiking') ? '1' : '0')
       config(saved)
       select(null)
       setMode('')
@@ -196,7 +214,7 @@ function App() {
       c.template === 'hiking'
     )
       Object.assign(next, { template: 'city', layers: defaults.layers, theme: 'classic' })
-    restore(next, planner)
+    restore(withTrailPreference(next), planner)
   }
   function gps() {
     if (!navigator.geolocation) {
@@ -206,8 +224,8 @@ function App() {
     if (
       !confirm(
         t(
-          'Použít aktuální polohu? Mimo stažené oblasti dostane OpenFreeMap adresy potřebných mapových dlaždic.',
-          'Use current location? Outside local extracts OpenFreeMap receives the tile coordinates for this area.',
+          'Použít aktuální polohu? Souřadnice dlaždic může získat OpenFreeMap mimo místní pokrytí a Waymarked Trails při zapnutých trasách.',
+          'Use current location? Tile coordinates can be sent to OpenFreeMap outside local coverage and to Waymarked Trails when trails are enabled.',
         ),
       )
     )
@@ -299,8 +317,7 @@ function App() {
       setPanel(!mq.matches)
     }
     const link = () => {
-      const v = readLink(location.hash)
-      if (v) restore(v)
+      if (readLink(location.hash)) restore(fromLocation())
     }
     const escape = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && !document.querySelector('dialog[open]')) {
@@ -432,6 +449,7 @@ function App() {
           gps={gps}
           fit={() => change({ view: destination(c.place, c).view })}
           nearby={() => openNearby()}
+          toggleHiking={() => change({ layers: hikingLayers(c.layers, !c.layers.includes('hiking')) })}
           gpx={() => gpx.current?.click()}
           mode={mode}
           setMode={setMode}

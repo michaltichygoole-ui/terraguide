@@ -1,5 +1,12 @@
 # Change log
 
+## 0.2.1 — hiking trails and vector printing
+
+- Toggle the live Waymarked Trails layer and keep the preference on this device. Use regional hiking data for offline maps and printing in 11 areas, including seven new extracts.
+- Add Krkonoše contours and vector PDF maps with an optional four-sheet atlas and overview.
+- Calculate itineraries with entered opening hours, weekday restrictions and waiting. Speed up [large selections](docs/performance.md).
+- Schedule [supplementary data checks](docs/mobility.md) for walking networks, trails, services, popularity signals and contours. Review validated updates before publication.
+
 ## 0.2.0 — personal trips and practical maps
 
 - Choose from five attraction levels and 13 profiles, combine interests, review the evidence for a score, pin sites, hide them or restore them from the catalogue.

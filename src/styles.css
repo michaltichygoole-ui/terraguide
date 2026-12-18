@@ -1593,3 +1593,54 @@ summary {
     min-height: 40px;
   }
 }
+
+.mapcontrols .trail-toggle {
+  color: var(--primary);
+  transition: background-color 150ms, color 150ms;
+}
+.mapcontrols .trail-toggle[aria-checked='true'] {
+  background: #106551;
+  color: #fff;
+}
+.trail-warning {
+  position: absolute;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  gap: 8px;
+  font-size: 12px;
+  border-radius: 12px;
+  width: max-content;
+  max-width: 65%;
+}
+.trail-warning button {
+  text-decoration: underline;
+  color: var(--primary);
+}
+@media (min-width: 761px) {
+  .panel:not(.full) .credits {
+    max-width: calc(100% - var(--rail) - var(--pad) - 12px);
+  }
+  .panel:not(.full) .trail-warning {
+    left: calc(50% + (var(--rail) + var(--pad)) / 2);
+    max-width: calc(100% - var(--rail) - 165px);
+  }
+}
+@media (max-width: 760px) {
+  .trail-warning {
+    top: 123px;
+  }
+}
+@media (max-height: 530px) {
+  .mapcontrols {
+    max-height: calc(100% - 164px);
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .mapcontrols > * {
+    flex-shrink: 0;
+  }
+}

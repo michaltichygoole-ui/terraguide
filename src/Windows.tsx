@@ -22,6 +22,7 @@ import { offlineRegions, downloadRegion, removeRegion, packageDetails, checkRegi
 import { local } from './destinations'
 import { bundledPlaces } from './search'
 import { pictures } from './draw'
+import { contourCredit } from './contours'
 type Base = { c: Config; lang: Lang; close: () => void }
 const fileName = (c: Config) =>
   'TerraGuide-' + (c.title || local(c.place, c.lang)).replace(/[^\p{L}\p{N}_.-]+/gu, '-').slice(0, 66)
@@ -53,6 +54,8 @@ export function PrintDialog({
   const formats: Record<Format, string> = {
     pdf: t('Mapa v PDF', 'PDF map'),
     guide: t('Průvodce v PDF', 'PDF guide'),
+    vector: t('Vektorová mapa v PDF', 'Vector PDF map'),
+    atlas: t('Vektorový atlas 2 × 2 v PDF', 'Vector PDF atlas 2 × 2'),
     png: 'PNG',
     jpeg: 'JPEG',
     geojson: 'GeoJSON',
@@ -60,10 +63,12 @@ export function PrintDialog({
     kml: 'KML',
   }
   const geo = ['geojson', 'gpx', 'kml'].includes(sheet.format)
+  const vector = sheet.format === 'vector' || sheet.format === 'atlas'
+  const proof = !geo && !vector
   const msg = (err: unknown) =>
     err instanceof Error ? err.message : t('Export se nezdařil.', 'Export failed.')
   useEffect(() => {
-    if (geo) {
+    if (!proof) {
       warn('')
       return
     }
@@ -100,7 +105,11 @@ export function PrintDialog({
       const doc = await makeDocument(c, scene, sheet, job.signal, (n, m) => advance(n + ' / ' + m))
       const file = await doc.output()
       if (!job.signal.aborted)
-        saveFile(file, fileName(c) + (sheet.format === 'guide' ? '-guide.pdf' : '.' + sheet.format))
+        saveFile(
+          file,
+          fileName(c) +
+            (vector || sheet.format === 'guide' ? '-' + sheet.format + '.pdf' : '.' + sheet.format),
+        )
     } catch (e) {
       if (!job.signal.aborted) warn(msg(e))
     } finally {
@@ -111,12 +120,12 @@ export function PrintDialog({
   return (
     <Modal
       title={preview ? t('Náhled tisku', 'Print preview') : t('Export mapy', 'Export map')}
-      wide={!geo}
+      wide={proof}
       close={dismiss}
       lang={lang}
     >
-      <div class={geo ? 'modbody' : 'printgrid'}>
-        {!geo && (
+      <div class={proof ? 'printgrid' : 'modbody'}>
+        {proof && (
           <div class="proof">
             <div class="sheet" ref={previewRef} />
             {drawing && <i class="spin" />}
@@ -146,7 +155,29 @@ export function PrintDialog({
             </label>
             {!geo ? (
               <>
-                <div class="twofields">
+                {vector && (
+                  <small>
+                    {sheet.format === 'atlas'
+                      ? t(
+                          'Přehled a čtyři překrývající se listy ve shodném měřítku. ',
+                          'An overview and four overlapping sheets at the same scale. ',
+                        )
+                      : ''}
+                    {t(
+                      'Vektorový podklad, číslovaná místa, rejstřík a trasy. Bez ilustrací, QR kódu a značek služeb.',
+                      'Vector map, numbered sights, index and paths. Excludes artwork, QR code and service symbols.',
+                    )}
+                  </small>
+                )}
+                {c.layers.includes('hiking') && (
+                  <small>
+                    {t(
+                      'Waymarked Trails je určen pro online mapu. Do souboru se kreslí jen místní značené trasy, pokud jsou dostupné.',
+                      'Waymarked Trails is an online layer. Only available local marked trails are printed.',
+                    )}
+                  </small>
+                )}
+                <div class={vector ? '' : 'twofields'}>
                   <label>
                     {t('Papír', 'Paper')}
                     <Select
@@ -160,14 +191,16 @@ export function PrintDialog({
                       <option value="custom">{t('Vlastní', 'Custom')}</option>
                     </Select>
                   </label>
-                  <label>
-                    {t('Rozlišení', 'Resolution')}
-                    <Select label="DPI" value={sheet.dpi} onChange={(v) => edit({ dpi: +v })}>
-                      {[150, 200, 300, 600].map((n) => (
-                        <option value={n}>{n} DPI</option>
-                      ))}
-                    </Select>
-                  </label>
+                  {!vector && (
+                    <label>
+                      {t('Rozlišení', 'Resolution')}
+                      <Select label="DPI" value={sheet.dpi} onChange={(v) => edit({ dpi: +v })}>
+                        {[150, 200, 300, 600].map((n) => (
+                          <option value={n}>{n} DPI</option>
+                        ))}
+                      </Select>
+                    </label>
+                  )}
                 </div>
                 {custom && (
                   <div class="twofields">
@@ -212,25 +245,27 @@ export function PrintDialog({
                     onInput={(e) => edit({ margin: +e.currentTarget.value })}
                   />
                 </label>
-                <div>
-                  <Toggle
-                    label={t('Legenda', 'Legend')}
-                    active={sheet.legend}
-                    action={() => edit({ legend: !sheet.legend })}
-                  />
-                  {['guide', 'pdf'].includes(sheet.format) && (
+                {!vector && (
+                  <div>
                     <Toggle
-                      label={t('Detailní výřez', 'Detail map')}
-                      active={sheet.detail ?? sheet.format === 'guide'}
-                      action={() => edit({ detail: !(sheet.detail ?? sheet.format === 'guide') })}
+                      label={t('Legenda', 'Legend')}
+                      active={sheet.legend}
+                      action={() => edit({ legend: !sheet.legend })}
                     />
-                  )}
-                  <Toggle
-                    label={t('QR kód mapy', 'Map QR code')}
-                    active={sheet.qr}
-                    action={() => edit({ qr: !sheet.qr })}
-                  />
-                </div>
+                    {['guide', 'pdf'].includes(sheet.format) && (
+                      <Toggle
+                        label={t('Detailní výřez', 'Detail map')}
+                        active={sheet.detail ?? sheet.format === 'guide'}
+                        action={() => edit({ detail: !(sheet.detail ?? sheet.format === 'guide') })}
+                      />
+                    )}
+                    <Toggle
+                      label={t('QR kód mapy', 'Map QR code')}
+                      active={sheet.qr}
+                      action={() => edit({ qr: !sheet.qr })}
+                    />
+                  </div>
+                )}
                 {sheet.format === 'guide' && (
                   <small>
                     {t(
@@ -259,9 +294,10 @@ export function PrintDialog({
               {progress} · {t('Zrušit', 'Cancel')}
             </button>
           ) : (
-            <button class="primary" data-testid="download" disabled={!geo && drawing} onClick={download}>
+            <button class="primary" data-testid="download" disabled={proof && drawing} onClick={download}>
               <Icon i={Download} />
-              {t('Stáhnout', 'Download')} {sheet.format === 'guide' ? 'PDF' : sheet.format.toUpperCase()}
+              {t('Stáhnout', 'Download')}{' '}
+              {vector || sheet.format === 'guide' ? 'PDF' : sheet.format.toUpperCase()}
             </button>
           )}
         </div>
@@ -622,12 +658,16 @@ export function About({ lang, close }: { lang: Lang; close: () => void }) {
         </p>
         <p>
           {t(
-            'Značené trasy a rozcestníky jsou dostupné v Praze, Českém Krumlově, na Karlštejně a v českých Krkonoších. PID zahrnuje vybrané průběhy linek v Praze a u Karlštejna. Aktuální spoje vždy ověřte u dopravce.',
-            'Marked trails and signposts cover Prague, Český Krumlov, Karlštejn and the Czech Giant Mountains. PID covers selected routes in Prague and around Karlštejn. Check current services with the operator.',
+            'Waymarked Trails zobrazuje online značené trasy po celém světě podle pokrytí OSM. V 11 z 13 oblastí jsou pro tisk i offline použití k dispozici místní pěší trasy a rozcestníky. PID zahrnuje vybrané průběhy linek v Praze a u Karlštejna. Aktuální spoje vždy ověřte u dopravce.',
+            'Waymarked Trails shows worldwide hiking routes online where mapped in OSM. Local paths and signposts are available in 11 of the 13 regions for printing and offline use. PID covers selected routes in Prague and around Karlštejn. Check current services with the operator.',
           )}
         </p>
         <small>
-          TerraGuide 0.2.0 · © OpenStreetMap contributors · ODbL 1.0 · Geofabrik · BBBike · OpenStreetMap
+          © Waymarked Trails · CC BY-SA 3.0 DE
+          <br />
+          {contourCredit}
+          <br />
+          TerraGuide 0.2.1 · © OpenStreetMap contributors · ODbL 1.0 · Geofabrik · BBBike · OpenStreetMap
           Italia · Wikimedia Pageviews · © OpenMapTiles · OpenFreeMap · Wikidata CC0 · GeoNames (adapted) CC
           BY 4.0 · ROPID (modified) CC BY 4.0
         </small>

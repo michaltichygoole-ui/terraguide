@@ -34,6 +34,7 @@ export const layers = [
   'sights',
   'transit',
   'hiking',
+  'contours',
   'food',
   'hotel',
   'service',
@@ -150,6 +151,7 @@ type Overlay = {
 }
 export type Region = {
   id: string
+  layers: string[]
   name: string
   z: number
   tiles: number[]
@@ -163,6 +165,7 @@ export type Tile = {
   z: number
   labels: Label[]
   extent: number
+  rawPaths?: Record<string, string>
   paths: Record<string, Path2D>
   remote: boolean
 }
@@ -216,10 +219,10 @@ async function remoteURL() {
   }
   return remote
 }
-async function tile(x: number, y: number, z: number, local: boolean): Promise<Tile> {
+async function tile(x: number, y: number, z: number, local: boolean, vector: boolean): Promise<Tile> {
   const xx = (x + 2 ** z) % 2 ** z
   const key = (local ? base + 'tiles/' : remote) + [z, xx, y].join('/') + '.pbf'
-  let value = cache.get(key)
+  let value = vector ? undefined : cache.get(key)
   if (value) return { ...(await value), x }
   value = (async () => {
     const res = await fetch(key, { signal: AbortSignal.timeout(12000) })
@@ -234,9 +237,12 @@ async function tile(x: number, y: number, z: number, local: boolean): Promise<Ti
       labels,
       extent,
       remote: !local,
-      paths: Object.fromEntries(Object.entries(paths).map(([k, d]) => [k, new Path2D(d)])),
+      rawPaths: vector ? paths : undefined,
+      paths: vector ? {} : Object.fromEntries(Object.entries(paths).map(([k, d]) => [k, new Path2D(d)])),
     }
   })()
+  // A vector export needs the path strings only until the document is written.
+  if (vector) return value
   cache.set(key, value)
   if (cache.size > 42) cache.delete(cache.keys().next().value!)
   try {
@@ -247,10 +253,8 @@ async function tile(x: number, y: number, z: number, local: boolean): Promise<Ti
   }
 }
 const overlays = new Map<string, Overlay>()
-export const hikingAreas = ['prague', 'cesky-krumlov', 'krkonose', 'karlstejn']
-export const transportAreas = ['prague', 'karlstejn']
 async function overlay(reg: Region | undefined, mode: 'transport' | 'hiking') {
-  if (!reg || !(mode === 'transport' ? transportAreas : hikingAreas).includes(reg.id)) return
+  if (!reg?.layers.includes(mode)) return
   const url = base + mode + '/' + reg.id + '.geojson'
   if (!overlays.has(url)) {
     const r = await fetch(url, { signal: AbortSignal.timeout(12000) })
@@ -268,6 +272,7 @@ export async function loadScene(
   p: Projection,
   signal: AbortSignal,
   progress?: (n: number, m: number) => void,
+  vector = false,
 ): Promise<Scene> {
   const reg = regionFor(v, regions)
   let z = reg?.z || clamp(Math.round(Math.log2(p.scale / 560)), 0, 14)
@@ -315,7 +320,7 @@ export async function loadScene(
       const { x, y, local } = jobs.shift()!
       try {
         if (!local && !remote) throw Error('No connection')
-        tiles.push(await tile(x, y, z, local))
+        tiles.push(await tile(x, y, z, local, vector))
       } catch {
         missed++
       }
